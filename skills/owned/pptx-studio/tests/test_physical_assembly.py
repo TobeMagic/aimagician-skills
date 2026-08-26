@@ -66,6 +66,7 @@ from window_pptx.physical_assembly import (
     _slide_structure_signature,
     _validate_fragment_group_bindings,
     _validate_query_selection_evidence,
+    _bounded_page_reuse_valid,
     _verify_all_relationships,
     _verify_python_pptx,
     assemble_physical_deck,
@@ -101,6 +102,16 @@ def test_unbound_short_integer_template_marker_is_cleared_not_authorized() -> No
     assert fact_refs == ()
     assert connective_ref == ""
     assert mode == "source-decoration-numeric"
+
+
+def test_cjk_watermark_glyph_is_retained_not_authorized() -> None:
+    replacement, fact_refs, connective_ref, mode = _auto_authorize_governed_value(
+        "问", facts={}, connective_copy={},
+    )
+    assert replacement == "问"
+    assert fact_refs == ()
+    assert connective_ref == ""
+    assert mode == "source-decoration-watermark"
 
 
 def _fit_policy_slide_xml(*, fit_node: str = "spAutoFit") -> bytes:
@@ -2995,6 +3006,40 @@ def test_locked_authority_rejects_duplicate_page_ids(tmp_path: Path) -> None:
                 duplicate_plan, tmp_path, fact_path, fact_sha, asset_path, asset_sha
             ),
         )
+
+
+def test_bounded_page_reuse_matches_composition_shared_card_budget() -> None:
+    from types import SimpleNamespace
+
+    def _slide(ordinal: int, page_id: str, role: str) -> SimpleNamespace:
+        return SimpleNamespace(
+            ordinal=ordinal,
+            narrative_role=role,
+            page_template=SimpleNamespace(page_id=page_id),
+        )
+
+    hospital_like = [
+        _slide(1, "cover", "cover"),
+        _slide(2, "contents", "contents"),
+        _slide(3, "section", "section"),
+        _slide(4, "pyramid", "three-item"),
+        _slide(5, "section", "section"),
+        _slide(6, "cards", "three-item"),
+        _slide(7, "section", "section"),
+        _slide(8, "cards", "three-item"),
+        _slide(9, "section", "section"),
+        _slide(10, "cards", "three-item"),
+        _slide(11, "closing", "closing"),
+    ]
+    assert _bounded_page_reuse_valid(hospital_like) is True
+
+    adjacent_cards = [
+        *hospital_like[:7],
+        _slide(8, "cards", "three-item"),
+        _slide(9, "cards", "three-item"),
+        *hospital_like[9:],
+    ]
+    assert _bounded_page_reuse_valid(adjacent_cards) is False
 
 
 def test_locked_authority_rejects_non_direct_page_at_assembly_boundary(

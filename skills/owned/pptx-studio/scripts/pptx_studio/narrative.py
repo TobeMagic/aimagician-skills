@@ -2,8 +2,9 @@
 
 The authoring model decides *why* a page exists and which supplied facts it
 owns.  It does not decide geometry or implementation.  This module derives
-the delivery count from retained beats and rejects the common replay failure of
-section/title pages that are never followed by evidence.
+the delivery count from retained beats and rejects empty title-only chains,
+section-heavy padding, lossless-merge losses, and 10+ page multi-chapter
+plans that delete every chapter divider to thicken or dodge page reuse.
 """
 
 from __future__ import annotations
@@ -189,6 +190,41 @@ def validate_narrative_plan(
             for candidate in evidence_window
         ):
             raise NarrativeError(f"SECTION_EVIDENCE_REQUIRED:{beat['beat_id']}")
+
+    keep_bodies = [beat for beat in delivery_beats if beat["kind"] == "body"]
+    keep_sections = [beat for beat in delivery_beats if beat["kind"] == "section"]
+    if len(delivery_beats) >= 10 and len(keep_sections) >= len(keep_bodies):
+        raise NarrativeError("SECTION_EVIDENCE_RATIO_INVALID")
+    body_section_ids = {
+        str(beat.get("section_id") or "")
+        for beat in keep_bodies
+        if beat.get("section_id")
+    }
+    kept_section_ids = {
+        str(beat.get("section_id") or "")
+        for beat in keep_sections
+        if beat.get("section_id")
+    }
+    if len(delivery_beats) >= 10 and len(body_section_ids) >= 2:
+        missing = sorted(body_section_ids - kept_section_ids)
+        if missing:
+            raise NarrativeError(f"SECTION_RHYTHM_REQUIRED:{missing[0]}")
+
+    absorbed_by_section: dict[str, set[str]] = {}
+    for beat in delivery_beats:
+        if beat["kind"] != "body":
+            continue
+        section_key = str(beat.get("section_id") or "")
+        absorbed_by_section.setdefault(section_key, set()).update(beat.get("fact_ids") or ())
+    for raw in beats:
+        if raw.get("disposition") != "merge" or raw.get("kind") != "body":
+            continue
+        section_key = str(raw.get("section_id") or "")
+        fact_ids = raw.get("fact_ids") or ()
+        if not fact_ids:
+            continue
+        if not set(fact_ids).issubset(absorbed_by_section.get(section_key, set())):
+            raise NarrativeError(f"MERGE_FACTS_NOT_ABSORBED:{raw['beat_id']}")
 
     coverage_by_fact: dict[str, Mapping[str, Any]] = {}
     for raw in coverage:

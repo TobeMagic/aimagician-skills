@@ -47,8 +47,13 @@ def classify_text_surface(
     """
 
     compact = compact_text(text)
-    if not compact or TEMPLATE_BRAND_RE.search(compact) or compact.casefold() == "logo":
+    if not compact or TEMPLATE_BRAND_RE.search(compact):
         return "ignore"
+    # Native running-header identity. A 规范模板 body page keeps a compact
+    # LOGO/wordmark slot in the top band; treating it as ignore left hospital
+    # decks title-only while the chrome sat empty.
+    if compact.casefold() == "logo":
+        return "label"
     # Agenda ordinals are navigation structure derived from visual order, not
     # customer claims. Keep them editable and visible without forcing a weak
     # author to invent four extra facts merely to preserve 01-04.

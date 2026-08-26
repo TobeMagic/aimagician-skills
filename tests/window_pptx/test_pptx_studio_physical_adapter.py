@@ -267,6 +267,21 @@ def test_contents_ordinal_is_preserved_as_structure_not_a_client_fact() -> None:
     assert _unbound_template_clear_reason("03.") == "unbound-template-copy"
 
 
+def test_logo_placeholder_is_a_bindable_identity_label() -> None:
+    """规范模板 keep a compact LOGO slot; ignore left the running header empty."""
+
+    slot = SlotRecord(
+        slot_id="shape_17", shape_id=17, kind="text", max_chars=4,
+        text="LOGO", semantic_role="label", region="header", reading_order=2,
+        bbox={"x": 899, "y": 20, "w": 89, "h": 67},
+        source_char_count=4, source_line_count=1, source_run_count=1,
+        group_id=None, group_order=None, font_size_pt=18.0,
+        allowed_binding_modes=("replace",),
+    )
+
+    assert _client_binding_role(slot, declared_role="two-item") == "label"
+
+
 def test_timeline_publishes_required_date_action_groups_in_visual_order() -> None:
     """Chronology is bound as atomic date/action pairs from left to right."""
 
@@ -1012,6 +1027,10 @@ def test_adapter_clears_unbound_template_placeholder_with_lineage(tmp_path: Path
         ("添加总结性文本标题", 1, "template-placeholder"),
         ("两层含义", 1, "unbound-template-copy"),
         ("目录", 1, None),
+        ("问", 1, "decorative-watermark-retain"),
+        ("答", 1, "decorative-watermark-retain"),
+        ("工", 1, "unbound-template-copy"),
+        ("工作思", 1, "unbound-template-copy"),
     ],
 )
 def test_unbound_template_clear_policy_is_conservative_and_visual(

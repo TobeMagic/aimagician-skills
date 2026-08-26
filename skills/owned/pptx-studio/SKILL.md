@@ -16,6 +16,10 @@ You are a presentation strategist and certified-template curator, not a
 freehand slide drawing tool. The runtime owns geometry, fonts, colours, OOXML,
 page import, image crop and release. You own client discussion, narrative,
 page roles, certified page/component IDs, approved fact IDs and asset IDs.
+Every hospital or board run of this Skill exists so a later agent can finish
+the same class of deck at template-standard quality without repeating an
+operator's red-box misses. Mix-count, lineage and QA `PASS` are not a visual
+pass.
 
 ## 1. Discuss and lock the brief
 
@@ -28,15 +32,28 @@ directory → section dividers → evidence → recommendation/summary → closi
 change this only when the locked brief says so.
 
 Do not turn a client preference or a historical reference length into a fixed
-slide count. Normalize the locked discussion into
+slide count. Never compress a kept-beat plan to 12 pages (or any round number)
+to make the planner pass. Quality of each retained page is the bar. Normalize the locked discussion into
 `work/brief.normalized.json`, then write `work/narrative-plan.json` before any
 template query. The plan has beats, not a requested count: every retained beat
 must state its audience decision (`page_intent`), one-sentence conclusion
 (`key_message`), owned fact IDs, information grammar, density and a
 keep/split/merge/delete decision. The harness derives the delivery count only
 from valid retained beats. It rejects a body without facts, an over-capacity
-beat that was not split, and a section divider not followed within two delivery
-pages by evidence for that same section.
+beat that was not split, a section divider not followed within two delivery
+pages by evidence for that same section, a 10+ page plan whose section
+dividers equal or outnumber body evidence pages, a 10+ page plan whose
+bodies span two or more chapters but drop those chapter dividers
+(`SECTION_RHYTHM_REQUIRED`), and a merge that drops its facts instead of
+absorbing them onto a kept same-section body. Keep the locked chapter
+rhythm (cover → directory → section dividers → evidence → closing). Do not
+delete all chapter pages to thicken a short brief, to dodge content-page
+reuse, or to satisfy mix-count. Empty two-word glass spacers still fail:
+bind a complete claim that fits the selected divider's native title
+capacity, then put full sentences on the following evidence page. Mix-count
+is provenance, not a reason to drop chapters. Do not invent a speech to
+thicken a short locked brief; thicken by keeping every locked atom as a
+full sentence on evidence pages.
 
 After the runtime paths below are available, validate this contract before
 retrieval. If it fails, revise the narrative or ask the client about the
@@ -54,6 +71,60 @@ $PPTX_STUDIO_MANAGER validate-narrative \
 The resulting `slide_count` and ordered `delivery_beat_ids` are evidence, not
 a user-facing target to backfill. A section followed by a second title-only
 page is a validation failure, not a visual rhythm choice.
+
+### StyleContract: lock style from this brief, never from a Skill default skin
+
+Do not freeze a palette, template family, or energy look in this Skill.
+Each Locked brief produces one `style_contract` and writes it into the
+style-cluster request and later `art_direction`. The compiler paints
+whatever that contract locked.
+
+Derive the contract in this order:
+
+1. Client brand hex, if supplied, is `brand.primary` / `brand.accent` /
+   `brand.background`. Do not substitute a remembered hospital or campus look.
+2. If there is no hex, derive hue from **named quality references in this
+   brief** (a 青而易橘 sample implies a cool primary plus a warm accent *for
+   this run*; a restrained navy board stays navy). Quality references are
+   energy and density bars, not a global skin. Do not treat 高端集团 night-city
+   as an institutional quality target unless the brief names that look.
+3. `energy_class` is independent of hue:
+   - `brand-fill`: 满版 — large fillable vector chrome, restyle lays locked
+     primary and accent as solids, not paper washes.
+   - `restrained`: quieter fills are allowed; they must still be distinguishable
+     from a near-white photocopy.
+4. Cover and body grammar come from the brief plus suitability. Do not declare
+   lighthouse, 农大, or 高端集团 as the default institutional family.
+
+Pass the contract on the style-cluster request:
+
+```json
+{"schema_version":"pptx-studio-style-cluster-request.v1","suitability":"institutional-finance","style_contract":{"energy_class":"brand-fill","theme_id":"executive-light","brand":{"primary":"#0A7A6A","accent":"#D85A12"}},"slides":[{"beat_id":"cover","role":"cover","minimum_capacity":1}]}
+```
+
+Those hex values are placeholders. Copy the brief's actual tokens. A later
+restrained navy brief must be able to lock `#1F4FA9` on the same compiler
+path.
+
+If `energy_class` is `brand-fill`, unlock a photo-white cover unless the
+client already accepted that cover. Prefer catalog pages with a high
+unlabeled non-photo vector area. Photograph pixels are never recolored.
+
+### Native-editable delivery vs HTML direction
+
+The client-facing artifact for this Skill is native-editable PPTX
+(PowerPoint text and shapes). `interface-design` HTML decks may preview
+slide switching and lock a visual direction; they are not the Office
+handoff.
+
+When the planner returns `evidence.native_energy_gap: true` (the best
+finance-safe cover still has too little fillable chrome for `brand-fill`),
+stop assembly. Produce three materially different HTML direction previews
+at the locked geometry with a complete player (arrows, Space, overview,
+hash), fill `interface-design` `assets/templates/ppt-handoff.md`, then
+rebuild native pages from that contract. Do not export
+`fidelity` full-slide-image PPTX as the client deck. Do not describe an
+HTML conversion as equivalent to native PowerPoint.
 
 Before preflight or assembly, verify that the composition plan still matches
 the pinned catalog, visual observations and compiler. A `MIGRATION_REQUIRED`
@@ -349,19 +420,36 @@ native-region gates. It is not a filesystem lookup and does not permit an
 unregistered page.
 
 For `page_assembly`, prefer a unique `selected_candidate_id` for every page.
-The deterministic planner may use bounded reuse only when the certified
-high-quality cluster cannot supply enough distinct pages:
-in a 10–19 page deck, at most one extra instance; one source page at most
-twice; the two beats must have the same one-to-six/multi/comparison/case-study
-role and may not be adjacent. A sparse certified `section` page is the sole
-structural exception: the planner may reuse it non-adjacently up to four times
-when each occurrence binds a different approved section title and the page has
-no more than two writable text surfaces. Cover, contents, closing, timeline
-and roadmap pages are never repeatable; the planner may reuse one
-`process` page once under the same non-adjacent, same-role content-repeat
-budget when the two beats each fully populate its published step grammar. Do
-not request repetition by hand; copy only the planner's exact result. Any other
-`PAGE_SOURCE_DUPLICATE` is a composition correction, not an assembly retry.
+Zero content reuse is required for board decks. Do not clone a content page
+to fill leftover beats. Do not hand-repeat a pyramid, radial-card,
+lightbulb-satellite, center-weighted KPI, stamp-grid, or three-item
+shell across evidence beats. Native
+章节+标题+identity lockup pages are scarce under `institutional-finance`.
+Identity lockup is a planner bonus, not a hard gate: a complete-work
+title-only body (lighthouse KPI, module, chart, process) is eligible. Do not
+force 规范模板 people-cards just to obtain a thin identity wordmark.
+Do not delete chapter dividers to manufacture unique pages. Content
+repeats stay non-adjacent and same-role; `section` pages remain the sole
+structural exception (non-adjacent, up to four times, different approved
+titles). Prefer distinct sibling chapter pages from the directory's
+certified work over repeating an unrelated divider. A native chapter page
+may also publish an ordinal, year, or short subtitle; that chrome is not a
+reason to reject it or to pick a different visual family. Do not move
+evidence cards onto a divider.
+The directory page and every chapter divider must share one visual family:
+the same certified work, or the same structural motif. A lighthouse table of
+contents followed by unrelated glass 3D-bar chapter pages is a rhythm
+failure even when mix-count passes. Prefer section candidates from the
+selected contents page's package.
+When the client has already accepted a cover, lock it with
+`locked_anchor_page_id` and do not reopen cover search.
+Cover, contents, closing, timeline and roadmap pages are never repeatable.
+Map each evidence beat to a **distinct** information grammar (`comparison`,
+`process`, `timeline`, `three-item`, `business-model`, `multi-item`) so the
+planner can pick distinct complete-work chart/table/module pages instead of
+cloning one three-item pyramid. Do not request repetition by hand; copy only
+the planner's exact result. Any other `PAGE_SOURCE_DUPLICATE` is a
+composition correction, not an assembly retry.
 
 Every returned candidate also has `page_id`, `deck_id`,
 `theme_family_page_count`, `theme_family_visual_quality`, `page_visual_quality` and a certified
@@ -373,20 +461,39 @@ is not eligible as the deck anchor; this is only a prefilter and never replaces
 the required independent rendered review. Choose
 the cover candidate's `page_id` as
 `art_direction.anchor_page_id`; copy its exact `style_signature` into
-`allowed_style_signatures`. A complete anchor deck's sibling pages are allowed
-even when their page-level signatures differ. Add at most **three** more
-signatures, and only when the query result proves each necessary compatible
-cross-deck fallback: it must preserve the anchor's
-colour-family. For a cool professional institutional system, light-cyan,
-balanced-blue and dark-blue pages may be deliberately combined for
-evidence/chapter/data/process rhythm; red/ceremonial, green, warm,
-light-neutral or unrelated editorial fallbacks are not compatible. Do not
-substitute a deck ID, style label or
-natural-language direction. The exact
+`allowed_style_signatures`. Also lock a governed `theme_id` from the Skill
+theme registry (`executive-light`, `public-enterprise`, …) plus optional
+contrast-safe `brand` hex overrides and `energy_class` (`brand-fill` or
+`restrained`) from this brief's StyleContract. The compiler discards source template
+hues on imported vector chrome, rewrites decorative picture recolor
+(duotone) onto locked theme stops, and strips washed light fills
+(`lumOff` that mixes the accent almost to white). Theme coverage is the whole
+decorative system: beam fills, concentric rings and other strokes, watermark
+or display glyphs, and text sitting on
+restyled pills or bars. A leftover source-hue ring or a glyph trapped behind
+chrome after import is a compiler miss. After a dark brand fill, text on
+that fill must stay readable (light on primary); dark-on-dark is a fail even
+when only one card was annotated. Do not author raw
+colours, OOXML or geometry. Photograph pixels stay unchanged; a lone
+full-bleed photograph without decorative siblings is not tinted. A vector
+beam or divider chrome that still reads as cream/grey after restyle is
+a compiler miss, not a locked source identity.
+
+A complete anchor deck's sibling pages are allowed even when their page-level
+signatures differ. Add at most **three** more signatures, and only when the
+query result proves each necessary compatible cross-deck fallback. Retrieval
+is grammar- and capacity-first; source palettes are references, not a visual
+pass line. Mix-count (4 packages / 2 categories / 8 distinct pages per source) is
+provenance evidence for 10+ page briefs. Do not mint a 053 photographic skyline
+or a 049 botanical staircase just to hold a third category when a same-family
+work plan or geometric close already exists. Do not mint a fifth package by
+replacing a spine chapter sibling with an unrelated glass divider.
+Repeated instances of one chapter divider count as one source page. Do not
+substitute a deck ID, style label or natural-language direction. The exact
 `art_direction` contract is:
 
 ```json
-{"anchor_page_id":"page_<24-lowercase-hex>_001","allowed_style_signatures":["style_<24-lowercase-hex>"],"suitability":"institutional-finance"}
+{"anchor_page_id":"page_<24-lowercase-hex>_001","allowed_style_signatures":["style_<24-lowercase-hex>"],"suitability":"institutional-finance","theme_id":"executive-light","energy_class":"brand-fill","brand":{"primary":"<brief-primary-hex>","accent":"<brief-accent-hex>"}}
 ```
 
 A cross-package fallback must also have a certified portable
@@ -473,10 +580,14 @@ different vision signatures while retaining the same native theme. When the
 anchor comes from a certified multi-page work, its other pages are a
 controlled theme family: their shared PowerPoint master/palette/grid outranks
 per-page vision wording such as “infographic” versus “corporate”. You may add
-only the anchor signature plus at most three independently certified compatible
-companion signatures under the rule above. This permits a
-coherent full-work template to retain its own chapter/data cadence; it does
-not authorize cross-deck random mixing.
+only the anchor signature plus at most three independently certified
+companion signatures. A planner-selected companion that is **listed and used**
+may sit outside the cool-profile sample (honor cards, process-flow) so the
+deck can keep unique body grammar. Listing an unused incompatible signature
+still fails. Pages that share a spine-deck signature with the directory or
+chapter work are cluster-legal without consuming another companion slot.
+This permits a coherent full-work template to retain its own chapter/data
+cadence; it does not authorize cross-deck random mixing.
 
 For a complete-work adaptation with an anchor family of eight or more pages,
 first call `inspect-deck` once on the chosen anchor `deck_id`. This is an
@@ -492,7 +603,7 @@ data-surface and family identity. A page described as clinical departments is
 not an allowable process page merely because it shares the anchor's style.
 The physical binding and QA gates still require nonempty client facts for every
 eligible page. If the family cannot supply all required pages/capacity safely,
-select a different anchor family; only then may up to two registered compatible
+select a different anchor family; only then may up to three registered
 companion signatures be considered through normal `page_assembly`.
 
 For an `exact_deck` candidate, call `inspect-deck` with the returned `deck_id`
@@ -521,20 +632,20 @@ the matching component-profile authority. Both embed the
 **verbatim** PASS object from `work/narrative-validation.json`, and binds one
 `beat_id` to every selected page in the same order. Schema `1.0` is legacy
 fixture compatibility only and cannot be used for a new client delivery. For a
-substantive 10+ page production plan, compilation additionally requires at least six
+substantive 10+ page production plan, compilation additionally requires at least five
 source packages across five approved categories, with no package supplying more
-than four pages. This proves genuine page/component assembly without turning
-provenance into a target for random variety: lock the visual anchor first, then
+than eight pages. Mix-count is provenance, not a slide-count target and not a
+reason to drop lighthouse evidence or fill bodies with people-card templates.
+Lock the visual anchor first, then
 select compatible certified pages whose native bindability and media budget are
 also safe.
-At least 70% of a 10+ page plan must remain in the locked anchor **cluster**:
-the anchor signature and up to two registered compatible companion signatures
-are one cluster only when the compiler proves each signature's colour-family, tone and
-professional archetype compatible. A raw signature is only a page-level
-visual-description fingerprint; do not mistake corporate/minimal variants of
-the same cool professional system for a collage. Warm, green, ceremonial,
-neutral-light or otherwise incompatible pages remain outside the cluster and
-are rejected.
+At least 70% of a 10+ page plan must remain in the locked anchor **cluster**.
+Spine-deck pages (the cover work plus the directory/chapter work) count toward
+that coverage even when vision labels them infographic or mixed. The planner
+may then add up to three listed companions. Colour-family compatibility still
+rejects an *unused* warm signature, but a selected listed companion is allowed
+when unique grammar requires it. Do not drop chapters or clone a pyramid /
+lightbulb / stamp-grid just to keep every body page cool-profile compatible.
 
 ### Required style-cluster feasibility pass for substantive delivery
 
@@ -552,8 +663,8 @@ $PPTX_STUDIO_MANAGER plan-style-cluster \
   --style-cluster-output work/style-cluster-plan.json
 ```
 
-The input has `schema_version`, `suitability`, `slides` and an optional
-`locked_anchor_page_id`; its schema version is the literal
+The input has `schema_version`, `suitability`, `slides`, optional
+`locked_anchor_page_id`, and optional `style_contract`; its schema version is the literal
 **`pptx-studio-style-cluster-request.v1`** (never `"1.0"`). Each slide has
 `{beat_id, role, minimum_capacity}` and may add two fact-derived, value-free
 guards: `content_requirements` (`title`/`label`/`metric`/`body` → required
@@ -566,6 +677,12 @@ smallest valid start is:
 ```json
 {"schema_version":"pptx-studio-style-cluster-request.v1","suitability":"institutional-finance","slides":[{"beat_id":"cover","role":"cover","minimum_capacity":1}]}
 ```
+
+Do not request `title:1` on a native page whose certified title count is 0
+(three-column problem/solution boards). Raise `minimum_capacity` instead so
+`published <= 2 * capacity` still admits a 19–29 unit lighthouse or process
+page. Do not lower visual quality to 0.78 to rescue a comparison beat, and
+do not select `048-荣誉奖项` plaques as a substitute.
 
 For a `timeline`, `roadmap`, or `process` with `content_requirements`, the
 sequence contract is executable: declare exactly one `title`, equal nonzero
@@ -635,7 +752,8 @@ second-order narrative replan is allowed before stopping. It may merge only
 adjacent body beats from the same section when all of their facts and key
 messages remain explicit in one truthful grammar and the combined capacity is
 valid. It may not delete or defer an approved fact, remove a required
-structural page, merge across sections, or relabel a process/data relationship
+structural page (including the chapter divider for every `section_id` that
+still has a kept body), merge across sections, or relabel a process/data relationship
 as cards. Rewrite and revalidate `brief.normalized.json`,
 `narrative-plan.json`, `fact-store.v1.json` and every `recommended_beat` before
 calling the planner again; the new validated count is the delivery count.
@@ -649,7 +767,14 @@ character count of the one source-grounded visual title, approved section
 heading or complete approval request, not a fact count. The planner compares
 it with one certified native **title** surface only. A complete closing request
 is atomic: never split it over a title and decorative label merely to force a
-narrow ending page. When the formal project name
+narrow ending page. **Exception, same rule as cover:** under `brand-fill`, if
+the only title-long closing is a photographic skyline/cityscape whose pixels
+cannot take the locked primary, create a visual-title fact from a contiguous
+phrase of the approved CTA (record the source fragment locator), bind leftover
+title chrome with another contiguous phrase so sample `THANKS` does not
+survive, and bind the complete CTA to a native body/label on that same page
+when one exists. Do not ship the unrestyleable blue skyline because mix-count
+needed a 053 shelf. When the formal project name
 is too long, create a separate visual-title fact only from a contiguous,
 meaningful phrase already present in that approved title (record its precise
 source fragment locator), and bind the complete formal title to an ordinary
@@ -660,15 +785,16 @@ the formal title into a decorative title lockup.
 On `PASS`, copy the planner's `art_direction` and exact
 `recommended_slides` IDs into the schema-2.0 composition request. Those IDs
 already satisfy unique-page, anchor/fallback compatibility, cross-package
-page-quality, 6-package/5-category, four-pages-per-source and conservative
+page-quality, 4-package/2-category, eight-pages-per-source and conservative
 private dependency-media-budget constraints. The budget is calculated inside
 the private catalog and reported only as an aggregate; do not inspect source
 PPTX files or manually substitute a heavier candidate. The final physical ZIP
 size gate is still authoritative.
 The evidence reports `reused_page_instance_count` and
-`maximum_reuse_per_page`; zero is preferred. A nonzero count is valid only
-under the bounded rule above and still counts toward package/category
-diversity. They are a safe physical selection, not a visual score or a release decision.
+`maximum_reuse_per_page`; **zero is required**. A cloned visual skeleton
+(same pyramid, same radial cards, same lightbulb satellites, same stamp-grid)
+is a fail even when mix-count and lineage pass. They are a safe physical
+selection, not a visual score or a release decision.
 This v1 planner is for a normal fact/text-backed beat and deliberately excludes
 native chart/table/workbook pages: such a page may enter only through a future
 explicit complete structured-data contract, never from a few headline metrics.
@@ -987,6 +1113,117 @@ operator-provided runtime variables above. Confirm those exact paths still
 exist immediately before `query`, and stop with `RUNTIME_UNAVAILABLE` if
 either changes. Do not substitute an old global Skill directory, a historical
 `pptx-studio` installation or an unapproved renderer.
+
+After every visual change (restyle, page reselection, bind, or assemble),
+render and actually look at every affected slide image before the next edit.
+Do not batch several layout changes and only then open the deck. Cursor-local
+PNG read is the default; Agnes vision is allowed when the operator enables it.
+Do not upload commercial template previews. Operator screenshots with a red
+box and a note are the quality bar for that defect class, not a one-off pack
+comment. Treat each note as a Skill gate the next agent must catch.
+
+After a PASS pack, compare the **cover PNG and the closing PNG** (and any
+page the client just rejected). Planner `cool` plus lineage PASS is not a
+pixel pass: a teal vector cover (`#0F766E`) with a blue skyline photograph
+close is a hue fail because photograph pixels are never recolored. Reselect
+a restyleable geometric/family close. Do not keep the skyline because it
+was the only title≥16 surface or because mix-count wanted a 053 package.
+
+When the client rejects a mix-forced sparse 049/053 page (too-simple bars,
+unrelated botanical chrome), query **same-package / spine-family** pages
+with higher unlabeled vector chrome and a truthful role (`roadmap` for a
+dated plan, not a second 049 bar chart). Pin `component_key` when
+smallest-fit would drop a lead sentence into a column body. Bind dates to
+native label capacity (`1月` not `2026.01` when `max_chars` is 6). Frozen
+3D subject icons are not restyled; do not pick a denser page whose icons
+contradict the brief unless the client accepts that residual.
+
+Quality reference rank applies **when this brief names those samples**:
+农大「青而易橘」 is a 满版/bright/module-led energy bar, not a frozen
+palette and not an agriculture-photo license. Lighthouse TOC/chapter chrome
+is secondary grammar when that family is selected, not the Skill-wide look.
+The 高端集团企业文化发布会 cinematic launch is the weakest of those three
+references; do not chase it as the quality target unless the brief says so.
+
+Required template typefaces live in `assets/fonts/` (`catalog.json`).
+If a face is missing, download it with `scripts/ensure_skill_fonts.py`
+and install it. Never degrade to 微软雅黑 / 等线 / another display face.
+
+Rendered visual gates (look; do not paint OOXML):
+
+1. Cover and other hero titles must read as a board-grade display face.
+   Keep the selected template's native typefaces. Do not overwrite a
+   page's own display face with the compiler fallback stack
+   (`云峰飞云体` / `演示镇魂行楷`) unless that page already uses a
+   generic UI gothic. A cheap white-to-brand gradient is a fail. Do not
+   ship the page because the photograph is strong.
+2. Locked theme colour must reach every decorative fill, stroke and ring,
+   not only two compact beams. Large watermark type must sit above the
+   illustration and restyle to the theme. Compact side beams flatten to
+   locked primary; leftover source-hue chrome is a fail.
+3. Contrast is a whole-deck aesthetic class, not a one-capsule fix. After
+   restyle, every pill, bar, tag, button or dark chrome that received a brand
+   fill must keep readable text (typically light on primary). If one card is
+   invisible, scan the rest of the deck for the same pattern. Dark-on-dark is
+   a compiler contrast miss; do not hand-tint the run.
+4. Body/content pages follow this brief's StyleContract grammar:
+   the title lives in the content, and charts, tables, photo blocks and
+   filled modules do the talking. Do not restyle those bodies into a
+   规范模板 people-card plus a thin top wordmark. Cover, directory and
+   chapter divider use their own chrome. Do not paint a header, invent a
+   bitmap logo, or leave a native `LOGO` placeholder uncleared.
+5. **Empty visible modules fail.** Outlined white pills, icon boxes or
+   caption frames with no bound text are not “optional chrome”. If the
+   rendered page has a box with no words, the page is the wrong grammar
+   or the outline under-filled it: reselect or bind, do not ship.
+6. **Office people-card collages fail** for a text-only institutional
+   brief. Families `041`–`046` (二段 through 多段内容) are photo galleries
+   with stock office workers. The compiler must not select them for
+   `institutional-finance`. Do not keep them because visual quality is high
+   or because mix-count needs another package. A 057 page whose layout is a
+   **photographic centerpiece** (qipao, traditional attire, fashion model,
+   leftover `车企营销` chrome) is the same fail: vision may still label it
+   `multi-item` because of circular insets.
+7. **Repeated body grammar fails.** Adjacent evidence pages must not share
+   one visual skeleton, and the deck may not reuse the same content page
+   at all. A three-tier pyramid, a lightbulb with satellite cards, a
+   center-weighted dark KPI, or a stamp-grid used twice to “fill beats”
+   is a fail even if every box has text. Prefer one chart page, one table
+   page, one process/timeline page and one KPI page over cloning the only
+   three-item template. If the client already accepted the cover, keep that cover.
+8. **Label/card pairing must match.** A short tag on a card must describe
+   the sentence on that same card. Do not bind the same 30% or 85% fact to
+   two modules on one page, and do not leave a footer that says “三项指标”
+   on a seven-card radial or stamp-grid. Do not select a lightbulb-satellite,
+   pyramid, honor/certificate wall for an
+   institutional-finance board deck when another grammar exists. A wax-seal
+   stamp-grid may appear at most once, and never as a seven-card shell for
+   three acceptance KPIs.
+   Chapter ordinals (`0`/`1`/`2`) must not be bound into the
+   title lockup: they concatenate onto `建设方案` as `20建设方案`.
+9. **Washed single-hue pages fail the colour bar.** Restyle must remove
+   near-white brand washes so fills read as the locked primary **and** accent,
+   not a stiff pastel photocopy. Under `brand-fill`, large unlabeled vectors
+   and cards take solid contract colour. Compact beams flatten to primary;
+   large triangles and modules keep accent energy. Chase the locked
+   energy_class with certified finance-safe pages; do not import agriculture
+   photos, 048 honor plaques, 049 night-city trains
+   (`architectural visualization`), qipao/fashion photographic heroes, or
+   cinematic skyline closings as the quality look unless the brief names
+   that look. Under `brand-fill`, a closing whose rendered field is a blue
+   city/sky photograph is a fail even when the planner classified it `cool`
+   to match a teal cover. Do not let mix-count replace a spine chapter sibling with an
+   unrelated glass 3D-bar divider.
+10. **Cover and closing must share the locked hue family.** Open both PNGs.
+    Vector chrome must read as the locked primary and accent. A closing that
+    is still navy/blue sky after restyle is the wrong page, not a theme miss.
+11. **Fragment titles fail.** A chapter native title that can hold `月末结算`
+    must not ship as `月末结` or leftover `工作思`. Unbound single CJK
+    letters are sample copy except certified watermarks `问`/`答`. Fill the
+    native capacity with a complete source-grounded heading.
+
+If a gate fails, reselect or require the compiler fix; do not freehand fonts,
+z-order, colours or headers.
 
 Release only after all gates pass:
 

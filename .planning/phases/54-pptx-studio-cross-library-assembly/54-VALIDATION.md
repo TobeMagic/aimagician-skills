@@ -5,12 +5,13 @@
 | Gate | Evidence | Pass condition |
 |---|---|---|
 | Narrative count | `brief.normalized.json`, `narrative-plan.json` | Count comes from validated delivery beats; every page has intent, key message and merge/split rationale. |
-| Section continuity | Narrative validation report | Each divider has owned evidence within two pages; no divider/title-only chain remains. |
+| Section continuity | Narrative validation report | Each divider has owned evidence within two pages; no divider/title-only chain remains. For 10+ delivery pages, section dividers may not equal or outnumber body evidence pages. If bodies span two or more chapters, each of those `section_id`s still has a kept divider (`SECTION_RHYTHM_REQUIRED`). |
+| Merge losslessness | Narrative validation report | A merged body's facts remain on a kept same-section body; disappearing brief atoms fail closed. |
 | Retrieval | Deterministic query fixtures | Candidate IDs, rank and rejection reasons are stable and bounded. |
 | Runtime isolation | `runtime-health.json` plus clean-folder manifest | Certified catalog/observations/source package counts pass, while no private path, template byte or preview enters the initial client pack. |
 | Certification overlay | Catalog overlay + `runtime-health.json` + bounded query probes | Certification digest matches the current ledger; every active final-deny page is blocked; a known approved page remains retrievable. |
-| Style | Selection plan + style report | One anchor family is locked; any fallback is catalogued and justified. |
-| Mixed reuse | Assembly report | For substantive 10+ delivery pages: at least 6 packages, 5 categories, maximum 4 full pages/source, full page/component lineage. |
+| Style | Selection plan + theme lock + restyle report | One governed theme is locked; compiler restyles imported vector chrome, decorative picture recolor, and washed accent light fills; photograph pixels are unchanged. |
+| Mixed reuse | Assembly report | For substantive 10+ delivery pages: at least 4 packages, 2 categories, maximum 8 full pages/source as provenance, full page/component lineage. Visual pass is theme coverage and rendered cover/closing hue match. |
 | OPC integrity | Recursive verifier + fixtures | No unresolved/unsafe target or dangling XML relationship reference. |
 | Editability | OOXML/object report | Native text/shapes/charts/tables remain editable; no raster/HTML fallback counts. |
 | Visual geometry | Render/QA report | No overflow, overlap, distorted image, under-minimum typography, unexplained empty area or filler decoration. |
@@ -18,7 +19,7 @@
 | Sequence semantics | Timeline fixtures + physical candidate probe + rendered inspection | Every milestone binds one source-grounded date/action pair in chronological visual order; a selected timeline/roadmap has exactly the approved milestone-group count. |
 | Asset semantics | Suitability query + rendered inspection | Institutional output contains no template-owned public figure or unrelated identifiable portrait; client portraits require approved asset binding. |
 | PowerPoint | Exact final SHA + open/render evidence | Every slide visibly renders on the PowerPoint main canvas and can be edited. |
-| Replay | Pinned plans/digests | Matching versions replay byte-stably; mismatch fails with a migration report. |
+| Replay | Pinned plans/digests | Matching versions and theme-token digest replay byte-stably; mismatch fails with a migration report. |
 | Blind review | Three anonymous independent reports | No Blocker/Important; required visual threshold is met. |
 | Scenario coverage | Separate clean professional-report and academic-defense packs | Both derive their own narratives and page counts, use certified mixed assembly, and independently pass all release gates. |
 
@@ -106,7 +107,9 @@ academic acceptance deck gates.
 
 ## Explicit Non-Passes
 
-- A 15-page deck is not a pass merely because it has 15 pages.
+- A grammar-correct mixed deck that keeps source palettes is not visual
+  acceptance. Theme restyle of vector chrome is required.
+- Mix-count success is not a visual pass.
 - LibreOffice-only rendering is not PowerPoint evidence.
 - A complete single-source deck replay is not mixed-library acceptance.
 - A model self-score, a contact-sheet-only inspection, or an output without

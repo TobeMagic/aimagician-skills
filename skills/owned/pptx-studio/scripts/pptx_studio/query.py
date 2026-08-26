@@ -51,6 +51,42 @@ _INSTITUTIONAL_FINANCE_EXCLUSIONS = (
     # specific subject rather than neutral decoration.  Client-approved staff
     # portraits belong to the explicit asset-binding route, not this fallback.
     "speaker portrait", "keynote speaker", "celebrity", "public figure",
+    # Pixel review of institutional author runs found commercially tagged
+    # consumer/IoT/space/portrait pages that still passed because Agnes tags
+    # omitted the obvious subject word (for example a coffee-machine spec
+    # card labelled only “product features”). Keep the extra tokens as
+    # subject labels, not layout words.
+    "iot", "home automation", "smart speaker", "voice assistant",
+    "rocket", "shenzhou", "space exploration", "historical figure",
+    "image collage", "photographic background", "hr management",
+    "talent strategy", "extraction pressure", "product features",
+    "job recruitment", "career opportunities", "short video production",
+    "xunyang", "rural economy", "cold chain", "questionnaire analysis",
+    "carbon footprint",
+    "ad placement", "conversion funnel", "precision marketing",
+    "information flow advertising", "advertising",
+    # Office stock people-cards: photo galleries, team photos, empty icon
+    # pills. A text-only hospital/finance brief has no authority to keep them.
+    "team photos", "team collaboration", "multi-image gallery",
+    "image gallery", "professional workplace",
+    "portrait photos", "character profile",
+    # Vision often labels a qipao / dress-protocol hero as multi-item because
+    # the page has three circular insets. The photograph is still an unrelated
+    # commercial subject; a text-only hospital brief cannot recontextualize it.
+    "qipao", "cheongsam", "traditional attire", "dress code",
+    "photographic centerpiece",
+    # 3D night-city / high-speed-train chrome is the weakest institutional
+    # look. Tags say "architectural visualization", not "night city".
+    "architectural visualization",
+    # Consumer lifestyle quote cards (sleeping cat, noise-cancelling ads)
+    # passed because vision omitted "product showcase". Word-boundary ``cat``
+    # does not match catalog/category.
+    "cat", "noise cancellation", "lifestyle photography",
+    # Repeating these skeletons is a visual fail for board decks. They remain
+    # queryable under general; institutional-finance must pick another grammar.
+    "pyramid diagram", "lightbulb", "center-weighted",
+    "world map",
+    "certificates", "honor-display",
 )
 _ACADEMIC_DEFENSE_EXCLUSIONS = (
     # A defense may legitimately include research, methodology, clinical or
@@ -64,6 +100,9 @@ _ACADEMIC_DEFENSE_EXCLUSIONS = (
     "banana", "citrus", "farming", "farm", "agricultural", "agriculture",
     "sales", "sales proposal", "marketing", "campaign", "e-commerce",
     "app screenshots", "smartphone",
+    "historical figure", "image collage", "photographic background",
+    "nature-themed",
+    "team photos", "multi-image gallery", "image gallery",
 )
 # User-confirmed source categories are stronger evidence of a page's intended
 # structural role than an OCR/vision model's free-form description.  Visual
@@ -109,7 +148,11 @@ _ROLE_SEMANTIC_HINTS: dict[str, frozenset[str]] = {
         "quantitative analysis", "investment allocation", "budget breakdown",
         "government spending", "public finance",
     }),
-    "comparison": frozenset({"comparison", "chart", "table", "budget comparison", "year-over-year comparison", "cost_breakdown", "budget_analysis"}),
+    "comparison": frozenset({
+        "comparison", "chart", "table", "dashboard", "pie chart",
+        "budget comparison", "year-over-year comparison", "cost_breakdown",
+        "budget_analysis", "financial report", "data visualization",
+    }),
     "roadmap": frozenset({"roadmap", "work plan", "future planning", "strategy"}),
     "process": frozenset({"process", "flow", "workflow", "roadmap", "flowchart"}),
     "timeline": frozenset({"timeline", "milestone", "milestones", "schedule", "annual_work_plan"}),
@@ -163,6 +206,11 @@ def role_matches_page(page: Mapping[str, Any], observation: Mapping[str, Any], r
     }
     network_tags = _IRREDUCIBLE_SUBJECTS["department-network"] | _IRREDUCIBLE_SUBJECTS["team-network"]
     if terms & network_tags and role not in _NETWORK_ONLY_ROLES:
+        return False
+    # A quote or ending lockup is not a chapter divider, even when vision
+    # also labelled it `section`. Selecting it as both divider and closing
+    # exhausts the only high-quality cool CTA page in a professional cluster.
+    if role == "section" and str(page.get("category")) in {"053-金句模板", "039-结尾模板"}:
         return False
     # A commercial download category is a broad browsing shelf, not a proof
     # that every page retains that exact cardinal grammar. A page stored under
@@ -288,6 +336,43 @@ def _validate_request(request: Mapping[str, Any]) -> dict[str, Any]:
     return {"mode": mode, "role": role, "tags": _normal_tags(request.get("tags")), "style": style, "capacity": capacity, "limit": limit, "suitability": suitability, "candidate_ids": candidate_ids, "deck_id": deck_id}
 
 
+_INSTITUTIONAL_STOCK_PEOPLE_CATEGORIES = frozenset({
+    "041-二段内容",
+    "042-三段内容",
+    "043-四段内容",
+    "044-五段内容",
+    "045-六段内容",
+    "046-多段内容",
+    "047-人物介绍",
+    # Award plaques and stacked CERTIFICATE frames cannot host finance KPIs.
+    # Leftover Latin sample copy and 先进单位 seals survive restyle.
+    "048-荣誉奖项",
+})
+
+
+def institutional_people_card_unsafe(
+    page: Mapping[str, Any],
+    observation: Mapping[str, Any],
+    *,
+    suitability: str,
+) -> bool:
+    """Reject 规范模板 n-item people-card families for institutional briefs.
+
+    Those shelves are photo collages with empty icon pills. A text-only
+    hospital or finance deck has no client portraits with which to replace
+    them. Honor-award (048) certificate walls are the same class of miss:
+    leftover plaques cannot host settlement KPIs. ``observation`` is accepted
+    for call-site symmetry; category is the durable signal because vision
+    often omits the word ``photo``.
+    """
+
+    del observation
+    return (
+        suitability == "institutional-finance"
+        and page.get("category") in _INSTITUTIONAL_STOCK_PEOPLE_CATEGORIES
+    )
+
+
 def _suitability_safe(observation: Mapping[str, Any], *, profile: str) -> bool:
     """Reject subject matter certified as incompatible with the locked brief."""
 
@@ -316,7 +401,42 @@ def _suitability_safe(observation: Mapping[str, Any], *, profile: str) -> bool:
         if profile == "academic-defense"
         else ()
     )
-    return not any(excluded(token) for token in exclusions)
+    if any(excluded(token) for token in exclusions):
+        return False
+    # A text-only institutional brief has no client product photography.
+    # Vision often labels consumer-spec cards `product` even when the
+    # commercial subject word is missing from tags.
+    if profile == "institutional-finance":
+        suggested = observation.get("suggested_roles")
+        if isinstance(suggested, list) and any(
+            isinstance(item, str) and item.casefold() == "product"
+            for item in suggested
+        ):
+            return False
+    return True
+
+
+def is_photographic_skyline_hero(observation: Mapping[str, Any]) -> bool:
+    """True when vision recorded a full-bleed city/sky photograph.
+
+    Restyle cannot recolor those pixels. Under ``brand-fill`` they read as a
+    different hue family from a teal/green vector deck even when the derived
+    style signature is classified cool (the vision vocabulary records
+    ``skyline`` instead of repeating ``blue``).
+    """
+
+    blob = " ".join(
+        [
+            *[item for item in observation.get("semantic_tags", ()) if isinstance(item, str)],
+            *[item for item in observation.get("visual_style", ()) if isinstance(item, str)],
+            str(observation.get("composition") or ""),
+        ]
+    ).casefold()
+    return (
+        "skyline" in blob
+        or "cityscape" in blob
+        or "architectural visualization" in blob
+    )
 
 
 def _capacity(page: Mapping[str, Any], region: Mapping[str, Any] | None) -> int:
@@ -452,6 +572,8 @@ def query_catalog(
         if observation is None:
             continue
         if not _suitability_safe(observation, profile=query["suitability"]):
+            continue
+        if institutional_people_card_unsafe(page, observation, suitability=query["suitability"]):
             continue
         page_id = str(page.get("page_id"))
         required_regions = minimum_distinct_client_facts(query["role"])

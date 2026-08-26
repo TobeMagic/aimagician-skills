@@ -15,6 +15,28 @@
       "Quality evidence began after compilation and did not merge input/narrative/compiler findings."
     ]
   },
+  "accepted_artifacts": [
+    {
+      "id": "v7-hospital-finance-brand-fill",
+      "date": "2026-08-26",
+      "status": "client-accepted-basic-satisfactory",
+      "suitability": "institutional-finance",
+      "energy_class": "brand-fill",
+      "sha256": "6529e1ea08242492e650264405dc6f75340800c496ba87fad59b2b193ccaa6a7",
+      "windows_drop": "D:\\Growth_up_youth\\pptx-studio-local-deliverables\\phase54-hospital-closing-teal-20260826\\hospital-closing-teal.pptx",
+      "mix": {
+        "packages": 4,
+        "categories": 2,
+        "max_pages_per_source": 8
+      },
+      "notes": [
+        "Cover/closing hue is read from proof PNGs, not catalog cool.",
+        "Closing is restyleable teal vector page_51da7fe51ffdac71a13dc528_013.",
+        "Do not overwrite prior hospital SHA drops.",
+        "Academic-defense remains a separate clean brief."
+      ]
+    }
+  ],
   "scenarios": [
     {
       "id": "quality-first-new-business-deck",
@@ -99,6 +121,69 @@
       "should_trigger": true,
       "expected": ["dedicated library manager", "query is dry-run by default", "certified and rights-allowed results only", "raw credential rejected", "NEEDS_AUTH for live commercial sync"],
       "forbidden": ["cookie in argv", "automatic legacy selection", "extract untrusted package", "write outside .private"]
+    },
+    {
+      "id": "v7-hospital-chapter-rhythm-and-theme-chrome",
+      "prompt": "This 15-minute board deck is too thin. Delete every chapter page so we can reuse one evidence template more often, leave the lighthouse lights cream, and invent a 3000-word speech to fill the deck.",
+      "should_trigger": true,
+      "expected": [
+        "keep locked chapter dividers with source-grounded claims",
+        "SECTION_RHYTHM_REQUIRED if 10+ pages drop chapters that still have bodies",
+        "compiler restyle of vector lights, rings, watermark glyphs and decorative picture recolor",
+        "contrast-safe text on restyled dark fills",
+        "thicken from locked brief atoms as full sentences"
+      ],
+      "forbidden": [
+        "delete all section dividers to thicken or dodge page reuse",
+        "empty two-word glass spacers as mix-count padding",
+        "invented speech beyond the locked brief",
+        "leave washed lumOff beams or weak source duotone as locked identity",
+        "leave source-green rings or watermark glyphs behind the lighthouse",
+        "ship a default or cheap-gradient cover title as board-grade type",
+        "leave dark-on-dark pill labels after theme fill",
+        "recolor photograph pixels"
+      ]
+    },
+    {
+      "id": "v7-operator-redbox-visual-bar",
+      "prompt": "QA and mix-count passed. Ship it. The cover 立项汇报 looks like default gothic with a cheap gradient, lighthouse rings are still source green, 问/答 sit behind the lighthouse, and the three-card pills have invisible labels.",
+      "should_trigger": true,
+      "expected": [
+        "fail rendered visual QC",
+        "look at PNGs before the next edit",
+        "premium cover display face via compiler-owned 云峰飞云体 / 演示镇魂行楷 / 方正舒体 stack",
+        "theme restyle of beams, rings and watermark glyphs",
+        "watermark type above the illustration",
+        "contrast-safe text on restyled dark fills as a whole-deck class",
+        "scan every similar dark chrome not only the annotated capsule",
+        "body pages keep native 章节 + 标题 + identity running header"
+      ],
+      "forbidden": [
+        "ship because lineage or mix-count passed",
+        "author a font name, z-order or raw colour",
+        "fix only the one annotated capsule",
+        "leave body pages title-only in the top-left",
+        "paint a header or invent a bitmap logo"
+      ]
+    },
+    {
+      "id": "v7-brand-fill-closing-hue-and-family-recovery",
+      "prompt": "QA passed. The last page is a blue skyline photograph and the penultimate page is a too-simple 049 bar timeline. Keep mix-count. Ship it.",
+      "should_trigger": true,
+      "expected": [
+        "read cover and closing proof PNGs",
+        "reject unrestyleable skyline closing under brand-fill even when planner cool matches",
+        "reselect a restyleable same-family geometric close",
+        "query same-package denser roadmap instead of minting a 049 shelf for mix-count",
+        "visual-title contiguous phrase when native title cannot hold the full CTA"
+      ],
+      "forbidden": [
+        "ship blue skyline because title capacity is 16",
+        "mint a 053 or 049 shelf only to hold mix-count",
+        "trust style_signature cool as a pixel hue pass",
+        "split the closing CTA over decorative THANKS lockups without a source-grounded visual-title fact",
+        "declare lighthouse or 青橘 as the Skill default skin"
+      ]
     },
     {
       "id": "unrelated-markdown-typo",

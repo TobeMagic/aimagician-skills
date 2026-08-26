@@ -1,0 +1,117 @@
+{
+  "library": "pptx-studio/assets/fonts",
+  "policy": "Never degrade a template typeface to YaHei, DengXian, or another display face. If a required family is missing, download it into this library and install it. Git-ignored binaries; restore with scripts/ensure_skill_fonts.py.",
+  "system_faces_skip": [
+    "微软雅黑",
+    "微软雅黑 Light",
+    "等线",
+    "等线 Light",
+    "宋体",
+    "新細明體",
+    "Arial",
+    "Times New Roman",
+    "Calibri"
+  ],
+  "faces": [
+    {
+      "family": "演示夏行楷",
+      "file": "Slidexiaxing-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/maoken-fonts/slidefont/main/fonts/Slidexiaxing-Regular.ttf"
+    },
+    {
+      "family": "演示佛系体",
+      "file": "Slidefu-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/maoken-fonts/slidefont/main/fonts/Slidefu-Regular.ttf"
+    },
+    {
+      "family": "演示悠然小楷",
+      "file": "Slideyouran-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/maoken-fonts/slidefont/main/fonts/Slideyouran-Regular.ttf"
+    },
+    {
+      "family": "演示春风楷",
+      "file": "Slidechunfeng-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/maoken-fonts/slidefont/main/fonts/Slidechunfeng-Regular.ttf"
+    },
+    {
+      "family": "演示秋鸿楷",
+      "file": "Slideqiuhong-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/maoken-fonts/slidefont/main/fonts/Slideqiuhong-Regular.ttf"
+    },
+    {
+      "family": "演示流云楷",
+      "file": "Slidefontliuyun-Regular.ttf",
+      "source": "https://raw.githubusercontent.com/X-Xcc/Simulate/main/web/public/fonts/%E6%BC%94%E7%A4%BA%E6%B5%81%E4%BA%91%E6%A5%B7.ttf"
+    },
+    {
+      "family": "方正字迹-龙吟体 简",
+      "file": "FZZJ-LongYTJW.ttf",
+      "source": "https://raw.githubusercontent.com/JIEJOE-Visual/maa/main/fonts/FZZJ-LongYTJW.ttf"
+    },
+    {
+      "family": "创客贴金刚体",
+      "file": "CKTKingkong.ttf",
+      "source": "https://raw.githubusercontent.com/Bingo5422/banwogaofei/main/banwogaofei/Resources/%E5%AD%97%E4%BD%93/CKTKingkong.ttf"
+    },
+    {
+      "family": "思源黑体 CN Regular",
+      "file": "SourceHanSansCN-Regular.otf",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/release/SubsetOTF/CN/SourceHanSansCN-Regular.otf"
+    },
+    {
+      "family": "思源黑体 CN Normal",
+      "file": "SourceHanSansCN-Normal.otf",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/release/SubsetOTF/CN/SourceHanSansCN-Normal.otf"
+    },
+    {
+      "family": "思源黑体 CN Bold",
+      "file": "SourceHanSansCN-Bold.otf",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/release/SubsetOTF/CN/SourceHanSansCN-Bold.otf"
+    },
+    {
+      "family": "思源宋体 CN Heavy",
+      "file": "SourceHanSerifCN-Heavy.otf",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/SubsetOTF/CN/SourceHanSerifCN-Heavy.otf"
+    },
+    {
+      "family": "阿里巴巴普惠体 R",
+      "file": "Alibaba-PuHuiTi-Regular.otf",
+      "source": "https://raw.githubusercontent.com/liruifengv/alibaba-puhuiti/master/alibabaFont/zh-cn/Alibaba-PuHuiTi-Regular.otf"
+    },
+    {
+      "family": "阿里巴巴普惠体 M",
+      "file": "Alibaba-PuHuiTi-Medium.otf",
+      "source": "https://raw.githubusercontent.com/liruifengv/alibaba-puhuiti/master/alibabaFont/zh-cn/Alibaba-PuHuiTi-Medium.otf"
+    },
+    {
+      "family": "阿里巴巴普惠体 B",
+      "file": "Alibaba-PuHuiTi-Bold.otf",
+      "source": "https://raw.githubusercontent.com/liruifengv/alibaba-puhuiti/master/alibabaFont/zh-cn/Alibaba-PuHuiTi-Bold.otf"
+    }
+  ],
+  "local_seed": [
+    {
+      "family": "演示镇魂行楷",
+      "file": "SlideTownsoul-Regular.ttf",
+      "copy_from": [
+        "/home/aimagician/.local/share/fonts/pptx-studio/SlideTownsoul-Regular.ttf",
+        "/mnt/c/Users/AImagician/AppData/Local/Microsoft/Windows/Fonts/SlideTownsoul-Regular.ttf"
+      ]
+    },
+    {
+      "family": "云峰飞云体",
+      "file": "云峰飞云体.ttf",
+      "copy_from": [
+        "/home/aimagician/.local/share/fonts/pptx-studio/云峰飞云体.ttf",
+        "/mnt/c/Users/AImagician/AppData/Local/Microsoft/Windows/Fonts/云峰飞云体.ttf"
+      ]
+    },
+    {
+      "family": "方正舒体",
+      "file": "FZSTK.TTF",
+      "copy_from": [
+        "/home/aimagician/.local/share/fonts/pptx-studio/FZSTK.TTF"
+      ]
+    }
+  ]
+}

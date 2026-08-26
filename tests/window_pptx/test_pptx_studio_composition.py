@@ -14,7 +14,7 @@ SCRIPT_ROOT = REPO_ROOT / "skills" / "owned" / "pptx-studio" / "scripts"
 sys.path.insert(0, str(SCRIPT_ROOT))
 
 from pptx_studio.component_profiles import catalog_sha256, component_profile_sha256, load_component_profiles  # noqa: E402
-from pptx_studio.composition import CompositionError, _mixed_library_evidence, _style_anchor_evidence, _validate_request, compile_composition, serialize_composition_plan, style_signature, verify_composition_replay_lock  # noqa: E402
+from pptx_studio.composition import CompositionError, _mixed_library_evidence, _style_anchor_evidence, _style_profiles_compatible, _validate_request, compile_composition, serialize_composition_plan, style_signature, verify_composition_replay_lock  # noqa: E402
 from pptx_studio.query import role_matches_page  # noqa: E402
 from manage_pptx_studio_library import run  # noqa: E402
 
@@ -86,7 +86,71 @@ def _request(signatures: dict[str, str], *, strategy: str = "exact_deck") -> dic
     }
 
 
-def test_exact_deck_composition_is_stable_and_schema_valid() -> None:
+def test_cool_and_green_professional_pages_may_share_an_institutional_cluster() -> None:
+    cool = {"archetype": "corporate", "tone": "balanced", "color_family": "cool"}
+    green = {"archetype": "minimal", "tone": "light", "color_family": "green"}
+    warm = {"archetype": "corporate", "tone": "balanced", "color_family": "warm"}
+    infographic = {"archetype": "infographic", "tone": "balanced", "color_family": "green"}
+    assert _style_profiles_compatible(cool, green)
+    assert _style_profiles_compatible(green, cool)
+    assert not _style_profiles_compatible(cool, warm)
+    assert not _style_profiles_compatible(cool, infographic)
+    mixed = {"archetype": "minimal", "tone": "balanced", "color_family": "mixed"}
+    assert _style_profiles_compatible(cool, mixed)
+    assert _style_profiles_compatible(mixed, cool)
+    assert not _style_profiles_compatible(mixed, warm)
+
+
+def test_composition_rejects_brand_fill_skyline_closing() -> None:
+    catalog, observations, signatures = _fixture()
+    closing_id = "page_aaaaaaaaaaaaaaaaaaaaaaaa_002"
+    observations[closing_id]["observation"]["visual_style"] = [  # type: ignore[index]
+        "corporate", "gradient", "inspirational", "minimalist", "modern", "skyline",
+    ]
+    request = _request(signatures)
+    request["art_direction"].update(  # type: ignore[union-attr]
+        {
+            "theme_id": "executive-light",
+            "energy_class": "brand-fill",
+            "brand": {"primary": "#0F766E", "accent": "#EA580C"},
+        }
+    )
+
+    with pytest.raises(CompositionError, match="CLOSING_PHOTOGRAPHIC_HUE_INCOMPATIBLE"):
+        compile_composition(catalog, observations=observations, request=request)
+
+
+def test_composition_pins_optional_theme_lock() -> None:
+    catalog, observations, signatures = _fixture()
+    request = _request(signatures)
+    request["art_direction"].update(  # type: ignore[union-attr]
+        {
+            "theme_id": "executive-light",
+            "brand": {"primary": "#1F4FA9", "accent": "#0F766E"},
+        }
+    )
+    plan = compile_composition(catalog, observations=observations, request=request)
+    assert plan["art_direction"]["theme_id"] == "executive-light"
+    assert plan["art_direction"]["brand"]["primary"] == "#1F4FA9"
+    assert plan["art_direction"]["brand"]["accent"] == "#0F766E"
+    request["art_direction"]["energy_class"] = "brand-fill"
+    plan = compile_composition(catalog, observations=observations, request=request)
+    assert plan["art_direction"]["energy_class"] == "brand-fill"
+    request_schema = json.loads(
+        (
+            REPO_ROOT
+            / "skills"
+            / "owned"
+            / "pptx-studio"
+            / "schemas"
+            / "pptx-studio-composition-request.v1.schema.json"
+        ).read_text(encoding="utf-8")
+    )
+    validate(request, request_schema)
+    with pytest.raises(CompositionError, match="THEME_ID_INVALID"):
+        bad = copy.deepcopy(request)
+        bad["art_direction"]["theme_id"] = "not-a-theme"  # type: ignore[index]
+        compile_composition(catalog, observations=observations, request=bad)
     catalog, observations, signatures = _fixture()
     request = _request(signatures)
     first = compile_composition(catalog, observations=observations, request=request)
@@ -246,6 +310,101 @@ def test_mixed_library_guard_accepts_a_bounded_eight_package_six_category_plan()
         "source_category_count": 6,
         "maximum_pages_from_one_source": 2,
     }
+
+
+def test_mixed_library_guard_accepts_four_packages_and_two_categories_without_skyline_shelf() -> None:
+    """A restyleable family close must not mint a 053 skyline just for mix-count."""
+
+    package_ids = [chr(ord("a") + index) * 64 for index in range(4)]
+    categories = ["003-封面模板", "057-优秀作品"]
+    slides = [
+        {
+            "source": {
+                "package_sha256": package_ids[index % len(package_ids)],
+                "category": categories[index % len(categories)],
+                "page_id": f"page_{package_ids[index % len(package_ids)][:24]}_{index:03d}",
+            }
+        }
+        for index in range(14)
+    ]
+
+    result = _mixed_library_evidence(slides)
+
+    assert result["enforced"] is True
+    assert result["source_package_count"] == 4
+    assert result["source_category_count"] == 2
+    assert result["maximum_pages_from_one_source"] <= 8
+
+
+def test_mixed_library_guard_accepts_three_categories_when_family_roadmap_replaces_timeline_shelf() -> None:
+    """A same-family work plan must not mint a 049 bar-timeline just for mix-count."""
+
+    package_ids = [chr(ord("a") + index) * 64 for index in range(5)]
+    categories = ["003-封面模板", "057-优秀作品", "053-金句模板"]
+    slides = [
+        {
+            "source": {
+                "package_sha256": package_ids[index % len(package_ids)],
+                "category": categories[index % len(categories)],
+                "page_id": f"page_{package_ids[index % len(package_ids)][:24]}_{index:03d}",
+            }
+        }
+        for index in range(14)
+    ]
+
+    result = _mixed_library_evidence(slides)
+
+    assert result["enforced"] is True
+    assert result["source_package_count"] == 5
+    assert result["source_category_count"] == 3
+    assert result["maximum_pages_from_one_source"] <= 8
+
+
+def test_mixed_library_guard_accepts_four_categories_when_packages_and_page_cap_hold() -> None:
+    """A lighthouse spine must not mint a fifth category via a glass spacer."""
+
+    package_ids = [chr(ord("a") + index) * 64 for index in range(6)]
+    categories = ["003-封面模板", "057-优秀作品", "049-时间轴图", "053-金句模板"]
+    slides = [
+        {
+            "source": {
+                "package_sha256": package_ids[index % len(package_ids)],
+                "category": categories[index % len(categories)],
+                "page_id": f"page_{package_ids[index % len(package_ids)][:24]}_{index:03d}",
+            }
+        }
+        for index in range(14)
+    ]
+
+    result = _mixed_library_evidence(slides)
+
+    assert result["enforced"] is True
+    assert result["source_package_count"] == 6
+    assert result["source_category_count"] == 4
+    assert result["maximum_pages_from_one_source"] <= 8
+
+
+def test_mixed_library_counts_distinct_page_ids_not_section_repeats() -> None:
+    package_ids = [chr(ord("a") + index) * 64 for index in range(6)]
+    categories = ["003-封面模板", "036-目录模板", "037-章节模板", "041-二段内容", "049-时间轴图", "050-架构流程"]
+    divider = "page_" + "c" * 24 + "_001"
+    slides = []
+    for index in range(10):
+        package = package_ids[index % 6]
+        category = categories[index % 6]
+        page_id = divider if category == "037-章节模板" else f"page_{package[:24]}_{index:03d}"
+        slides.append({
+            "source": {
+                "package_sha256": package,
+                "category": category,
+                "page_id": page_id,
+            }
+        })
+
+    result = _mixed_library_evidence(slides)
+
+    assert result["maximum_pages_from_one_source"] <= 8
+    assert result["source_package_count"] == 6
 
 
 def test_style_anchor_guard_rejects_a_collage_with_excessive_fallback_pages() -> None:
@@ -665,6 +824,24 @@ def test_page_assembly_rejects_warm_fallback_from_cool_anchor() -> None:
         compile_composition(catalog, observations=observations, request=request)
 
 
+def test_page_assembly_allows_selected_listed_mixed_companion() -> None:
+    catalog, observations, signatures = _fixture()
+    observations["page_aaaaaaaaaaaaaaaaaaaaaaaa_001"]["observation"]["visual_style"] = ["corporate", "blue"]  # type: ignore[index]
+    observations["page_cccccccccccccccccccccccc_001"]["observation"]["visual_style"] = ["corporate", "red"]  # type: ignore[index]
+    signatures = {str(page["page_id"]): style_signature(page, observations) for page in catalog["pages"]}  # type: ignore[index]
+    request = _request(signatures, strategy="page_assembly")
+    _select_other_deck(request, signatures)
+    request["slides"][1].update({  # type: ignore[index]
+        "role": "process",
+        "candidate_ids": ["page_cccccccccccccccccccccccc_001"],
+        "selected_candidate_id": "page_cccccccccccccccccccccccc_001",
+        "minimum_capacity": 60,
+    })
+    # A planner-selected honor/process companion is listed and used. Listing
+    # the same warm signature without selecting that page still fails above.
+    assert compile_composition(catalog, observations=observations, request=request)["status"] == "PASS"
+
+
 def test_page_assembly_allows_dark_cool_professional_cadence_page() -> None:
     catalog, observations, signatures = _fixture()
     observations["page_aaaaaaaaaaaaaaaaaaaaaaaa_001"]["observation"]["visual_style"] = ["corporate", "blue"]  # type: ignore[index]
@@ -833,7 +1010,7 @@ def test_page_assembly_rejects_repeated_physical_source_before_materialization()
         compile_composition(catalog, observations=observations, request=request)
 
 
-def test_page_assembly_allows_one_nonadjacent_same_role_repeat_in_substantive_deck() -> None:
+def test_page_assembly_rejects_a_content_page_repeat_in_a_board_deck() -> None:
     _catalog, _observations, signatures = _fixture()
     request = _request(signatures, strategy="page_assembly")
     repeated = "page_" + "d" * 24 + "_001"
@@ -847,10 +1024,8 @@ def test_page_assembly_allows_one_nonadjacent_same_role_repeat_in_substantive_de
         for index in range(1, 11)
     ]
 
-    strategy, _art, slides, _validation = _validate_request(request)
-
-    assert strategy == "page_assembly"
-    assert len(slides) == 10
+    with pytest.raises(CompositionError, match="PAGE_SOURCE_DUPLICATE"):
+        _validate_request(request)
 
 
 def test_page_assembly_rejects_adjacent_or_structural_repeat() -> None:

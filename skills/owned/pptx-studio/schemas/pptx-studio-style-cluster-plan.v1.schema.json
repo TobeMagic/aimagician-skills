@@ -15,7 +15,10 @@
       "properties": {
         "anchor_page_id": {"type": "string", "minLength": 1},
         "allowed_style_signatures": {"type": "array", "minItems": 1, "maxItems": 3, "uniqueItems": true, "items": {"type": "string", "pattern": "^style_[0-9a-f]{24}$"}},
-        "suitability": {"enum": ["general", "institutional-finance"]}
+        "suitability": {"enum": ["general", "institutional-finance"]},
+        "energy_class": {"enum": ["brand-fill", "restrained"]},
+        "theme_id": {"type": "string", "enum": ["executive-light", "executive-dark", "technology", "finance-investor", "marketing-vibrant", "ecommerce-editorial", "education-training", "public-enterprise"]},
+        "brand": {"type": "object", "additionalProperties": false, "minProperties": 1, "properties": {"primary": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}, "accent": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}, "background": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}}}
       }
     },
     "recommended_slides": {"type": "array"},

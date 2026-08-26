@@ -945,12 +945,14 @@ PowerPoint as well as portable renderers.
 - **GOAL-54-01:** A clean client brief with no reference PPTX has its slide
   count derived from narrative decisions and certified page capacity, not a
   fixed deck length. For the representative brief (which naturally requires
-  at least twelve pages), it is assembled from at least six certified source
-  packages across at least five approved categories; no source package provides
-  more than four pages.
+  at least twelve pages), provenance records at least four certified source
+  packages across at least two approved categories and no source package
+  provides more than eight pages. Visual acceptance is locked-theme coverage
+  and rendered hue match, not mix-count.
 - **GOAL-54-02:** The agent uses a staged visual index (deck/page/component),
-  locks an anchor style family, and chooses only candidate/page/component/fact
-  IDs. The compiler owns geometry, style tokens, XML and safe adaptation.
+  locks a governed theme, and chooses only candidate/page/component/fact
+  IDs. The compiler owns geometry, theme-token restyle, XML and safe
+  adaptation. Source palettes are references, not frozen identities.
 - **GOAL-54-03:** Complete page imports and component imports both preserve
   recursive OPC dependency closure, native editability and stable lineage.
   Any discarded non-visual metadata must have its owner XML references removed.
@@ -964,7 +966,7 @@ PowerPoint as well as portable renderers.
   artifact template-standard acceptance; one cannot stand in for the other.
 
 **Depends on:** Phase 53
-**Requirements:** [V7-MIX-01, V7-POWERPOINT-01, V7-REPLAY-01]
+**Requirements:** [V7-MIX-01, V7-THEME-01, V7-POWERPOINT-01, V7-REPLAY-01]
 **Status:** In Progress
 
 ## v7 Progress

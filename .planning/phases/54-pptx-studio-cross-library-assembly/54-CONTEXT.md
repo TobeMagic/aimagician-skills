@@ -12,26 +12,30 @@ its `.private` root). This declared resolution path is outside the client
 folder and is verified by `runtime-check`; no discovery scan is permitted.
 
 The authoring agent follows: discuss missing requirements → lock narrative,
-audience and success criterion → select theme/style anchor → retrieve a
-bounded deck/page shortlist → retrieve components only when a complete page
-cannot express the fact grammar → submit ID-only composition/binding plan →
-compiler assembles/adapts → harness checks and repairs only declared-safe
-slots → independent review.
+audience and success criterion → lock a governed theme → retrieve a bounded
+deck/page shortlist by grammar and capacity → retrieve components only when a
+complete page cannot express the fact grammar → submit ID-only
+composition/binding plan → compiler restyles imported vector chrome to the
+locked tokens, then binds facts → harness checks and repairs only
+declared-safe slots → independent review.
 
 ## Decisions Already Locked
 
 - `gpt-5.6-terra` medium is the first acceptance author.
-- The model may choose narrative, candidate/page/component IDs and fact/asset
-  IDs; it may not author geometry, raw colours, fonts, OOXML, code or a
-  release result.
-- One dominant style family is mandatory. Compatible fallback is catalogued,
-  bounded and explainable; random variation is prohibited.
+- The model may choose narrative, candidate/page/component IDs, a governed
+  `theme_id` with optional contrast-safe brand overrides, and fact/asset IDs;
+  it may not author geometry, raw colours, fonts, OOXML, code or a release
+  result. The compiler owns theme-token restyle of imported vector chrome.
+- One locked theme is mandatory. Source palettes are references. Compatible
+  grammar fallback is catalogued, bounded and explainable; random variation
+  is prohibited.
 - The agent derives page count from narrative decisions, fact density and
   certified capacity. It must produce a page-rationale ledger and merge
   under-filled or split over-capacity beats. For a substantive acceptance
-  brief of 10+ pages, it uses at least 6 packages / 5 categories
-  and no package contributes over 4 pages. Both whole pages and components
-  must have physical provenance.
+  brief of 10+ pages, provenance uses at least 4 packages / 2 categories
+  and no package contributes over 8 pages. Visual pass is locked-theme
+  coverage and rendered hue match, not mix-count. Both whole pages and
+  components must have physical provenance.
 - The private catalog consumes the final certified-core visual disposition.
   Hash-matched `deny` pages are blocked through physical assembly, and runtime
   rejects a stale certification overlay rather than trusting old eligibility.
@@ -294,6 +298,26 @@ green/teal or warm component profiles from entering through a visually
 compatible host page. The curation search therefore remains open for genuine
 cool-professional title/statement and four/five-card sources rather than
 lowering the gate or relabelling an unsuitable page.
+
+## 2026-08-20 Theme Restyle Contract
+
+Windows review of the 2026-08-19 hospital pack rejected collage tone. The user
+then locked: templates are references; the agent locks one theme; the
+compiler discards source colours on imported vector chrome and retunes from
+tokens; photographs stay un-recolored; mix 6/5/4 is provenance. Plan:
+`54-04-PLAN.md`. The 2026-08-19 hospital SHA is not accepted.
+
+## 2026-08-26 Hospital Quality Freeze
+
+The client accepted the institutional-finance hospital pack as basic
+satisfactory quality. Exact SHA
+`6529e1ea08242492e650264405dc6f75340800c496ba87fad59b2b193ccaa6a7`. Mix
+provenance on that pack is 4 packages / 2 categories (003 cover + 057
+family). Forcing 6 packages / 5 categories minted unrestyleable 053
+skyline and 049 botanical pages; those floors are superseded. Compiler
+and Skill now enforce 4 / 2 / 8. Cover/closing hue is read from proof
+PNGs, not catalog `cool`. Academic-defense remains a separate clean
+brief. PowerPoint main-canvas and fresh blinds remain open.
 
 ## Non-goals
 

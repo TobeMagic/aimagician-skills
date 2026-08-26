@@ -5,9 +5,9 @@ milestone_name: PPTX Studio Curated Composition
 current_phase: 54
 current_phase_name: Cross-Library Component Assembly and PowerPoint Compatibility
 status: in_progress
-stopped_at: Phase 54 fixed canvas insertion and component-source style gating are implemented; 169 focused regressions pass. Curate cool-professional title/statement and KPI sources, then resume professional-report author run and academic-defense acceptance
-last_updated: "2026-08-17T00:00:00+08:00"
-last_activity: 2026-08-17
+stopped_at: Hospital institutional-finance pack client-accepted as basic-satisfactory quality. SHA 6529e1ea08242492e650264405dc6f75340800c496ba87fad59b2b193ccaa6a7. Mix provenance 4 packages / 2 categories / 8 pages-per-source. Next: independent academic-defense pack. PowerPoint main-canvas and fresh blinds remain open.
+last_updated: "2026-08-26T13:20:00+08:00"
+last_activity: 2026-08-26
 progress:
   total_phases: 54
   completed_phases: 48
@@ -74,7 +74,7 @@ Status: In Progress — the former Phase 53 fixed 15-page replay is retained as
 a same-source PowerPoint regression baseline only. The production workflow now
 derives page count from a narrative rationale ledger and must assemble an
 editable coherent deck from multiple certified source packages/components.
-Last Activity: 2026-08-14
+Last Activity: 2026-08-26
 
 ### Preserved Control-Plane History
 

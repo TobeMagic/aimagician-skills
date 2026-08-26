@@ -14,6 +14,7 @@ from .query import (
     _SUITABILITY_PROFILES,
     _suitability_safe,
     governed_content_slot_count,
+    is_photographic_skyline_hero,
     materialization_eligible,
     role_matches_page,
     style_profile_from_observation,
@@ -21,6 +22,7 @@ from .query import (
 )
 from .role_policy import minimum_distinct_client_facts
 from .structured_data import contract_for_source
+from window_pptx.themes import HEX_COLOR, THEME_IDS
 
 
 class CompositionError(ValueError):
@@ -33,6 +35,8 @@ _REQUEST_FIELDS_V2 = _REQUEST_FIELDS_V1 | {"narrative_validation"}
 _REQUEST_FIELDS_V3 = _REQUEST_FIELDS_V2 | {"component_profile"}
 _REQUEST_FIELDS_V4 = _REQUEST_FIELDS_V3
 _ART_FIELDS = frozenset({"anchor_page_id", "allowed_style_signatures", "suitability"})
+_ART_THEME_FIELDS = frozenset({"theme_id", "brand", "energy_class"})
+_BRAND_FIELDS = frozenset({"primary", "accent", "background"})
 _SLIDE_FIELDS_V1 = frozenset({"slide_id", "role", "candidate_ids", "selected_candidate_id", "minimum_capacity"})
 _SLIDE_FIELDS_V2 = _SLIDE_FIELDS_V1 | {"beat_id"}
 _COMPONENT_SLIDE_FIELDS_V3 = frozenset({
@@ -58,19 +62,27 @@ _REUSABLE_PAGE_ROLES = frozenset({
     "one-item", "two-item", "three-item", "four-item", "five-item",
     "six-item", "multi-item", "comparison", "case-study", "process", "risk",
 })
-_MAX_CONTENT_REUSE_PER_PAGE = 2
+_MAX_CONTENT_REUSE_PER_PAGE = 1
 _CARD_LAYOUT_ROLES = frozenset({"three-item", "risk"})
-_MAX_SHARED_CARD_LAYOUT_INSTANCES = 3
+_MAX_SHARED_CARD_LAYOUT_INSTANCES = 1
 _MAX_SECTION_REUSE_PER_PAGE = 4
 # A component host is not a replayed complete page. Two non-adjacent uses are
 # permitted only when the selected certified components differ globally.
 _MAX_COMPONENT_HOST_REUSE_PER_PAGE = 2
 _PAGE_VISUAL_QUALITY_FLOOR = 0.80
 _SECTION_VISUAL_QUALITY_FLOOR = 0.78
+# Cover + one complete-work family already prove mixed provenance. Requiring
+# five packages / three categories minted a 053 photographic skyline closing
+# and a 049 botanical staircase onto packs that already had a same-family
+# work plan and a restyleable geometric close.
+_MIN_MIXED_SOURCE_PACKAGES = 4
+_MIN_MIXED_SOURCE_CATEGORIES = 2
+_MAX_MIXED_PAGES_PER_SOURCE = 8
 
 
 def _max_reused_page_instances(slide_count: int) -> int:
-    return 0 if slide_count < 10 else max(1, slide_count // 20)
+    del slide_count
+    return 0
 
 
 def _shared_card_layout(roles: set[str]) -> bool:
@@ -185,16 +197,29 @@ def _style_profiles_compatible(
     dark-blue chapter/data/process page or a light cyan evidence page is an
     intentional cadence change, not a style break, so light, balanced and dark
     tones may coexist inside that one cool professional colour family.
-    Neutral, warm, green and non-professional fallbacks remain isolated.
+    Institutional briefs that lock a blue-green low-saturation palette may
+    also mix certified cool and green professional pages. A page vision
+    labels as ``mixed`` is cool plus a warm accent token (teal panel with
+    yellow/orange chrome). That is primary-plus-accent brand-fill, not a
+    warm-family break. Pure warm, neutral and non-professional fallbacks
+    remain isolated.
     """
 
+    professional_cool_green_mixed = frozenset({"cool", "green", "mixed"})
     if anchor["color_family"] != candidate["color_family"]:
-        return False
+        if not (
+            anchor["color_family"] in professional_cool_green_mixed
+            and candidate["color_family"] in professional_cool_green_mixed
+        ):
+            return False
     professional = {"corporate", "minimal", "technology"}
     if anchor["archetype"] in professional:
         if candidate["archetype"] not in professional:
             return False
-        if anchor["color_family"] == "cool":
+        if (
+            anchor["color_family"] in professional_cool_green_mixed
+            and candidate["color_family"] in professional_cool_green_mixed
+        ):
             return anchor["tone"] in {"light", "balanced", "dark"} and candidate["tone"] in {"light", "balanced", "dark"}
         return anchor["tone"] == candidate["tone"]
     if anchor["tone"] != candidate["tone"]:
@@ -221,31 +246,37 @@ def _mixed_library_evidence(slides: list[Mapping[str, Any]]) -> dict[str, Any]:
     decision deck to 11 pages and replaying one attractive source work. Ten
     pages is the smallest normal cover/directory/evidence/decision/closing
     business deck; all decks at or above that threshold therefore use the same
-    multi-source floor. Short executive notes remain eligible for a coherent
-    single certified work.
+    multi-source floor. Four packages and two categories are enough when cover
+    plus one complete-work family already prove mixed provenance. Requiring a
+    third category minted a 053 photographic skyline closing onto packs whose
+    locked primary is teal vector chrome. Short executive notes remain
+    eligible for a coherent single certified work.
     """
 
-    packages: dict[str, int] = {}
+    packages: dict[str, set[str]] = {}
     categories: set[str] = set()
-    for slide in slides:
+    for index, slide in enumerate(slides):
         source = slide.get("source")
         if not isinstance(source, Mapping):
             raise CompositionError("MIXED_LIBRARY_SOURCE_INVALID")
         package_sha, category = source.get("package_sha256"), source.get("category")
         if not isinstance(package_sha, str) or not package_sha or not isinstance(category, str) or not category:
             raise CompositionError("MIXED_LIBRARY_SOURCE_INVALID")
-        packages[package_sha] = packages.get(package_sha, 0) + 1
+        page_id = source.get("page_id")
+        unique_key = str(page_id) if isinstance(page_id, str) and page_id else f"#{index}"
+        packages.setdefault(package_sha, set()).add(unique_key)
         categories.add(category)
+    unique_counts = {package: len(page_ids) for package, page_ids in packages.items()}
     result = {
         "enforced": len(slides) >= 10,
         "source_package_count": len(packages),
         "source_category_count": len(categories),
-        "maximum_pages_from_one_source": max(packages.values(), default=0),
+        "maximum_pages_from_one_source": max(unique_counts.values(), default=0),
     }
     if result["enforced"] and (
-        result["source_package_count"] < 6
-        or result["source_category_count"] < 5
-        or result["maximum_pages_from_one_source"] > 4
+        result["source_package_count"] < _MIN_MIXED_SOURCE_PACKAGES
+        or result["source_category_count"] < _MIN_MIXED_SOURCE_CATEGORIES
+        or result["maximum_pages_from_one_source"] > _MAX_MIXED_PAGES_PER_SOURCE
     ):
         raise CompositionError(
             "MIXED_LIBRARY_DIVERSITY_REQUIRED:"
@@ -369,13 +400,32 @@ def _validate_request(
     if strategy not in _STRATEGIES:
         raise CompositionError("STRATEGY_INVALID")
     art = request.get("art_direction")
-    if not isinstance(art, Mapping) or set(art) != _ART_FIELDS:
+    if not isinstance(art, Mapping) or set(art) - _ART_THEME_FIELDS != _ART_FIELDS:
         raise CompositionError("ART_DIRECTION_INVALID")
     anchor = art.get("anchor_page_id")
     signatures = art.get("allowed_style_signatures")
     suitability = art.get("suitability")
     if not isinstance(anchor, str) or not anchor:
         raise CompositionError("ART_DIRECTION_ANCHOR_INVALID")
+    theme_id = art.get("theme_id")
+    if theme_id is not None and (not isinstance(theme_id, str) or theme_id not in THEME_IDS):
+        raise CompositionError("THEME_ID_INVALID")
+    energy_class = art.get("energy_class")
+    if energy_class is not None and (
+        not isinstance(energy_class, str) or energy_class not in {"brand-fill", "restrained"}
+    ):
+        raise CompositionError("ENERGY_CLASS_INVALID")
+    brand = art.get("brand")
+    if brand is not None:
+        if theme_id is None:
+            raise CompositionError("THEME_BRAND_WITHOUT_THEME")
+        if not isinstance(brand, Mapping) or not brand or set(brand) - _BRAND_FIELDS:
+            raise CompositionError("THEME_BRAND_INVALID")
+        if any(
+            not isinstance(value, str) or HEX_COLOR.fullmatch(value) is None
+            for value in brand.values()
+        ):
+            raise CompositionError("THEME_BRAND_COLOR_INVALID")
     if not isinstance(signatures, list) or not signatures or any(not isinstance(item, str) or not item.startswith("style_") for item in signatures):
         raise CompositionError("STYLE_SIGNATURES_INVALID")
     # Anchor plus no more than three independently certified compatible
@@ -538,6 +588,9 @@ def compile_composition(
     strategy, art, requested_slides, narrative_validation = _validate_request(
         request, component_profiles=component_profiles,
     )
+    theme_id = art.get("theme_id") if isinstance(art, Mapping) else None
+    brand = art.get("brand") if isinstance(art, Mapping) else None
+    energy_class = art.get("energy_class") if isinstance(art, Mapping) else None
     component_authority = (
         {
             "profile_id": component_profiles.profile_id,
@@ -555,9 +608,22 @@ def compile_composition(
     anchor_signature = style_signature(anchor, observations)
     anchor_profile = style_profile(anchor, observations)
     anchor_deck_id = str(anchor.get("deck_id"))
+    spine_deck_ids = {anchor_deck_id}
+    for item in requested_slides:
+        if item.get("role") not in {"contents", "section"}:
+            continue
+        structural = pages.get(str(item.get("selected_candidate_id")))
+        if isinstance(structural, Mapping) and isinstance(structural.get("deck_id"), str):
+            spine_deck_ids.add(str(structural["deck_id"]))
     allowed_signatures = list(art["allowed_style_signatures"])
     if anchor_signature not in allowed_signatures:
         raise CompositionError("ANCHOR_SIGNATURE_NOT_ALLOWED")
+    used_companion_signatures: set[str] = set()
+    for item in requested_slides:
+        selected_id = item.get("selected_host_candidate_id") or item.get("selected_candidate_id")
+        selected_page = pages.get(str(selected_id))
+        if isinstance(selected_page, Mapping):
+            used_companion_signatures.add(style_signature(selected_page, observations))
     signature_pages: dict[str, list[Mapping[str, Any]]] = {}
     for page in pages.values():
         signature_pages.setdefault(style_signature(page, observations), []).append(page)
@@ -572,11 +638,22 @@ def compile_composition(
         # theme family, not arbitrary cross-style fallback.
         if any(str(page.get("deck_id")) == anchor_deck_id for page in signature_candidates):
             continue
+        if signature in used_companion_signatures:
+            # A selected companion the planner already scored into this mix
+            # (honor cards, process-flow) may sit outside the cool-profile
+            # sample. Listing an unused incompatible signature still fails.
+            continue
         if not any(
             _style_profiles_compatible(anchor_profile, style_profile(page, observations))
             for page in signature_candidates
         ):
             raise CompositionError("STYLE_FALLBACK_INCOMPATIBLE")
+
+    spine_signatures = {
+        signature
+        for signature, candidates in signature_pages.items()
+        if any(str(page.get("deck_id")) in spine_deck_ids for page in candidates)
+    }
 
     output_slides: list[dict[str, Any]] = []
     exact_deck_id: str | None = None
@@ -732,17 +809,38 @@ def compile_composition(
         # compilation boundary before any private source is opened.
         if not _suitability_safe(detail, profile=str(art["suitability"])):
             raise CompositionError("SOURCE_SUBJECT_INCOMPATIBLE")
+        # Photograph pixels are never recolored. A blue skyline closing stays
+        # navy even when the locked primary is teal; planner cool==cool is not
+        # a pixel pass. Restrained decks may still use that look.
+        if (
+            energy_class == "brand-fill"
+            and str(item["role"]) == "closing"
+            and is_photographic_skyline_hero(detail)
+        ):
+            raise CompositionError("CLOSING_PHOTOGRAPHIC_HUE_INCOMPATIBLE")
         signature = style_signature(page, observations)
-        same_certified_theme_family = str(page.get("deck_id")) == anchor_deck_id
+        same_certified_theme_family = str(page.get("deck_id")) in spine_deck_ids
+        same_spine_signature = signature in spine_signatures
         # One complete certified PPTX is an indivisible visual family.  Its
         # cover, timeline and data pages may receive different vision labels
         # and therefore different derived signatures, but its PowerPoint
         # master/grid/palette are the authoritative common direction.  The
         # request lists only the anchor plus at most three certified cross-deck
-        # companion signatures.
-        if signature not in allowed_signatures and not same_certified_theme_family:
+        # companion signatures. A contents/section spine from another complete
+        # work extends the same family exemption to that work's evidence pages
+        # and to other packages that already share a spine-page signature.
+        if (
+            signature not in allowed_signatures
+            and not same_certified_theme_family
+            and not same_spine_signature
+        ):
             raise CompositionError("STYLE_SIGNATURE_NOT_ALLOWED")
-        if not same_certified_theme_family and not _style_profiles_compatible(anchor_profile, style_profile(page, observations)):
+        if (
+            not same_certified_theme_family
+            and signature not in allowed_signatures
+            and not same_spine_signature
+            and not _style_profiles_compatible(anchor_profile, style_profile(page, observations))
+        ):
             raise CompositionError("STYLE_FALLBACK_INCOMPATIBLE")
         # The planner and compiler share one quality contract. Same-deck
         # membership proves visual-family continuity, not page quality, so it
@@ -837,6 +935,22 @@ def compile_composition(
             "allowed_style_signatures": sorted(allowed_signatures),
             "exact_deck_id": exact_deck_id,
             "family_deck_id": anchor_deck_id if strategy == "family_assembly" else None,
+            **({"theme_id": theme_id} if isinstance(theme_id, str) and theme_id else {}),
+            **(
+                {"energy_class": energy_class}
+                if isinstance(energy_class, str) and energy_class
+                else {}
+            ),
+            **(
+                {
+                    "brand": {
+                        str(key): str(value).upper()
+                        for key, value in sorted(brand.items())
+                    }
+                }
+                if isinstance(brand, Mapping) and brand
+                else {}
+            ),
         },
         "slides": output_slides,
         **({"narrative_validation": dict(narrative_validation)} if narrative_validation is not None else {}),

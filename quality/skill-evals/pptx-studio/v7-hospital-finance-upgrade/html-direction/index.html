@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中心医院财务数智化 · 方向预览</title>
+  <script src="./deck-stage.js"></script>
+  <style>
+    :root {
+      --stage-w: 1920px;
+      --stage-h: 1080px;
+    }
+    html, body { margin: 0; background: #111; }
+    deck-stage { display: block; width: 100vw; height: 100vh; }
+    section {
+      box-sizing: border-box;
+      width: var(--stage-w);
+      height: var(--stage-h);
+      overflow: hidden;
+      font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", sans-serif;
+    }
+    .kicker { letter-spacing: 0.18em; text-transform: uppercase; font-size: 22px; }
+    .title { font-size: 92px; line-height: 1.05; margin: 0; font-weight: 700; }
+    .sub { font-size: 32px; line-height: 1.4; margin: 0; }
+    .org { font-size: 28px; margin: 0; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+    .mod { padding: 36px 32px; }
+    .mod h2 { margin: 0 0 12px; font-size: 28px; font-weight: 600; }
+    .mod p { margin: 0; font-size: 26px; line-height: 1.45; }
+    .metric { font-size: 72px; font-weight: 700; line-height: 1; margin: 0 0 12px; }
+    .dir-tag {
+      position: absolute; top: 36px; right: 48px;
+      font-size: 18px; letter-spacing: 0.12em; padding: 8px 16px;
+    }
+
+    /* A: brand-fill cyan + orange */
+    .a-cover {
+      background: #0F766E; color: #F0FDFA; position: relative;
+      padding: 96px 88px;
+    }
+    .a-cover .band {
+      position: absolute; right: 0; top: 0; width: 38%; height: 100%;
+      background: #EA580C;
+    }
+    .a-cover .copy { position: relative; z-index: 1; max-width: 58%; }
+    .a-cover .kicker { color: #99F6E4; }
+    .a-cover .org { margin-top: 36px; color: #CCFBF1; }
+    .a-body { background: #F0FDFA; color: #134E4A; padding: 72px 88px; }
+    .a-body .title { font-size: 48px; color: #0F766E; margin-bottom: 48px; }
+    .a-body .mod:nth-child(1) { background: #0F766E; color: #F0FDFA; }
+    .a-body .mod:nth-child(2) { background: #EA580C; color: #FFF7ED; }
+    .a-body .mod:nth-child(3) { background: #115E59; color: #F0FDFA; }
+
+    /* B: restrained navy */
+    .b-cover {
+      background: #F7F8FA; color: #0F172A; padding: 96px 88px;
+      border-left: 28px solid #1F4FA9;
+    }
+    .b-cover .kicker { color: #1F4FA9; }
+    .b-cover .title { color: #0F172A; }
+    .b-cover .org { margin-top: 40px; color: #475569; }
+    .b-body { background: #F7F8FA; color: #0F172A; padding: 72px 88px; }
+    .b-body .title { font-size: 48px; color: #1F4FA9; margin-bottom: 48px; }
+    .b-body .mod { background: #FFFFFF; border: 1px solid #E2E8F0; }
+    .b-body .metric { color: #1F4FA9; }
+
+    /* C: paper + orange editorial, no night-city */
+    .c-cover {
+      background: #FFF7ED; color: #431407; padding: 96px 88px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px;
+    }
+    .c-cover .slab { background: #EA580C; color: #FFF7ED; padding: 48px 40px; }
+    .c-cover .kicker { color: #C2410C; }
+    .c-body { background: #FFF7ED; color: #431407; padding: 72px 88px; }
+    .c-body .title { font-size: 48px; margin-bottom: 48px; }
+    .c-body .mod { background: #FFFFFF; border-top: 12px solid #EA580C; }
+    .c-body .metric { color: #EA580C; }
+
+    .dir-tag.a { background: #EA580C; color: #FFF7ED; }
+    .dir-tag.b { background: #1F4FA9; color: #F8FAFC; }
+    .dir-tag.c { background: #9A3412; color: #FFF7ED; }
+  </style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+  <section class="a-cover">
+    <span class="dir-tag a">方向 A · 满版品牌</span>
+    <div class="band" aria-hidden="true"></div>
+    <div class="copy">
+      <p class="kicker">2026 立项汇报</p>
+      <h1 class="title">财务运营<br>数智化升级</h1>
+      <p class="sub">向院务会说明现状压力、建设方案、投入回报与审批事项。</p>
+      <p class="org">中心医院</p>
+    </div>
+  </section>
+  <section class="a-body">
+    <span class="dir-tag a">方向 A · 模块实铺</span>
+    <h1 class="title">现状已构成月末瓶颈</h1>
+    <div class="grid-3">
+      <article class="mod">
+        <p class="metric">18%</p>
+        <h2>结算业务量</h2>
+        <p>2025 年同比增长 18%，现有人工对账链路已成为月末瓶颈。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">9.6</p>
+        <h2>工作日</h2>
+        <p>月末结算平均周期 9.6 个工作日。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">42%</p>
+        <h2>人工工时</h2>
+        <p>跨系统核对占 42% 的人工工时。</p>
+      </article>
+    </div>
+  </section>
+  <section class="b-cover">
+    <span class="dir-tag b">方向 B · 克制海军蓝</span>
+    <p class="kicker">2026 立项汇报</p>
+    <h1 class="title">财务运营<br>数智化升级</h1>
+    <p class="sub">专业、审慎、数据可信。不把医疗服务做成营销发布会。</p>
+    <p class="org">中心医院院务会</p>
+  </section>
+  <section class="b-body">
+    <span class="dir-tag b">方向 B · 浅填充可辨</span>
+    <h1 class="title">现状已构成月末瓶颈</h1>
+    <div class="grid-3">
+      <article class="mod">
+        <p class="metric">18%</p>
+        <h2>结算业务量</h2>
+        <p>2025 年同比增长 18%，现有人工对账链路已成为月末瓶颈。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">9.6</p>
+        <h2>工作日</h2>
+        <p>月末结算平均周期 9.6 个工作日。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">42%</p>
+        <h2>人工工时</h2>
+        <p>跨系统核对占 42% 的人工工时。</p>
+      </article>
+    </div>
+  </section>
+  <section class="c-cover">
+    <span class="dir-tag c">方向 C · 纸色加橘</span>
+    <div>
+      <p class="kicker">2026 立项汇报</p>
+      <h1 class="title">财务运营数智化升级</h1>
+      <p class="sub">请批准立项并授权进入采购准备。</p>
+    </div>
+    <aside class="slab">
+      <p class="org">中心医院</p>
+      <p class="sub">第一阶段优先结算核对与异常预警，6 个月内形成可量化试运行成果。</p>
+    </aside>
+  </section>
+  <section class="c-body">
+    <span class="dir-tag c">方向 C · 表意模块</span>
+    <h1 class="title">投入与验收口径</h1>
+    <div class="grid-3">
+      <article class="mod">
+        <p class="metric">1,800</p>
+        <h2>万元总投资</h2>
+        <p>平台建设 980 万，接口治理 420 万，培训与试运行 400 万。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">30%</p>
+        <h2>结算周期</h2>
+        <p>预期结算周期缩短 30%，高频差异自动识别率达到 85%。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">9 月</p>
+        <h2>试运行评估</h2>
+        <p>1 月立项，2—3 月采购准备，4 月启动第一阶段。</p>
+      </article>
+    </div>
+  </section>
+</deck-stage>
+</body>
+</html>

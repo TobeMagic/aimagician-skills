@@ -42,6 +42,7 @@ from window_pptx.physical_assembly import (
     _component_root_nodes,
     assemble_physical_deck,
 )
+from window_pptx.theme_restyle import ThemeRestyleError, compile_theme_lock
 
 from .adaptation import adaptation_request_sha256, compile_adaptation, serialize_adaptation_plan
 from .composition import composition_plan_sha256
@@ -313,6 +314,10 @@ def _unbound_template_clear_reason(
         return None
     if re.fullmatch(r"\d{1,2}", compact):
         return "template-ordinal"
+    # Only certified watermark glyphs stay. A leftover 工/作/思 letter from a
+    # fragmented source title is sample copy, not chrome.
+    if compact in {"问", "答"}:
+        return "decorative-watermark-retain"
     # Source copy is retained only where it is a truly generic navigation
     # token.  Everything else requires an explicit client-fact binding: this
     # prevents short but semantically wrong template slogans (for example a
@@ -1834,6 +1839,14 @@ def compile_physical_adapter(
                 occurrence_count=source_text_counts[compact_source_text],
                 declared_role=str(selected.get("role", "content")),
             )
+            if clear_reason == "decorative-watermark-retain":
+                bindings[slot.slot_id] = slot.text
+                specs[slot.slot_id] = TextBindingSpec(slot.text, (), "chrome-retain")
+                template_repairs.append({
+                    "shape_id": slot.slot_id,
+                    "kind": clear_reason,
+                })
+                continue
             if clear_reason is not None:
                 bindings[slot.slot_id] = ""
                 specs[slot.slot_id] = TextBindingSpec("", (), "clear")
@@ -2171,6 +2184,22 @@ def compile_physical_adapter(
         },
     )
     fingerprint = _sha256_bytes(_canonical_json({"catalog_id": catalog.get("catalog_id"), "composition": composition_plan_sha256(composition_plan), "adaptation": adaptation_plan.get("composition_plan_sha256")}))
+    art = composition_plan.get("art_direction")
+    theme_lock = None
+    if isinstance(art, Mapping) and isinstance(art.get("theme_id"), str):
+        brand = art.get("brand")
+        try:
+            theme_lock = compile_theme_lock(
+                str(art["theme_id"]),
+                brand=brand if isinstance(brand, Mapping) else None,
+                energy_class=(
+                    str(art["energy_class"])
+                    if isinstance(art.get("energy_class"), str)
+                    else None
+                ),
+            )
+        except ThemeRestyleError as exc:
+            raise PhysicalAdapterError(str(exc)) from exc
     plan = AssemblyPlan(
         schema_version="1.0",
         plan_id=f"pptx-studio-{fingerprint[:16]}",
@@ -2180,6 +2209,7 @@ def compile_physical_adapter(
         target_slide_count=len(targets),
         target_slides=tuple(targets),
         library_index_sha256=fingerprint,
+        theme_lock=theme_lock,
         authority=AuthorityLock(str(fact_path), fact_sha, str(asset_path), asset_sha, str(connective_path), connective_sha),
     )
     lineage = {

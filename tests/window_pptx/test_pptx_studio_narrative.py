@@ -109,6 +109,50 @@ def test_narrative_rejects_section_without_nearby_evidence() -> None:
         validate_narrative_plan(_brief(), plan)
 
 
+def test_narrative_rejects_section_heavy_ten_page_anatomy() -> None:
+    plan = _plan()
+    plan["beats"] = [
+        _beat("cover", "cover"),
+        _beat("agenda", "contents"),
+        _beat("section-a", "section", section_id="a"),
+        _beat("body-a", "body", section_id="a", facts=["f-efficiency"], estimated=3),
+        _beat("section-b", "section", section_id="b"),
+        _beat("body-b", "body", section_id="b", facts=["f-investment"], estimated=3),
+        _beat("section-c", "section", section_id="c"),
+        _beat("body-c", "body", section_id="c", facts=["f-efficiency"], estimated=3),
+        _beat("section-d", "section", section_id="d"),
+        _beat("body-d", "body", section_id="d", facts=["f-investment"], estimated=3),
+        _beat("closing", "closing"),
+    ]
+    with pytest.raises(NarrativeError, match="SECTION_EVIDENCE_RATIO_INVALID"):
+        validate_narrative_plan(_brief(), plan)
+
+
+def test_narrative_rejects_ten_page_deck_that_drops_all_chapters() -> None:
+    plan = _plan()
+    plan["beats"] = [
+        _beat("cover", "cover"),
+        _beat("agenda", "contents"),
+        _beat("body-a1", "body", section_id="a", facts=["f-efficiency"], estimated=3),
+        _beat("body-a2", "body", section_id="a", facts=["f-investment"], estimated=3),
+        _beat("body-b1", "body", section_id="b", facts=["f-efficiency"], estimated=3),
+        _beat("body-b2", "body", section_id="b", facts=["f-investment"], estimated=3),
+        _beat("body-c1", "body", section_id="c", facts=["f-efficiency"], estimated=3),
+        _beat("body-c2", "body", section_id="c", facts=["f-investment"], estimated=3),
+        _beat("body-d1", "body", section_id="d", facts=["f-efficiency"], estimated=3),
+        _beat("closing", "closing"),
+    ]
+    with pytest.raises(NarrativeError, match="SECTION_RHYTHM_REQUIRED:a"):
+        validate_narrative_plan(_brief(), plan)
+
+
+def test_narrative_rejects_merge_that_drops_body_facts() -> None:
+    plan = _plan()
+    plan["beats"][4]["disposition"] = "merge"  # type: ignore[index]
+    with pytest.raises(NarrativeError, match="MERGE_FACTS_NOT_ABSORBED:investment"):
+        validate_narrative_plan(_brief(), plan)
+
+
 def test_narrative_rejects_over_capacity_body_without_split() -> None:
     plan = _plan()
     plan["beats"][3]["estimated_units"] = 9  # type: ignore[index]

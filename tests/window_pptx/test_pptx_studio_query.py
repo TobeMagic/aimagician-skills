@@ -11,10 +11,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT_ROOT = REPO_ROOT / "skills" / "owned" / "pptx-studio" / "scripts"
 sys.path.insert(0, str(SCRIPT_ROOT))
 
-from pptx_studio.query import QueryError, _suitability_safe, inspect_certified_deck, query_catalog, role_matches_page, serialize_query_result  # noqa: E402
+from pptx_studio.query import QueryError, _suitability_safe, inspect_certified_deck, is_photographic_skyline_hero, query_catalog, role_matches_page, serialize_query_result, style_profile_from_observation  # noqa: E402
 from pptx_studio.composition import style_signature  # noqa: E402
 from manage_pptx_studio_library import run  # noqa: E402
-from pptx_studio.query import style_profile_from_observation  # noqa: E402
 
 
 def _catalog() -> tuple[dict[str, object], dict[str, object]]:
@@ -105,6 +104,104 @@ def test_institutional_finance_subject_filter_does_not_reject_data_cards_as_cars
     )
 
 
+def test_institutional_finance_rejects_people_card_content_families() -> None:
+    from pptx_studio.query import institutional_people_card_unsafe
+
+    assert institutional_people_card_unsafe(
+        {"category": "045-六段内容"},
+        {"composition": "two stacked panels", "semantic_tags": ["business"]},
+        suitability="institutional-finance",
+    )
+    assert institutional_people_card_unsafe(
+        {"category": "047-人物介绍"},
+        {"composition": "two vertical character profiles", "semantic_tags": ["business"]},
+        suitability="institutional-finance",
+    )
+    assert institutional_people_card_unsafe(
+        {"category": "048-荣誉奖项"},
+        {"composition": "dense waterfall grid of certificates", "semantic_tags": ["awards"]},
+        suitability="institutional-finance",
+    )
+    assert not institutional_people_card_unsafe(
+        {"category": "057-优秀作品"},
+        {"composition": "interspersed with team photos", "semantic_tags": ["business"]},
+        suitability="institutional-finance",
+    )
+    assert not institutional_people_card_unsafe(
+        {"category": "041-二段内容"},
+        {"semantic_tags": ["annual-report"]},
+        suitability="general",
+    )
+
+
+def test_institutional_finance_rejects_product_spec_and_iot_subjects() -> None:
+    assert not _suitability_safe(
+        {
+            "semantic_tags": ["capacity", "extraction pressure", "product features"],
+            "suggested_roles": ["product", "two-item"],
+            "visual_style": ["modern corporate"],
+            "composition": "Two-card horizontal layout beneath a centered title area",
+        },
+        profile="institutional-finance",
+    )
+    assert not _suitability_safe(
+        {
+            "semantic_tags": ["home automation", "IoT", "smart speaker"],
+            "suggested_roles": ["four-item"],
+            "visual_style": ["minimal"],
+        },
+        profile="institutional-finance",
+    )
+    assert _suitability_safe(
+        {
+            "semantic_tags": ["agenda", "table of contents"],
+            "suggested_roles": ["contents"],
+            "visual_style": ["corporate", "cool"],
+        },
+        profile="institutional-finance",
+    )
+    assert not _suitability_safe(
+        {
+            "semantic_tags": ["percentage breakdown", "pyramid diagram"],
+            "composition": "three-tier pyramid chart with left-aligned labels",
+            "visual_style": ["blue gradient"],
+        },
+        profile="institutional-finance",
+    )
+    assert not _suitability_safe(
+        {
+            "semantic_tags": ["awards", "certificates", "honor"],
+            "composition": "dense waterfall grid of certificates with footer accolades",
+            "visual_style": ["blue-and-gold", "honor-display"],
+        },
+        profile="institutional-finance",
+    )
+    assert not _suitability_safe(
+        {
+            "semantic_tags": ["benefit claim", "cat", "noise cancellation", "sleep"],
+            "visual_style": ["lifestyle photography", "minimalist", "soft-focus"],
+        },
+        profile="institutional-finance",
+    )
+    assert not _suitability_safe(
+        {
+            "semantic_tags": ["qipao", "dress code", "traditional attire"],
+            "suggested_roles": ["multi-item"],
+            "visual_style": ["dark background", "photographic centerpiece"],
+            "composition": "text block left, central figure, three circular detail insets right",
+        },
+        profile="institutional-finance",
+    )
+    assert not _suitability_safe(
+        {
+            "semantic_tags": ["architectural visualization", "corporate milestones", "timeline"],
+            "suggested_roles": ["multi-item", "timeline"],
+            "visual_style": ["architectural imagery", "gradient background"],
+        },
+        profile="institutional-finance",
+    )
+
+
 def test_academic_defense_profile_keeps_research_evidence_and_rejects_commercial_subjects() -> None:
     assert _suitability_safe(
         {"semantic_tags": ["research", "methods", "experiment"], "visual_style": ["academic", "clean"]},
@@ -112,6 +209,17 @@ def test_academic_defense_profile_keeps_research_evidence_and_rejects_commercial
     )
     assert not _suitability_safe(
         {"semantic_tags": ["marketing", "product showcase"], "visual_style": ["corporate"]},
+        profile="academic-defense",
+    )
+    assert not _suitability_safe(
+        {"semantic_tags": ["historical figure", "portrait"], "visual_style": ["editorial"]},
+        profile="academic-defense",
+    )
+    assert not _suitability_safe(
+        {
+            "semantic_tags": ["hydrogen energy"],
+            "visual_style": ["nature-themed", "green palette"],
+        },
         profile="academic-defense",
     )
     catalog, observations = _catalog()
@@ -137,6 +245,19 @@ def test_blue_skyline_quote_style_is_classified_as_cool_without_relaxing_warm_ex
         {"semantic_tags": ["automotive", "car"], "visual_style": ["corporate"]},
         profile="institutional-finance",
     )
+
+
+def test_photographic_skyline_hero_is_detected_from_vision_vocabulary() -> None:
+    assert is_photographic_skyline_hero({
+        "visual_style": ["corporate", "gradient", "inspirational", "minimalist", "modern", "skyline"],
+        "semantic_tags": ["corporate vision"],
+        "composition": "sky and skyscraper imagery filling background",
+    })
+    assert not is_photographic_skyline_hero({
+        "visual_style": ["bold typography", "geometric design", "teal and yellow accent palette"],
+        "semantic_tags": ["closing slide", "thank you", "workspace"],
+        "composition": "split layout with teal text panel on left and photography on right",
+    })
 
 
 @pytest.mark.parametrize(

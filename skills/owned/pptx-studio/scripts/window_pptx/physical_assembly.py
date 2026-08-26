@@ -54,6 +54,14 @@ from .page_template_library import (
     query_page_template_candidates,
 )
 from .template_pack import _replace_shape_text
+from .theme_restyle import (
+    ThemeLock,
+    ThemeRestyleError,
+    apply_theme_restyle,
+    part_is_theme_restyle_target,
+    theme_lock_from_payload,
+    resolve_locked_theme_colors,
+)
 from .weak_model import Fact, FactStore, WeakModelValidationError, load_fact_store
 from .workbook_security import (
     WorkbookSecurityError,
@@ -502,6 +510,7 @@ class AssemblyPlan:
     target_slides: tuple[AssemblyTargetSlide, ...]
     library_index_sha256: str
     binding_profile_authority: BindingProfileAuthorityLock | None = None
+    theme_lock: ThemeLock | None = None
     query_bundle_path: str | None = None
     query_bundle_sha256: str | None = None
     authority: AuthorityLock | None = None
@@ -523,6 +532,11 @@ class AssemblyPlan:
                     )
                 }
                 if self.binding_profile_authority is not None
+                else {}
+            ),
+            **(
+                {"theme_lock": self.theme_lock.to_dict()}
+                if self.theme_lock is not None
                 else {}
             ),
             **(
@@ -1233,6 +1247,26 @@ def _apply_governed_style_clones(
         ) != spec.target_guard_sha256:
             raise PhysicalAssemblyError("STYLE_CLONE_TARGET_GUARD_MUTATED")
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def _apply_locked_theme_restyle(
+    xml_bytes: bytes,
+    colors: Mapping[str, str] | None,
+    *,
+    narrative_role: str | None = None,
+    energy_class: str | None = None,
+) -> bytes:
+    if colors is None:
+        return xml_bytes
+    try:
+        return apply_theme_restyle(
+            xml_bytes,
+            colors,
+            narrative_role=narrative_role,
+            energy_class=energy_class,
+        )
+    except ThemeRestyleError as exc:
+        raise PhysicalAssemblyError(str(exc)) from exc
 
 
 def _resolve_binding_profile_style_authority(
@@ -4108,6 +4142,12 @@ def _plan_from_payload(
             profile_id=str(profile_authority_payload["profile_id"]),
             profile_sha256=str(profile_authority_payload["profile_sha256"]),
         )
+    try:
+        theme_lock = theme_lock_from_payload(
+            payload["theme_lock"] if "theme_lock" in payload else None
+        )
+    except ThemeRestyleError as exc:
+        raise PhysicalAssemblyError(str(exc)) from exc
     return AssemblyPlan(
         schema_version=payload.get("schema_version", "1.0"),
         plan_id=str(payload["plan_id"]),
@@ -4123,6 +4163,7 @@ def _plan_from_payload(
         target_slides=tuple(slides),
         library_index_sha256=str(payload["library_index_sha256"]),
         binding_profile_authority=binding_profile_authority,
+        theme_lock=theme_lock,
         query_bundle_path=query_bundle_path,
         query_bundle_sha256=query_bundle_sha256,
         authority=authority,
@@ -4352,6 +4393,16 @@ def _validate_text_binding(
         raise PhysicalAssemblyError(
             f"unreferenced text is not registered connective copy: {slot_id}"
         )
+    if spec.mode == "chrome-retain":
+        if spec.fact_refs:
+            raise PhysicalAssemblyError(
+                f"chrome-retain binding cannot claim fact authority: {slot_id}"
+            )
+        if spec.replacement != source_text:
+            raise PhysicalAssemblyError(
+                f"chrome-retain binding diverges from its governed value: {slot_id}"
+            )
+        return "chrome", ""
     if spec.mode in {"clear", "source"}:
         if spec.fact_refs:
             raise PhysicalAssemblyError(
@@ -4567,6 +4618,11 @@ def _auto_authorize_governed_value(
     # fail-closed authority checks below.
     if re.fullmatch(r"[0-9]{1,2}", source_text):
         return "", (), "", "source-decoration-numeric"
+
+    # Only certified watermark glyphs stay. A leftover source letter (工/作/思)
+    # is not chrome and must not survive as an unbound fragment title.
+    if source_text in {"问", "答"}:
+        return source_text, (), "", "source-decoration-watermark"
 
     if _decimal_literal(source_text) is not None:
         for scalar_only, mode in (
@@ -4972,7 +5028,8 @@ def _prepare_governed_content_replacements(
                 shape_id=shape_id,
                 binding_kind=(
                     "source-decoration"
-                    if mode == "source-decoration-numeric"
+                    if mode
+                    in {"source-decoration-numeric", "source-decoration-watermark"}
                     else "embedded"
                 ),
                 mode=mode,
@@ -5528,14 +5585,21 @@ def _prepare_asset_replacements(
 
 _REUSABLE_PAGE_ROLES = frozenset({
     "one-item", "two-item", "three-item", "four-item", "five-item",
-    "six-item", "multi-item", "comparison", "case-study", "process",
+    "six-item", "multi-item", "comparison", "case-study", "process", "risk",
 })
-_MAX_CONTENT_REUSE_PER_PAGE = 2
+_MAX_CONTENT_REUSE_PER_PAGE = 1
+_CARD_LAYOUT_ROLES = frozenset({"three-item", "risk"})
+_MAX_SHARED_CARD_LAYOUT_INSTANCES = 1
 _MAX_SECTION_REUSE_PER_PAGE = 4
 
 
 def _max_reused_page_instances(slide_count: int) -> int:
-    return 0 if slide_count < 10 else max(1, slide_count // 20)
+    del slide_count
+    return 0
+
+
+def _shared_card_layout(roles: set[str]) -> bool:
+    return bool(roles) and roles.issubset(_CARD_LAYOUT_ROLES)
 
 
 def _bounded_page_reuse_valid(slides: Sequence[AssemblyTargetSlide]) -> bool:
@@ -5548,12 +5612,14 @@ def _bounded_page_reuse_valid(slides: Sequence[AssemblyTargetSlide]) -> bool:
             (slide.ordinal, slide.narrative_role)
         )
     content_reused_instances = 0
+    shared_card_reused_instances = 0
     for records in occurrences.values():
         if len(records) == 1:
             continue
         ordinals = [ordinal for ordinal, _role in records]
         roles = {role for _ordinal, role in records}
-        if len(roles) != 1 or any(
+        shared_card_layout = _shared_card_layout(roles)
+        if (len(roles) != 1 and not shared_card_layout) or any(
             right - left == 1 for left, right in zip(ordinals, ordinals[1:])
         ):
             return False
@@ -5561,13 +5627,20 @@ def _bounded_page_reuse_valid(slides: Sequence[AssemblyTargetSlide]) -> bool:
         if role == "section":
             if len(records) > _MAX_SECTION_REUSE_PER_PAGE:
                 return False
+        elif shared_card_layout:
+            if len(records) > _MAX_SHARED_CARD_LAYOUT_INSTANCES:
+                return False
+            shared_card_reused_instances += len(records) - 1
         elif role in _REUSABLE_PAGE_ROLES:
             if len(records) > _MAX_CONTENT_REUSE_PER_PAGE:
                 return False
             content_reused_instances += len(records) - 1
         else:
             return False
-    return content_reused_instances <= _max_reused_page_instances(len(ordered))
+    return (
+        content_reused_instances <= _max_reused_page_instances(len(ordered))
+        and shared_card_reused_instances <= _max_reused_page_instances(len(ordered)) + 1
+    )
 
 
 def _validate_assembly_plan(
@@ -6987,7 +7060,8 @@ def _verify_source_residue(
         for item in binding_evidence
         if (
             item.binding_kind == "source-decoration"
-            and item.mode == "source-decoration-numeric"
+            and item.mode
+            in {"source-decoration-numeric", "source-decoration-watermark"}
         )
     }
     expected_records: dict[tuple[int, str], tuple[AssemblyTargetSlide, Mapping[str, Any]]] = {}
@@ -7356,6 +7430,17 @@ def verify_physical_assembly(
             acceptance_profile=acceptance_profile,
         )
     )
+    try:
+        theme_colors = (
+            resolve_locked_theme_colors(plan.theme_lock)
+            if plan.theme_lock is not None
+            else None
+        )
+        theme_energy_class = (
+            plan.theme_lock.energy_class if plan.theme_lock is not None else None
+        )
+    except ThemeRestyleError as exc:
+        raise PhysicalAssemblyError(str(exc)) from exc
 
     path = Path(output_path).expanduser().resolve(strict=False)
     if not path.is_file():
@@ -7473,6 +7558,13 @@ def verify_physical_assembly(
                     expected_source_slide = _apply_governed_style_clones(
                         expected_source_slide,
                         style_clone_specs[ordinal],
+                    )
+                if expected_source_slide:
+                    expected_source_slide = _apply_locked_theme_restyle(
+                        expected_source_slide,
+                        theme_colors,
+                        narrative_role=slide.narrative_role,
+                        energy_class=theme_energy_class,
                     )
                 source_structure = _slide_structure_signature(expected_source_slide)
                 target_structure = _slide_structure_signature(slide_xml)
@@ -7845,6 +7937,17 @@ def assemble_physical_deck(
         plan,
         acceptance_profile=acceptance_profile,
     )
+    try:
+        theme_colors = (
+            resolve_locked_theme_colors(plan.theme_lock)
+            if plan.theme_lock is not None
+            else None
+        )
+        theme_energy_class = (
+            plan.theme_lock.energy_class if plan.theme_lock is not None else None
+        )
+    except ThemeRestyleError as exc:
+        raise PhysicalAssemblyError(str(exc)) from exc
 
     authority_arguments = (
         fact_store_path,
@@ -8027,6 +8130,10 @@ def assemble_physical_deck(
                         data,
                         field_records_by_part.get(source_part, ()),
                     )
+                if part_is_theme_restyle_target(source_part):
+                    data = _apply_locked_theme_restyle(
+                        data, theme_colors, energy_class=theme_energy_class,
+                    )
                 content_type = graph.content_types[source_part]
                 mutation_scope = (
                     f"slide_{slide.ordinal:03d}"
@@ -8056,6 +8163,12 @@ def assemble_physical_deck(
             governed_slide_xml = _apply_governed_style_clones(
                 governed_slide_xml,
                 style_clone_specs.get(slide.ordinal, ()),
+            )
+            governed_slide_xml = _apply_locked_theme_restyle(
+                governed_slide_xml,
+                theme_colors,
+                narrative_role=slide.narrative_role,
+                energy_class=theme_energy_class,
             )
             slide_bytes = _adapt_slide_text(
                 governed_slide_xml,
@@ -8106,8 +8219,13 @@ def assemble_physical_deck(
                     raise PhysicalAssemblyError(
                         "COMPONENT_SOURCE_SLIDE_FINGERPRINT_MISMATCH"
                     )
+                component_slide_xml = _apply_locked_theme_restyle(
+                    component_graph.slide_xml,
+                    theme_colors,
+                    energy_class=theme_energy_class,
+                )
                 try:
-                    component_root = ET.fromstring(component_graph.slide_xml)
+                    component_root = ET.fromstring(component_slide_xml)
                 except ET.ParseError as exc:
                     raise PhysicalAssemblyError("COMPONENT_SLIDE_XML_INVALID") from exc
                 component_nodes = _component_root_nodes(
@@ -8150,7 +8268,7 @@ def assemble_physical_deck(
                 if component.canvas_bbox is not None:
                     slide_bytes, component_shape_remap = _insert_component_xml_on_canvas(
                         slide_bytes,
-                        component_graph.slide_xml,
+                        component_slide_xml,
                         source_shape_ids=component.source_shape_ids,
                         canvas_bbox=component.canvas_bbox,
                         component_sha256=component.component_sha256,
@@ -8160,7 +8278,7 @@ def assemble_physical_deck(
                 else:
                     slide_bytes, component_shape_remap = _clone_component_xml_into_host(
                         slide_bytes,
-                        component_graph.slide_xml,
+                        component_slide_xml,
                         source_shape_ids=component.source_shape_ids,
                         host_anchor_shape_ids=component.host_anchor_shape_ids,
                         component_sha256=component.component_sha256,

@@ -35,9 +35,9 @@ repair.
 - **Target:** Introduce a narrative beat/page-rationale contract, anchor-style
   selection, bounded page/component retrieval and governed mixed assembly.
 - **Acceptance:** Every delivery page has `page_intent`, `key_message`, facts,
-  grammar and a merge/split rationale. For a substantive 10+ page result, at least six
-  source packages and five categories contribute physical lineage, with no
-  source supplying more than four full pages.
+  grammar and a merge/split rationale. For a substantive 10+ page result, at least four
+  source packages and two categories contribute physical lineage, with no
+  source supplying more than eight full pages.
 
 ### V7-POWERPOINT-01: Real PowerPoint-compatible physical assembly
 
@@ -79,14 +79,22 @@ repair.
    decision it enables, a one-sentence key message, facts it owns, expected
    information density, chosen grammar and merge/split rationale. A section
    divider must be followed within two pages by evidence that belongs to that
-   section; otherwise it is merged, replaced or removed. The agent then emits
+   section; otherwise it is merged, replaced or removed. For a 10+ page
+   delivery, section dividers may not equal or outnumber body evidence pages;
+   if kept bodies span two or more `section_id`s, each of those chapters must
+   still have a kept section divider. Empty two-word spacers fail; deleting
+   every chapter to thicken evidence or dodge page-reuse also fails. A merged
+   beat's facts must remain on a kept same-section body. The agent then emits
    a style anchor, role sequence, bounded candidate IDs, selected page IDs,
    selected component IDs and locked fact/asset IDs. A deterministic scorer
    enforces role, capacity, semantic, style, editability and asset
    compatibility. It rejects forced filler, unexplained pages, and—where the
    resulting brief has 10+ pages—a mixed deck that violates the
-   6-package/5-category/4-page maximum guard. A narrative merge cannot reduce
-   a multi-page business deck from 12 to 11 pages to escape this boundary.
+   6-package/5-category/4-page maximum provenance guard. Mix-count proves
+   physical lineage; it is not the visual pass. Visual pass is compiler-owned
+   theme-token coverage after source colours are discarded. A narrative merge
+   cannot reduce a multi-page business deck from 12 to 11 pages to escape the
+   provenance boundary.
 3. **Physical component importer.** Import a page or integrity-preserving
    component closure recursively. Preserve native text/shapes/charts/media;
    rewrite all targets; deduplicate only byte-identical safe dependencies;
@@ -112,9 +120,11 @@ the count from the brief and show its beat ledger. The needed grammar is likely
 to include cover, directory, section dividers, executive view, KPI/data story,
 roadmap, process, business model, product/mockup, team, risks, quote and
 closing, but pages are added, combined or removed only when the facts and
-decision flow justify it. If the resulting deck has 10+ pages, it must use
-distinct certified assets from at least six packages and five categories,
-with an anchor style family covering at least 70% of weighted visual surfaces.
+decision flow justify it. If the resulting deck has 10+ pages, it must record distinct certified
+assets from at least four packages and two categories as provenance, with one
+locked theme covering restyled vector surfaces. Source palettes are
+references, not frozen colour identities. Mix-count is provenance, not a
+reason to mint a third photographic category.
 
 Then create a separate clean academic-defense pack with a complete research
 question, methods, governed evidence, findings, limitations and defense
@@ -163,8 +173,11 @@ professional-report output or merely changing its text is not acceptance.
 - `gpt-5.6-terra` at medium reasoning is the first acceptance author. It may
   select bounded IDs and bind supplied facts/assets, but cannot author layout
   primitives or release decisions.
-- One dominant anchor style family is mandatory. A compatible fallback must be
-  catalogued and justified; random visual mixing is prohibited.
+- One locked theme is mandatory. The agent selects a governed `theme_id` and
+  optional contrast-safe brand overrides. The compiler discards source theme
+  colours on imported pages/components and paints from those tokens.
+  Photographs are not recolored. Random visual mixing is prohibited. Source
+  `style_signature` is a grammar/family hint, not a frozen palette lock.
 - Private source locators, bytes, commercial credentials and rendered previews
   never enter tracked output, external prompts or the clean client pack.
 - A final file must pass recursive OPC safety/closure, native editability and
@@ -189,21 +202,23 @@ professional-report output or merely changing its text is not acceptance.
 - [ ] AC-54-01 (V7-MIX-01): A no-count clean client brief produces a valid,
   deterministic page-rationale ledger. Every page has intent/key message/facts/
   grammar, and an orphan section or empty beat fails validation.
-- [ ] AC-54-02 (V7-MIX-01): The selection plan locks an anchor style family,
-  returns only bounded candidate IDs, and for a substantive 10+ page delivery proves six
-  packages, five categories, four-page maximum/source and complete lineage.
+- [ ] AC-54-02 (V7-MIX-01, V7-THEME-01): The selection plan locks a governed
+  theme, returns only bounded candidate IDs, and for a substantive 10+ page
+  delivery proves four-package/two-category/eight-page-maximum provenance plus
+  compiler-owned theme coverage of restyled vector surfaces.
 - [ ] AC-54-03 (V7-POWERPOINT-01): Recursive relationship checks repair or
   reject `custDataLst/tags` and equivalent discarded metadata; fixtures cover
   charts, workbooks, styles, masters/layouts and unsafe targets.
 - [ ] AC-54-04 (V7-POWERPOINT-01): The final exact-SHA PPTX visibly renders on
   PowerPoint's main canvas and remains editable; LibreOffice-only evidence is
   rejected.
-- [ ] AC-54-05 (V7-REPLAY-01): Matching versions replay byte-stably;
-  mismatched plan/catalog/preflight/adapter/compiler versions emit a stable
-  migration report and cannot assemble silently.
-- [ ] AC-54-06 (V7-MIX-01, V7-POWERPOINT-01, V7-REPLAY-01): Three independent
-  anonymous visual reviews and a fresh audit see the exact delivered artifact,
-  return no Blocker/Important, and their evidence binds to the final SHA.
+- [ ] AC-54-05 (V7-REPLAY-01, V7-THEME-01): Matching versions and theme-token
+  digest replay byte-stably; mismatched plan/catalog/preflight/adapter/compiler
+  or theme digest emit a stable migration report and cannot assemble silently.
+- [ ] AC-54-06 (V7-MIX-01, V7-THEME-01, V7-POWERPOINT-01, V7-REPLAY-01): Three
+  independent anonymous visual reviews and a fresh audit see the exact
+  delivered artifact, return no Blocker/Important, and their evidence binds
+  to the final SHA.
 - [ ] AC-54-07 (V7-MIX-01): One clean professional-report brief and one
   independent clean academic-defense brief both complete the same governed
   Skill workflow and achieve template-standard visual acceptance; neither may
@@ -235,3 +250,6 @@ PowerPoint as a release gate, and narrative-derived page count.
 | 4 | Compatibility | Does LibreOffice rendering prove delivery compatibility? | No. Real PowerPoint main-canvas rendering of the exact SHA is mandatory. |
 | 5 | Replay | May a new compiler reinterpret historical component keys? | No. It must use matching digests or produce a migration report and fail closed. |
 | 6 | Coverage | Is one successful professional report enough for the active goal? | No. Academic defense is a separate clean acceptance case using the same governed Skill. |
+| 7 | Theme | Are imported template colours frozen identities the agent cannot retune? | No. Templates are references. The agent locks theme tokens; the compiler restyles imported vector chrome. The agent still cannot author raw OOXML or freehand geometry. Mix 4/2/8 is provenance, not the visual pass. |
+| 8 | Density | May four title-only section pages pad a 15-minute board deck if each has nearby evidence? | No. For 10+ pages, dividers may not equal or outnumber evidence bodies. A lossless merge must keep every owned fact on a remaining same-section body. |
+| 9 | Rhythm | May a 10+ page multi-chapter deck delete every section divider to thicken evidence or dodge page reuse? | No. Each `section_id` that still has a kept body must also keep its chapter divider, with a complete claim that fits native title capacity. |
