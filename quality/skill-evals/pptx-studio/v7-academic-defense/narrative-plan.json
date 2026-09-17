@@ -1,0 +1,557 @@
+{
+  "schema_version": "pptx-studio-narrative-plan.v1",
+  "brief_id": "academic-thesis-defense-v1",
+  "style_intent": {
+    "industry": "交通预测学术研究",
+    "audience_tone": "答辩委员会、审慎、可核对数字",
+    "visual_tone": "研究编辑风，纸色底、深蓝主色、赤陶强调，克制而非满版品牌",
+    "brand_constraints": "不用医院封面或收束页；不用销售人物图"
+  },
+  "beats": [
+    {
+      "beat_id": "cover",
+      "kind": "cover",
+      "section_id": null,
+      "page_intent": "让委员会识别答辩题目与方法名",
+      "key_message": "MDGFormer 多尺度动态图交通速度预测硕士答辩",
+      "fact_ids": [
+        "cover-title",
+        "cover-full-title"
+      ],
+      "grammar": "cover",
+      "density": "low",
+      "estimated_units": 0,
+      "capacity_units": 8,
+      "disposition": "keep"
+    },
+    {
+      "beat_id": "agenda",
+      "kind": "contents",
+      "section_id": null,
+      "page_intent": "预告答辩论证顺序",
+      "key_message": "从问题、公开数据、对比表到消融稳健与局限性依次展开",
+      "fact_ids": [
+        "agenda-question",
+        "agenda-data",
+        "agenda-results",
+        "agenda-analysis",
+        "agenda-limit"
+      ],
+      "grammar": "agenda",
+      "density": "balanced",
+      "estimated_units": 5,
+      "capacity_units": 8,
+      "disposition": "keep"
+    },
+    {
+      "beat_id": "section-question",
+      "kind": "section",
+      "section_id": "question",
+      "page_intent": "进入研究问题",
+      "key_message": "研究问题",
+      "fact_ids": [
+        "section-question"
+      ],
+      "grammar": "section",
+      "density": "low",
+      "estimated_units": 0,
+      "capacity_units": 8,
+      "disposition": "keep"
+    },
+    {
+      "beat_id": "datasets",
+      "kind": "body",
+      "section_id": "question",
+      "page_intent": "锁定评测数据与划分",
+      "key_message": "在 METR-LA 与 PEMS-BAY 上按 5 分钟采样、70/10/20 划分评测交通速度",
+      "fact_ids": [
+        "metr-sensors",
+        "metr-observations",
+        "pems-sensors",
+        "pems-observations",
+        "sample-minutes",
+        "split-train",
+        "split-valid",
+        "split-test"
+      ],
+      "grammar": "composition",
+      "density": "balanced",
+      "estimated_units": 8,
+      "capacity_units": 8,
+      "disposition": "keep"
+    },
+    {
+      "beat_id": "section-results",
+      "kind": "section",
+      "section_id": "results",
+      "page_intent": "进入对比表",
+      "key_message": "对比表",
+      "fact_ids": [
+        "section-results"
+      ],
+      "grammar": "section",
+      "density": "low",
+      "estimated_units": 0,
+      "capacity_units": 8,
+      "disposition": "keep"
+    },
+    {
+      "beat_id": "metr-60",
+      "kind": "body",
+      "section_id": "results",
+      "page_intent": "用两个数据集的 60 分钟主指标证明相对基线的误差",
+      "key_message": "METR-LA 与 PEMS-BAY 60 分钟 MAE 上 MDGFormer 均低于所列基线",
+      "fact_ids": [
+        "mae-ha-metr-la-60min",
+        "mae-dcrnn-metr-la-60min",
+        "mae-gwn-metr-la-60min",
+        "mae-stfgnn-metr-la-60min",
+        "mae-mdgformer-metr-la-60min",
+        "std-60",
+        "mae-ha-pems-bay-60min",
+        "mae-dcrnn-pems-bay-60min",
+        "mae-gwn-pems-bay-60min",
+        "mae-stfgnn-pems-bay-60min",
+        "mae-mdgformer-pems-bay-60min",
+        "pems-std-60"
+      ],
+      "grammar": "comparison",
+      "density": "balanced",
+      "estimated_units": 12,
+      "capacity_units": 12,
+      "disposition": "keep"
+    },
+    {
+      "beat_id": "pems-60",
+      "kind": "body",
+      "section_id": "results",
+      "page_intent": "用第二数据集核验结论不是单库巧合",
+      "key_message": "PEMS-BAY 60 分钟 MAE 上 MDGFormer 为 1.82，低于所列基线",
+      "fact_ids": [
+        "mae-ha-pems-bay-60min",
+        "mae-dcrnn-pems-bay-60min",
+        "mae-gwn-pems-bay-60min",
+        "mae-stfgnn-pems-bay-60min",
+        "mae-mdgformer-pems-bay-60min",
+        "pems-std-60"
+      ],
+      "grammar": "kpi",
+      "density": "balanced",
+      "estimated_units": 6,
+      "capacity_units": 8,
+      "disposition": "merge"
+    },
+    {
+      "beat_id": "section-analysis",
+      "kind": "section",
+      "section_id": "analysis",
+      "page_intent": "进入消融",
+      "key_message": "消融",
+      "fact_ids": [
+        "section-analysis-short"
+      ],
+      "grammar": "section",
+      "density": "low",
+      "estimated_units": 0,
+      "capacity_units": 8,
+      "disposition": "keep"
+    },
+    {
+      "beat_id": "ablation",
+      "kind": "body",
+      "section_id": "analysis",
+      "page_intent": "说明完整模型相对去掉动态图、多尺度和课程学习的贡献",
+      "key_message": "去掉动态图、多尺度或课程学习后 METR-LA 60 分钟 MAE 均高于完整模型 3.31",
+      "fact_ids": [
+        "ablation-full",
+        "ablation-static",
+        "ablation-scale",
+        "ablation-curriculum"
+      ],
+      "grammar": "comparison",
+      "density": "balanced",
+      "estimated_units": 4,
+      "capacity_units": 8,
+      "disposition": "keep"
+    },
+    {
+      "beat_id": "closing",
+      "kind": "closing",
+      "section_id": null,
+      "page_intent": "请求委员会确认答辩要求、形成修改意见，并声明数字边界",
+      "key_message": "请确认论文达到答辩要求并形成修改意见；对比数字为合成实验日志",
+      "fact_ids": [
+        "closing-title",
+        "presentation-decision",
+        "academic-limit"
+      ],
+      "grammar": "closing",
+      "density": "low",
+      "estimated_units": 0,
+      "capacity_units": 8,
+      "disposition": "keep"
+    }
+  ],
+  "fact_coverage": [
+    {
+      "fact_id": "cover-title",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "cover-full-title",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "agenda-question",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "agenda-data",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "agenda-results",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "agenda-analysis",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "agenda-limit",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "section-question",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "section-results",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "section-analysis",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "closing-title",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "metr-sensors",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "metr-observations",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "pems-sensors",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "pems-observations",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "sample-minutes",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "split-train",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "split-valid",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "split-test",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-ha-metr-la-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-ha-metr-la-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-ha-metr-la-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-dcrnn-metr-la-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-dcrnn-metr-la-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-dcrnn-metr-la-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-gwn-metr-la-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-gwn-metr-la-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-gwn-metr-la-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-stfgnn-metr-la-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-stfgnn-metr-la-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-stfgnn-metr-la-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-mdgformer-metr-la-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-mdgformer-metr-la-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-mdgformer-metr-la-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-ha-pems-bay-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-ha-pems-bay-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-ha-pems-bay-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-dcrnn-pems-bay-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-dcrnn-pems-bay-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-dcrnn-pems-bay-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-gwn-pems-bay-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-gwn-pems-bay-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-gwn-pems-bay-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-stfgnn-pems-bay-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-stfgnn-pems-bay-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-stfgnn-pems-bay-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "mae-mdgformer-pems-bay-15min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-mdgformer-pems-bay-30min",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "mae-mdgformer-pems-bay-60min",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "std-15",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "std-30",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "std-60",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "pems-std-15",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "pems-std-30",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "pems-std-60",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "ablation-full",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "ablation-static",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "ablation-scale",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "ablation-curriculum",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "missing-gwn-10",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "missing-ours-10",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "missing-gwn-20",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "missing-ours-20",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "params-gwn",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "latency-gwn",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "params-stfgnn",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "latency-stfgnn",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "params-ours",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "latency-ours",
+      "disposition": "deferred",
+      "reason": "15 分钟主报告不单独成页；数字保留在锁定语料中供问答"
+    },
+    {
+      "fact_id": "academic-limit",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "presentation-decision",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    },
+    {
+      "fact_id": "section-analysis-short",
+      "disposition": "used",
+      "reason": "答辩叙事保留该锁定原子"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "schema_version": "pptx-studio-brief-normalized.v1",
+  "brief_id": "academic-thesis-defense-v1",
+  "audience": "硕士答辩委员会与交通预测研究人员",
+  "purpose": "确认论文达到答辩要求并形成修改意见",
+  "delivery_context": "15 分钟硕士论文答辩，10 分钟问答。主报告保留封面、目录、三章标题、数据、两个 60 分钟对比、消融与收口。缺失稳健与效率、15/30 分钟时域留待问答。不以 26+6 或固定 15 页为交付目标。",
+  "facts": [
+    {
+      "fact_id": "cover-title",
+      "value": "硕士答辩"
+    },
+    {
+      "fact_id": "cover-full-title",
+      "value": "MDGFormer：多尺度动态图交通速度预测方法硕士答辩"
+    },
+    {
+      "fact_id": "agenda-question",
+      "value": "研究问题"
+    },
+    {
+      "fact_id": "agenda-data",
+      "value": "公开数据集"
+    },
+    {
+      "fact_id": "agenda-results",
+      "value": "对比表"
+    },
+    {
+      "fact_id": "agenda-analysis",
+      "value": "消融与稳健"
+    },
+    {
+      "fact_id": "agenda-limit",
+      "value": "局限性"
+    },
+    {
+      "fact_id": "section-question",
+      "value": "研究问题"
+    },
+    {
+      "fact_id": "section-results",
+      "value": "对比表"
+    },
+    {
+      "fact_id": "section-analysis",
+      "value": "消融与稳健"
+    },
+    {
+      "fact_id": "closing-title",
+      "value": "形成修改意见"
+    },
+    {
+      "fact_id": "metr-sensors",
+      "value": "METR-LA 传感器 207 个"
+    },
+    {
+      "fact_id": "metr-observations",
+      "value": "METR-LA 观测 34272 步"
+    },
+    {
+      "fact_id": "pems-sensors",
+      "value": "PEMS-BAY 传感器 325 个"
+    },
+    {
+      "fact_id": "pems-observations",
+      "value": "PEMS-BAY 观测 52116 步"
+    },
+    {
+      "fact_id": "sample-minutes",
+      "value": "采样间隔 5 分钟"
+    },
+    {
+      "fact_id": "split-train",
+      "value": "训练集划分 70%"
+    },
+    {
+      "fact_id": "split-valid",
+      "value": "验证集划分 10%"
+    },
+    {
+      "fact_id": "split-test",
+      "value": "测试集划分 20%"
+    },
+    {
+      "fact_id": "mae-ha-metr-la-15min",
+      "value": "HA 在 METR-LA 15 分钟 MAE 为 4.16"
+    },
+    {
+      "fact_id": "mae-ha-metr-la-30min",
+      "value": "HA 在 METR-LA 30 分钟 MAE 为 4.96"
+    },
+    {
+      "fact_id": "mae-ha-metr-la-60min",
+      "value": "HA 在 METR-LA 60 分钟 MAE 为 5.71"
+    },
+    {
+      "fact_id": "mae-dcrnn-metr-la-15min",
+      "value": "DCRNN 在 METR-LA 15 分钟 MAE 为 2.77"
+    },
+    {
+      "fact_id": "mae-dcrnn-metr-la-30min",
+      "value": "DCRNN 在 METR-LA 30 分钟 MAE 为 3.15"
+    },
+    {
+      "fact_id": "mae-dcrnn-metr-la-60min",
+      "value": "DCRNN 在 METR-LA 60 分钟 MAE 为 3.6"
+    },
+    {
+      "fact_id": "mae-gwn-metr-la-15min",
+      "value": "Graph WaveNet 在 METR-LA 15 分钟 MAE 为 2.69"
+    },
+    {
+      "fact_id": "mae-gwn-metr-la-30min",
+      "value": "Graph WaveNet 在 METR-LA 30 分钟 MAE 为 3.07"
+    },
+    {
+      "fact_id": "mae-gwn-metr-la-60min",
+      "value": "Graph WaveNet 在 METR-LA 60 分钟 MAE 为 3.53"
+    },
+    {
+      "fact_id": "mae-stfgnn-metr-la-15min",
+      "value": "STFGNN 在 METR-LA 15 分钟 MAE 为 2.66"
+    },
+    {
+      "fact_id": "mae-stfgnn-metr-la-30min",
+      "value": "STFGNN 在 METR-LA 30 分钟 MAE 为 3.02"
+    },
+    {
+      "fact_id": "mae-stfgnn-metr-la-60min",
+      "value": "STFGNN 在 METR-LA 60 分钟 MAE 为 3.45"
+    },
+    {
+      "fact_id": "mae-mdgformer-metr-la-15min",
+      "value": "MDGFormer 在 METR-LA 15 分钟 MAE 为 2.58"
+    },
+    {
+      "fact_id": "mae-mdgformer-metr-la-30min",
+      "value": "MDGFormer 在 METR-LA 30 分钟 MAE 为 2.92"
+    },
+    {
+      "fact_id": "mae-mdgformer-metr-la-60min",
+      "value": "MDGFormer 在 METR-LA 60 分钟 MAE 为 3.31"
+    },
+    {
+      "fact_id": "mae-ha-pems-bay-15min",
+      "value": "HA 在 PEMS-BAY 15 分钟 MAE 为 2.88"
+    },
+    {
+      "fact_id": "mae-ha-pems-bay-30min",
+      "value": "HA 在 PEMS-BAY 30 分钟 MAE 为 3.47"
+    },
+    {
+      "fact_id": "mae-ha-pems-bay-60min",
+      "value": "HA 在 PEMS-BAY 60 分钟 MAE 为 4.12"
+    },
+    {
+      "fact_id": "mae-dcrnn-pems-bay-15min",
+      "value": "DCRNN 在 PEMS-BAY 15 分钟 MAE 为 1.38"
+    },
+    {
+      "fact_id": "mae-dcrnn-pems-bay-30min",
+      "value": "DCRNN 在 PEMS-BAY 30 分钟 MAE 为 1.74"
+    },
+    {
+      "fact_id": "mae-dcrnn-pems-bay-60min",
+      "value": "DCRNN 在 PEMS-BAY 60 分钟 MAE 为 2.07"
+    },
+    {
+      "fact_id": "mae-gwn-pems-bay-15min",
+      "value": "Graph WaveNet 在 PEMS-BAY 15 分钟 MAE 为 1.3"
+    },
+    {
+      "fact_id": "mae-gwn-pems-bay-30min",
+      "value": "Graph WaveNet 在 PEMS-BAY 30 分钟 MAE 为 1.63"
+    },
+    {
+      "fact_id": "mae-gwn-pems-bay-60min",
+      "value": "Graph WaveNet 在 PEMS-BAY 60 分钟 MAE 为 1.95"
+    },
+    {
+      "fact_id": "mae-stfgnn-pems-bay-15min",
+      "value": "STFGNN 在 PEMS-BAY 15 分钟 MAE 为 1.27"
+    },
+    {
+      "fact_id": "mae-stfgnn-pems-bay-30min",
+      "value": "STFGNN 在 PEMS-BAY 30 分钟 MAE 为 1.59"
+    },
+    {
+      "fact_id": "mae-stfgnn-pems-bay-60min",
+      "value": "STFGNN 在 PEMS-BAY 60 分钟 MAE 为 1.9"
+    },
+    {
+      "fact_id": "mae-mdgformer-pems-bay-15min",
+      "value": "MDGFormer 在 PEMS-BAY 15 分钟 MAE 为 1.23"
+    },
+    {
+      "fact_id": "mae-mdgformer-pems-bay-30min",
+      "value": "MDGFormer 在 PEMS-BAY 30 分钟 MAE 为 1.52"
+    },
+    {
+      "fact_id": "mae-mdgformer-pems-bay-60min",
+      "value": "MDGFormer 在 PEMS-BAY 60 分钟 MAE 为 1.82"
+    },
+    {
+      "fact_id": "std-15",
+      "value": "MDGFormer 在 METR-LA 15 分钟标准差为 0.03 MAE"
+    },
+    {
+      "fact_id": "std-30",
+      "value": "MDGFormer 在 METR-LA 30 分钟标准差为 0.04 MAE"
+    },
+    {
+      "fact_id": "std-60",
+      "value": "MDGFormer 在 METR-LA 60 分钟标准差为 0.05 MAE"
+    },
+    {
+      "fact_id": "pems-std-15",
+      "value": "MDGFormer 在 PEMS-BAY 15 分钟标准差为 0.02 MAE"
+    },
+    {
+      "fact_id": "pems-std-30",
+      "value": "MDGFormer 在 PEMS-BAY 30 分钟标准差为 0.03 MAE"
+    },
+    {
+      "fact_id": "pems-std-60",
+      "value": "MDGFormer 在 PEMS-BAY 60 分钟标准差为 0.04 MAE"
+    },
+    {
+      "fact_id": "ablation-full",
+      "value": "完整模型 METR-LA 60 分钟 MAE 为 3.31"
+    },
+    {
+      "fact_id": "ablation-static",
+      "value": "去掉动态图后 MAE 为 3.46"
+    },
+    {
+      "fact_id": "ablation-scale",
+      "value": "去掉多尺度后 MAE 为 3.42"
+    },
+    {
+      "fact_id": "ablation-curriculum",
+      "value": "去掉课程学习后 MAE 为 3.39"
+    },
+    {
+      "fact_id": "missing-gwn-10",
+      "value": "缺失 10% 时 Graph WaveNet MAE 为 3.86"
+    },
+    {
+      "fact_id": "missing-ours-10",
+      "value": "缺失 10% 时 MDGFormer MAE 为 3.59"
+    },
+    {
+      "fact_id": "missing-gwn-20",
+      "value": "缺失 20% 时 Graph WaveNet MAE 为 4.28"
+    },
+    {
+      "fact_id": "missing-ours-20",
+      "value": "缺失 20% 时 MDGFormer MAE 为 3.91"
+    },
+    {
+      "fact_id": "params-gwn",
+      "value": "Graph WaveNet 参数量 3.06 M"
+    },
+    {
+      "fact_id": "latency-gwn",
+      "value": "Graph WaveNet 推理 9.4 ms"
+    },
+    {
+      "fact_id": "params-stfgnn",
+      "value": "STFGNN 参数量 3.67 M"
+    },
+    {
+      "fact_id": "latency-stfgnn",
+      "value": "STFGNN 推理 12.1 ms"
+    },
+    {
+      "fact_id": "params-ours",
+      "value": "MDGFormer 参数量 3.18 M"
+    },
+    {
+      "fact_id": "latency-ours",
+      "value": "MDGFormer 推理 10.6 ms"
+    },
+    {
+      "fact_id": "academic-limit",
+      "value": "所有模型对比、消融、缺失数据和效率结果均为标准化合成实验日志，用于 PPT 工作流评测，不代表已发表论文结果。"
+    },
+    {
+      "fact_id": "presentation-decision",
+      "value": "本次演示必须促成的决定：确认论文达到答辩要求并形成修改意见"
+    },
+    {
+      "fact_id": "section-analysis-short",
+      "value": "消融"
+    }
+  ],
+  "assets": [],
+  "constraints": [
+    "不得声称达到 SOTA",
+    "不得把标准化合成实验写成已发表结果",
+    "不得省略局限性、方差或来源边界",
+    "不得使用销售、营销或消费产品模板主体",
+    "视觉合同取 academic-defense-editorial：primary #183B56，accent #D46A4C，background #F4F1E8，energy_class restrained",
+    "不得复用医院立项包的页面 ID 或青橘品牌色"
+  ],
+  "assumptions": [
+    "实验数字全部来自 synthetic-experiment-log，仅用于工作流评测",
+    "METR-LA / PEMS-BAY 规模来自公开 DCRNN 论文元数据",
+    "语料未提供方法网络结构正文或架构图哈希，不虚构层数、注意力或图算子细节",
+    "无客户品牌手册；主题锁定 education-training 加上述 brand hex"
+  ]
+}

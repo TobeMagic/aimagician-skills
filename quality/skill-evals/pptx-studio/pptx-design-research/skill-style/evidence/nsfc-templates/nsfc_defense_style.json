@@ -1,0 +1,521 @@
+{
+  "template_metadata": {
+    "template_name": "国家自然科学基金项目答辩PPT模板",
+    "template_version": "2.0",
+    "applicable_scenarios": ["国家自然科学基金申请答辩", "国家自然科学基金结题汇报", "省部级科研项目答辩", "学术会议报告"],
+    "aspect_ratio": "16:9",
+    "total_pages": 20,
+    "default_duration": "15-20分钟"
+  },
+  "global_style": {
+    "color_scheme": {
+      "primary_dark_blue": "#0052CC",
+      "primary_light_blue": "#4C9AFF",
+      "secondary_dark_gray": "#333333",
+      "secondary_light_gray": "#F5F7FA",
+      "accent_red": "#E53E3E",
+      "accent_orange": "#FF8C00",
+      "white": "#FFFFFF",
+      "black": "#000000"
+    },
+    "font_family": {
+      "chinese_title": "思源黑体 Bold",
+      "chinese_body": "思源黑体 Regular",
+      "english_number": "Arial",
+      "formula": "LaTeX"
+    },
+    "font_size": {
+      "cover_title": 54,
+      "cover_subtitle": 32,
+      "page_title": 32,
+      "section_title": 28,
+      "body_text": 22,
+      "caption_text": 18,
+      "footer_text": 14
+    },
+    "layout": {
+      "margin_top": 40,
+      "margin_bottom": 40,
+      "margin_left": 60,
+      "margin_right": 60,
+      "title_bar_height": 80,
+      "line_spacing": 1.3,
+      "paragraph_spacing": 12
+    }
+  },
+  "page_templates": [
+    {
+      "page_id": "cover",
+      "page_name": "封面页",
+      "background_color": "#0052CC",
+      "elements": [
+        {
+          "type": "text",
+          "id": "project_category",
+          "content": "脑科学与类脑研究重大项目",
+          "position": {"x": "center", "y": 120},
+          "font_size": 28,
+          "color": "#FFFFFF",
+          "alignment": "center"
+        },
+        {
+          "type": "text",
+          "id": "main_title",
+          "content": "国家自然科学基金项目申请答辩",
+          "position": {"x": "center", "y": 220},
+          "font_size": 54,
+          "color": "#FFFFFF",
+          "alignment": "center",
+          "bold": true
+        },
+        {
+          "type": "text",
+          "id": "project_title",
+          "content": "基于忆阻器件的神经形态计算电路与研究",
+          "position": {"x": "center", "y": 320},
+          "font_size": 32,
+          "color": "#FFFFFF",
+          "alignment": "center"
+        },
+        {
+          "type": "text",
+          "id": "presenter",
+          "content": "汇报人：XXX",
+          "position": {"x": "center", "y": 450},
+          "font_size": 28,
+          "color": "#FFFFFF",
+          "alignment": "center"
+        },
+        {
+          "type": "text",
+          "id": "team_members",
+          "content": "主要完成人：XXX、XXX、XXX",
+          "position": {"x": "center", "y": 520},
+          "font_size": 24,
+          "color": "#FFFFFF",
+          "alignment": "center"
+        },
+        {
+          "type": "text",
+          "id": "affiliation",
+          "content": "XX大学 XX学院 XX重点实验室",
+          "position": {"x": "center", "y": 590},
+          "font_size": 22,
+          "color": "#FFFFFF",
+          "alignment": "center"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "content": "202X年X月X日",
+          "position": {"x": "center", "y": 660},
+          "font_size": 20,
+          "color": "#FFFFFF",
+          "alignment": "center"
+        }
+      ]
+    },
+    {
+      "page_id": "toc",
+      "page_name": "目录页",
+      "background_color": "#FFFFFF",
+      "elements": [
+        {
+          "type": "text",
+          "id": "vertical_title",
+          "content": "汇报答辩",
+          "position": {"x": 200, "y": "center"},
+          "font_size": 72,
+          "color": "#0052CC",
+          "alignment": "center",
+          "rotation": 0,
+          "bold": true
+        },
+        {
+          "type": "text",
+          "id": "vertical_english",
+          "content": "CONTENTS",
+          "position": {"x": 150, "y": "center"},
+          "font_size": 28,
+          "color": "#4C9AFF",
+          "alignment": "center",
+          "rotation": 90
+        },
+        {
+          "type": "container",
+          "id": "toc_items",
+          "position": {"x": 400, "y": 200},
+          "width": 800,
+          "height": 400,
+          "items": [
+            {
+              "id": "toc_1",
+              "content": "01 立项背景和研究思路",
+              "font_size": 32,
+              "color": "#0052CC",
+              "active": true,
+              "background": "rounded_rectangle",
+              "border_color": "#0052CC"
+            },
+            {
+              "id": "toc_2",
+              "content": "02 创新点和主要技术内容",
+              "font_size": 32,
+              "color": "#333333",
+              "active": false,
+              "background": "rounded_rectangle",
+              "border_color": "#CCCCCC"
+            },
+            {
+              "id": "toc_3",
+              "content": "03 实验结果与分析",
+              "font_size": 32,
+              "color": "#333333",
+              "active": false,
+              "background": "rounded_rectangle",
+              "border_color": "#CCCCCC"
+            },
+            {
+              "id": "toc_4",
+              "content": "04 应用推广和经济社会效益",
+              "font_size": 32,
+              "color": "#333333",
+              "active": false,
+              "background": "rounded_rectangle",
+              "border_color": "#CCCCCC"
+            },
+            {
+              "id": "toc_5",
+              "content": "05 研究计划与团队介绍",
+              "font_size": 32,
+              "color": "#333333",
+              "active": false,
+              "background": "rounded_rectangle",
+              "border_color": "#CCCCCC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_id": "content_general",
+      "page_name": "通用内容页",
+      "background_color": "#FFFFFF",
+      "elements": [
+        {
+          "type": "title_bar",
+          "id": "page_title_bar",
+          "position": {"x": 0, "y": 0},
+          "width": "100%",
+          "height": 80,
+          "background_color": "#0052CC",
+          "title_text": "01 国家重大需求",
+          "title_color": "#FFFFFF",
+          "title_font_size": 32,
+          "title_position": {"x": 60, "y": 20}
+        },
+        {
+          "type": "container",
+          "id": "content_area",
+          "position": {"x": 60, "y": 120},
+          "width": 1800,
+          "height": 800,
+          "layout": "two_column",
+          "left_column_width": "50%",
+          "right_column_width": "50%",
+          "elements": [
+            {
+              "type": "text_block",
+              "id": "text_block_1",
+              "position": "left_column",
+              "content": "关键点：忆阻器件的材料选择和优化是实现高性能神经形态计算的关键",
+              "font_size": 22,
+              "color": "#333333",
+              "highlight_words": ["材料选择和优化", "关键"],
+              "highlight_color": "#E53E3E"
+            },
+            {
+              "type": "image",
+              "id": "image_1",
+              "position": "right_column",
+              "width": 400,
+              "height": 300,
+              "caption": "图1 人工智能装备示意图",
+              "caption_position": "bottom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_id": "key_point",
+      "page_name": "关键要点页",
+      "background_color": "#FFFFFF",
+      "elements": [
+        {
+          "type": "title_bar",
+          "id": "page_title_bar",
+          "position": {"x": 0, "y": 0},
+          "width": "100%",
+          "height": 80,
+          "background_color": "#0052CC",
+          "title_text": "01 卡脖子问题",
+          "title_color": "#FFFFFF",
+          "title_font_size": 32,
+          "title_position": {"x": 60, "y": 20}
+        },
+        {
+          "type": "highlight_box",
+          "id": "key_problem_box",
+          "position": {"x": 60, "y": 120},
+          "width": 1800,
+          "height": 100,
+          "background_color": "#F5F7FA",
+          "border_color": "#0052CC",
+          "border_width": 2,
+          "content": "新材料和新机制的探索：理想的模拟型阻变器件对中间状态数、线性度和耐擦写特性都提出需求，但目前并未发现足够优秀的器件能将所有特性做到极致",
+          "font_size": 24,
+          "color": "#333333",
+          "highlight_words": ["新材料和新机制", "中间状态数", "线性度", "耐擦写特性"],
+          "highlight_color": "#E53E3E"
+        },
+        {
+          "type": "flow_chart",
+          "id": "solution_flow",
+          "position": {"x": 60, "y": 280},
+          "width": 1800,
+          "height": 400,
+          "nodes": [
+            {"id": "node1", "content": "新机制探索", "color": "#0052CC"},
+            {"id": "node2", "content": "神经网络构建", "color": "#0052CC"},
+            {"id": "node3", "content": "神经形态计算", "color": "#0052CC"},
+            {"id": "node4", "content": "新材料探索", "color": "#0052CC"}
+          ],
+          "connections": [
+            {"from": "node1", "to": "node2"},
+            {"from": "node2", "to": "node3"},
+            {"from": "node3", "to": "node4"}
+          ],
+          "arrow_style": "solid",
+          "node_shape": "rounded_rectangle"
+        }
+      ]
+    },
+    {
+      "page_id": "innovation_points",
+      "page_name": "创新点页",
+      "background_color": "#FFFFFF",
+      "elements": [
+        {
+          "type": "title_bar",
+          "id": "page_title_bar",
+          "position": {"x": 0, "y": 0},
+          "width": "100%",
+          "height": 80,
+          "background_color": "#0052CC",
+          "title_text": "02 主要创新点",
+          "title_color": "#FFFFFF",
+          "title_font_size": 32,
+          "title_position": {"x": 60, "y": 20}
+        },
+        {
+          "type": "highlight_box",
+          "id": "innovation_overview",
+          "position": {"x": 60, "y": 120},
+          "width": 1800,
+          "height": 80,
+          "background_color": "#F5F7FA",
+          "border_color": "#E53E3E",
+          "border_width": 2,
+          "content": "推动忆阻器件和神经形态计算技术发展/为未来人工智能和数据处理提供新方向",
+          "font_size": 24,
+          "color": "#E53E3E",
+          "alignment": "center",
+          "bold": true
+        },
+        {
+          "type": "horizontal_flow",
+          "id": "innovation_flow",
+          "position": {"x": 60, "y": 240},
+          "width": 1800,
+          "height": 120,
+          "items": [
+            {"content": "忆阻器件的非线性和可塑性", "color": "#FFFFFF", "background": "#0052CC"},
+            {"content": "全忆阻神经网络的构建", "color": "#FFFFFF", "background": "#0052CC"},
+            {"content": "基于忆阻器阵列的新型脑机接口", "color": "#FFFFFF", "background": "#0052CC"},
+            {"content": "可校准感知神经元的应用", "color": "#FFFFFF", "background": "#0052CC"}
+          ],
+          "arrow_color": "#FF8C00"
+        },
+        {
+          "type": "image_grid",
+          "id": "innovation_images",
+          "position": {"x": 60, "y": 400},
+          "width": 1800,
+          "height": 400,
+          "columns": 3,
+          "images": [
+            {"id": "img1", "caption": "模拟生长突触"},
+            {"id": "img2", "caption": "忆阻器件可塑性"},
+            {"id": "img3", "caption": "忆阻器件非线性"}
+          ]
+        }
+      ]
+    },
+    {
+      "page_id": "data_chart",
+      "page_name": "数据图表页",
+      "background_color": "#FFFFFF",
+      "elements": [
+        {
+          "type": "title_bar",
+          "id": "page_title_bar",
+          "position": {"x": 0, "y": 0},
+          "width": "100%",
+          "height": 80,
+          "background_color": "#0052CC",
+          "title_text": "03 实验结果与分析",
+          "title_color": "#FFFFFF",
+          "title_font_size": 32,
+          "title_position": {"x": 60, "y": 20}
+        },
+        {
+          "type": "container",
+          "id": "chart_area",
+          "position": {"x": 60, "y": 120},
+          "width": 1800,
+          "height": 800,
+          "layout": "two_column",
+          "left_column_width": "60%",
+          "right_column_width": "40%",
+          "elements": [
+            {
+              "type": "chart",
+              "id": "main_chart",
+              "position": "left_column",
+              "chart_type": "line_chart",
+              "title": "忆阻器件开关特性曲线",
+              "x_label": "电压(V)",
+              "y_label": "电流(A)",
+              "colors": ["#0052CC", "#E53E3E", "#FF8C00"]
+            },
+            {
+              "type": "data_card_grid",
+              "id": "key_data_cards",
+              "position": "right_column",
+              "rows": 2,
+              "columns": 2,
+              "cards": [
+                {"value": "10^9", "label": "开关比", "color": "#0052CC"},
+                {"value": "115 fJ", "label": "开态功耗", "color": "#0052CC"},
+                {"value": "85 ps", "label": "开关速度", "color": "#0052CC"},
+                {"value": "10^12", "label": "耐擦写次数", "color": "#0052CC"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_id": "conclusion",
+      "page_name": "总结与展望页",
+      "background_color": "#FFFFFF",
+      "elements": [
+        {
+          "type": "title_bar",
+          "id": "page_title_bar",
+          "position": {"x": 0, "y": 0},
+          "width": "100%",
+          "height": 80,
+          "background_color": "#0052CC",
+          "title_text": "05 总结与展望",
+          "title_color": "#FFFFFF",
+          "title_font_size": 32,
+          "title_position": {"x": 60, "y": 20}
+        },
+        {
+          "type": "two_column_container",
+          "id": "conclusion_container",
+          "position": {"x": 60, "y": 120},
+          "width": 1800,
+          "height": 800,
+          "left_title": "主要成果",
+          "right_title": "未来展望",
+          "left_content": [
+            "成功制备了高性能VO2基忆阻器件",
+            "构建了全忆阻神经网络原型系统",
+            "开发了可校准感知神经元模型",
+            "发表SCI论文X篇，申请专利X项"
+          ],
+          "right_content": [
+            "进一步优化器件性能，提高一致性",
+            "扩展神经网络规模，实现复杂任务",
+            "推进脑机接口应用，开展临床验证",
+            "推动产业化进程，实现技术转化"
+          ]
+        }
+      ]
+    },
+    {
+      "page_id": "acknowledgement",
+      "page_name": "致谢页",
+      "background_color": "#0052CC",
+      "elements": [
+        {
+          "type": "text",
+          "id": "thank_you",
+          "content": "感谢各位领导专家\n敬请批评指正！",
+          "position": {"x": "center", "y": "center"},
+          "font_size": 64,
+          "color": "#FFFFFF",
+          "alignment": "center",
+          "bold": true,
+          "line_spacing": 1.5
+        },
+        {
+          "type": "text",
+          "id": "presenter_footer",
+          "content": "汇报人：XXX",
+          "position": {"x": "center", "y": 600},
+          "font_size": 28,
+          "color": "#FFFFFF",
+          "alignment": "center"
+        },
+        {
+          "type": "text",
+          "id": "contact_info",
+          "content": "邮箱：xxx@xxx.edu.cn\n电话：138-XXXX-XXXX",
+          "position": {"x": "center", "y": 700},
+          "font_size": 20,
+          "color": "#FFFFFF",
+          "alignment": "center"
+        }
+      ]
+    }
+  ],
+  "auto_generation_rules": {
+    "content_extraction": {
+      "priority_fields": ["项目名称", "研究背景", "科学问题", "创新点", "实验结果", "结论"],
+      "max_points_per_page": 5,
+      "max_words_per_point": 30
+    },
+    "intelligent_supplement": {
+      "enable_background_search": true,
+      "enable_literature_search": true,
+      "enable_figure_recommendation": true,
+      "search_keywords_suffix": ["研究进展", "应用前景", "国家战略"]
+    },
+    "interaction_points": [
+      "创新点提取完成后",
+      "技术路线生成后",
+      "实验结果整理后",
+      "整体PPT初稿生成后"
+    ],
+    "interaction_questions": {
+      "innovation_points": "我已总结出以下{count}个创新点：\n{points}\n是否正确？是否需要调整或补充？",
+      "technical_route": "我已为您生成了技术路线图，是否满意？是否需要修改流程或添加节点？",
+      "experimental_results": "我已整理了主要实验结果并生成了图表，是否需要调整数据展示方式？",
+      "final_draft": "PPT初稿已生成，共{page_count}页。是否需要整体调整风格或修改特定页面？"
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "art_direction": {
+    "allowed_style_signatures": [
+      "style_7714ee595af417ba92d96e08",
+      "style_711ffe99f6ab3bc56f584f59"
+    ],
+    "anchor_page_id": "page_bd36c7594f4bc8680ee1917d_001",
+    "brand": {
+      "accent": "#D46A4C",
+      "background": "#F4F1E8",
+      "primary": "#183B56"
+    },
+    "energy_class": "restrained",
+    "suitability": "academic-defense",
+    "theme_id": "education-training"
+  },
+  "evidence": {
+    "anchor_cluster_coverage": 0.916667,
+    "cover_fillable_area_ratio": 0.0,
+    "cross_package_quality_floor": 0.8,
+    "estimated_dependency_bytes": 27650509,
+    "maximum_estimated_dependency_bytes": 33554432,
+    "maximum_pages_from_one_source": 1,
+    "maximum_reuse_per_page": 4,
+    "native_energy_gap": false,
+    "reused_page_instance_count": 0,
+    "source_category_count": 9,
+    "source_package_count": 12
+  },
+  "recommended_slides": [
+    {
+      "beat_id": "cover",
+      "candidate_ids": [
+        "page_bd36c7594f4bc8680ee1917d_001"
+      ],
+      "header_lockup": "title-only",
+      "minimum_capacity": 4,
+      "page_visual_quality": 0.86103,
+      "role": "cover",
+      "selected_candidate_id": "page_bd36c7594f4bc8680ee1917d_001"
+    },
+    {
+      "beat_id": "agenda",
+      "candidate_ids": [
+        "page_0465205ef2c194f2ffe8fc11_001"
+      ],
+      "header_lockup": "title-only",
+      "minimum_capacity": 5,
+      "page_visual_quality": 0.845237,
+      "role": "contents",
+      "selected_candidate_id": "page_0465205ef2c194f2ffe8fc11_001"
+    },
+    {
+      "beat_id": "section-question",
+      "candidate_ids": [
+        "page_ccfac23ef5f04180716754cd_008"
+      ],
+      "header_lockup": "title-only",
+      "minimum_capacity": 4,
+      "page_visual_quality": 0.904963,
+      "role": "section",
+      "selected_candidate_id": "page_ccfac23ef5f04180716754cd_008"
+    },
+    {
+      "beat_id": "datasets",
+      "candidate_ids": [
+        "page_64479643010c80526e8f787a_018"
+      ],
+      "header_lockup": "none",
+      "minimum_capacity": 8,
+      "page_visual_quality": 0.842425,
+      "role": "multi-item",
+      "selected_candidate_id": "page_64479643010c80526e8f787a_018"
+    },
+    {
+      "beat_id": "section-results",
+      "candidate_ids": [
+        "page_3943f17af85706f164cbea67_001"
+      ],
+      "header_lockup": "title-only",
+      "minimum_capacity": 3,
+      "page_visual_quality": 0.787801,
+      "role": "section",
+      "selected_candidate_id": "page_3943f17af85706f164cbea67_001"
+    },
+    {
+      "beat_id": "metr-60",
+      "candidate_ids": [
+        "page_d653b31b2cd5847e7fa0957e_001"
+      ],
+      "header_lockup": "title-only",
+      "minimum_capacity": 6,
+      "page_visual_quality": 0.842798,
+      "role": "multi-item",
+      "selected_candidate_id": "page_d653b31b2cd5847e7fa0957e_001"
+    },
+    {
+      "beat_id": "pems-60",
+      "candidate_ids": [
+        "page_56bbe26fd81216adeecf1552_001"
+      ],
+      "header_lockup": "title-only",
+      "minimum_capacity": 6,
+      "page_visual_quality": 0.846794,
+      "role": "multi-item",
+      "selected_candidate_id": "page_56bbe26fd81216adeecf1552_001"
+    },
+    {
+      "beat_id": "section-analysis",
+      "candidate_ids": [
+        "page_2dd47ba7f177c68bdaa31d7d_001"
+      ],
+      "header_lockup": "title-identity",
+      "minimum_capacity": 5,
+      "page_visual_quality": 0.87692,
+      "role": "section",
+      "selected_candidate_id": "page_2dd47ba7f177c68bdaa31d7d_001"
+    },
+    {
+      "beat_id": "ablation",
+      "candidate_ids": [
+        "page_b8fd62f9278da2f3a055e168_001"
+      ],
+      "header_lockup": "title-only",
+      "minimum_capacity": 4,
+      "page_visual_quality": 0.842553,
+      "role": "two-item",
+      "selected_candidate_id": "page_b8fd62f9278da2f3a055e168_001"
+    },
+    {
+      "beat_id": "missing",
+      "candidate_ids": [
+        "page_3a4596bc8818d7c509f149a7_001"
+      ],
+      "header_lockup": "title-identity",
+      "minimum_capacity": 4,
+      "page_visual_quality": 0.891555,
+      "role": "two-item",
+      "selected_candidate_id": "page_3a4596bc8818d7c509f149a7_001"
+    },
+    {
+      "beat_id": "efficiency",
+      "candidate_ids": [
+        "page_41629826ee184dd46afd3a5b_001"
+      ],
+      "header_lockup": "title-identity",
+      "minimum_capacity": 6,
+      "page_visual_quality": 0.866741,
+      "role": "multi-item",
+      "selected_candidate_id": "page_41629826ee184dd46afd3a5b_001"
+    },
+    {
+      "beat_id": "closing",
+      "candidate_ids": [
+        "page_a594a3fba1523449bedeaedb_001"
+      ],
+      "header_lockup": "title-only",
+      "minimum_capacity": 6,
+      "page_visual_quality": 0.865441,
+      "role": "closing",
+      "selected_candidate_id": "page_a594a3fba1523449bedeaedb_001"
+    }
+  ],
+  "schema_version": "pptx-studio-style-cluster-plan.v1",
+  "status": "PASS"
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "dsh-intro-dual-page-system",
+  "geometry": {
+    "aspect_ratio": "16:9",
+    "render_px": [1920, 1080],
+    "ppt_layout": "LAYOUT_WIDE",
+    "grid_columns": 12
+  },
+  "palette": {
+    "canvas": "#F7F8FA",
+    "surface": "#FFFFFF",
+    "primary_deep": "#273B78",
+    "brand_blue": "#4D6BFE",
+    "primary_pale": "#E8ECFF",
+    "accent": "#9A6A16",
+    "ink": "#172033",
+    "muted": "#4A5568",
+    "danger": "#9B2C2C"
+  },
+  "page_systems": {
+    "stage": {
+      "roles": ["cover", "toc", "section", "closing"],
+      "direction": ["mono-brand-type", "neo-swiss-billboard"],
+      "density": "low",
+      "signature": "off-white field plus one asymmetric navy blade and plugin-node illustration",
+      "allowed": [
+        "one concise claim",
+        "chapter navigation",
+        "abstract generated illustration",
+        "angled image mask",
+        "gold number discs"
+      ],
+      "forbidden": [
+        "dense evidence",
+        "three screenshot cards",
+        "thick evidence header",
+        "table",
+        "card wall"
+      ]
+    },
+    "evidence": {
+      "roles": ["architecture", "capability", "kernel", "topology", "stack", "sequence", "split-proof", "product-showcase", "governance"],
+      "direction": ["assertion-evidence", "diagram-isotype", "institutional-swiss"],
+      "density": "balanced",
+      "signature": "thin navy header, claim rail, semantic native diagram, compact evidence annotations",
+      "content_occupancy_percent": [65, 80],
+      "allowed": [
+        "process",
+        "capability map",
+        "topology",
+        "overlay stack",
+        "sequence",
+        "split proof",
+        "large official screenshot"
+      ],
+      "forbidden": [
+        "stage blade occupying more than 15 percent",
+        "billboard type",
+        "decorative screenshot",
+        "default three-card skeleton",
+        "full-page raster"
+      ]
+    }
+  },
+  "type_scale_pt": {
+    "cover_title": [56, 64],
+    "section_claim": [32, 36],
+    "toc_item": [26, 30],
+    "evidence_title": [28, 32],
+    "evidence_claim": [18, 22],
+    "body": [16, 20],
+    "caption": [11, 13],
+    "footer": [10, 12]
+  },
+  "asset_rules": {
+    "body_header_logo_count": 0,
+    "cover_wordmark_count": 1,
+    "closing_wordmark_count": 1,
+    "official_assets_recolor_allowed": false,
+    "official_ui_redraw_allowed": false,
+    "full_page_raster_count": 0
+  },
+  "rhythm_rules": {
+    "max_consecutive_same_geometry": 1,
+    "max_consecutive_card_pages": 1,
+    "section_evidence_distance_slides": 2
+  }
+}

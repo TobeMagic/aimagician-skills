@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDGFormer 硕士答辩 · 方向预览</title>
+  <script src="./deck-stage.js"></script>
+  <style>
+    :root {
+      --stage-w: 1920px;
+      --stage-h: 1080px;
+    }
+    html, body { margin: 0; background: #111; }
+    deck-stage { display: block; width: 100vw; height: 100vh; }
+    section {
+      box-sizing: border-box;
+      width: var(--stage-w);
+      height: var(--stage-h);
+      overflow: hidden;
+      font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif;
+    }
+    .sans { font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", sans-serif; }
+    .kicker { letter-spacing: 0.22em; font-size: 20px; font-weight: 600; }
+    .title { font-size: 84px; line-height: 1.08; margin: 0; font-weight: 700; }
+    .sub { font-size: 30px; line-height: 1.45; margin: 0; font-weight: 400; }
+    .org { font-size: 26px; margin: 0; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+    .mod { padding: 36px 32px; }
+    .mod h2 { margin: 0 0 12px; font-size: 26px; font-weight: 600; }
+    .mod p { margin: 0; font-size: 24px; line-height: 1.45; }
+    .metric { font-size: 72px; font-weight: 700; line-height: 1; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+    .dir-tag {
+      position: absolute; top: 36px; right: 48px;
+      font-size: 18px; letter-spacing: 0.12em; padding: 8px 16px;
+      font-family: "Source Han Sans SC", "Noto Sans SC", sans-serif;
+    }
+
+    /* A: paper + navy + terracotta editorial (lock) */
+    .a-cover {
+      background: #F4F1E8; color: #183B56; position: relative;
+      padding: 96px 88px;
+    }
+    .a-cover .rule {
+      position: absolute; left: 0; top: 0; width: 18px; height: 100%;
+      background: #183B56;
+    }
+    .a-cover .accent {
+      position: absolute; right: 0; bottom: 0; width: 42%; height: 38%;
+      background: #D46A4C;
+    }
+    .a-cover .copy { position: relative; z-index: 1; max-width: 62%; }
+    .a-cover .kicker { color: #D46A4C; }
+    .a-cover .org { margin-top: 40px; color: #506D78; }
+    .a-body { background: #F4F1E8; color: #183B56; padding: 72px 88px; }
+    .a-body .title { font-size: 46px; color: #183B56; margin-bottom: 48px; }
+    .a-body .mod { background: #FFFFFF; border-top: 10px solid #183B56; }
+    .a-body .mod:nth-child(3) { border-top-color: #D46A4C; }
+    .a-body .metric { color: #183B56; }
+    .a-body .mod:nth-child(3) .metric { color: #D46A4C; }
+
+    /* B: navy brand-fill */
+    .b-cover {
+      background: #183B56; color: #F4F1E8; padding: 96px 88px; position: relative;
+    }
+    .b-cover .kicker { color: #E8B4A2; }
+    .b-cover .band {
+      position: absolute; right: 0; top: 0; width: 28%; height: 100%;
+      background: #D46A4C;
+    }
+    .b-cover .copy { position: relative; z-index: 1; max-width: 64%; }
+    .b-cover .org { margin-top: 36px; color: #C5D4DC; }
+    .b-body { background: #F4F1E8; color: #183B56; padding: 72px 88px; }
+    .b-body .title { font-size: 46px; margin-bottom: 48px; }
+    .b-body .mod:nth-child(1) { background: #183B56; color: #F4F1E8; }
+    .b-body .mod:nth-child(2) { background: #506D78; color: #F4F1E8; }
+    .b-body .mod:nth-child(3) { background: #D46A4C; color: #FFF7F2; }
+    .b-body .metric { color: inherit; }
+
+    /* C: cream ink, terracotta citation rule */
+    .c-cover {
+      background: #FAF7F0; color: #1A242C; padding: 96px 88px;
+      border-bottom: 24px solid #D46A4C;
+    }
+    .c-cover .kicker { color: #D46A4C; }
+    .c-cover .title { color: #1A242C; }
+    .c-cover .org { margin-top: 40px; color: #506D78; }
+    .c-body { background: #FAF7F0; color: #1A242C; padding: 72px 88px; }
+    .c-body .title { font-size: 46px; margin-bottom: 48px; }
+    .c-body .mod { background: #FFFFFF; box-shadow: inset 0 0 0 1px #E4DDD0; }
+    .c-body .metric { color: #D46A4C; }
+
+    .dir-tag.a { background: #183B56; color: #F4F1E8; }
+    .dir-tag.b { background: #D46A4C; color: #FFF7F2; }
+    .dir-tag.c { background: #1A242C; color: #FAF7F0; }
+  </style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+  <section class="a-cover" data-title="方向 A 封面">
+    <span class="dir-tag a sans">方向 A · 研究编辑风</span>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="accent" aria-hidden="true"></div>
+    <div class="copy">
+      <p class="kicker sans">15 分钟硕士论文答辩</p>
+      <h1 class="title">硕士答辩</h1>
+      <p class="sub">MDGFormer：多尺度动态图交通速度预测方法。向委员会说明公开数据评测、60 分钟主指标与消融边界。</p>
+      <p class="org">硕士答辩委员会</p>
+    </div>
+  </section>
+  <section class="a-body" data-title="方向 A 对比">
+    <span class="dir-tag a sans">方向 A · 纸色模块</span>
+    <h1 class="title">METR-LA 60 分钟 MAE</h1>
+    <div class="grid-3">
+      <article class="mod">
+        <p class="metric">5.71</p>
+        <h2 class="sans">HA</h2>
+        <p>历史平均在 METR-LA 60 分钟 MAE 为 5.71。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">3.53</p>
+        <h2 class="sans">Graph WaveNet</h2>
+        <p>Graph WaveNet 在 METR-LA 60 分钟 MAE 为 3.53。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">3.31</p>
+        <h2 class="sans">MDGFormer</h2>
+        <p>完整模型低于所列基线；数字为合成实验日志，不代表已发表结果。</p>
+      </article>
+    </div>
+  </section>
+  <section class="b-cover" data-title="方向 B 封面">
+    <span class="dir-tag b sans">方向 B · 满版海军蓝</span>
+    <div class="band" aria-hidden="true"></div>
+    <div class="copy">
+      <p class="kicker sans">15 分钟硕士论文答辩</p>
+      <h1 class="title">硕士答辩</h1>
+      <p class="sub">请确认论文达到答辩要求并形成修改意见。</p>
+      <p class="org">硕士答辩委员会</p>
+    </div>
+  </section>
+  <section class="b-body" data-title="方向 B 对比">
+    <span class="dir-tag b sans">方向 B · 实铺模块</span>
+    <h1 class="title">METR-LA 60 分钟 MAE</h1>
+    <div class="grid-3">
+      <article class="mod">
+        <p class="metric">5.71</p>
+        <h2 class="sans">HA</h2>
+        <p>历史平均在 METR-LA 60 分钟 MAE 为 5.71。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">3.53</p>
+        <h2 class="sans">Graph WaveNet</h2>
+        <p>Graph WaveNet 在 METR-LA 60 分钟 MAE 为 3.53。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">3.31</p>
+        <h2 class="sans">MDGFormer</h2>
+        <p>完整模型低于所列基线。</p>
+      </article>
+    </div>
+  </section>
+  <section class="c-cover" data-title="方向 C 封面">
+    <span class="dir-tag c sans">方向 C · 纸色引用线</span>
+    <p class="kicker sans">15 分钟硕士论文答辩</p>
+    <h1 class="title">硕士答辩</h1>
+    <p class="sub">MDGFormer：多尺度动态图交通速度预测方法。克制排版，赤陶只作引用强调。</p>
+    <p class="org">硕士答辩委员会</p>
+  </section>
+  <section class="c-body" data-title="方向 C 对比">
+    <span class="dir-tag c sans">方向 C · 浅卡片</span>
+    <h1 class="title">METR-LA 60 分钟 MAE</h1>
+    <div class="grid-3">
+      <article class="mod">
+        <p class="metric">5.71</p>
+        <h2 class="sans">HA</h2>
+        <p>历史平均在 METR-LA 60 分钟 MAE 为 5.71。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">3.53</p>
+        <h2 class="sans">Graph WaveNet</h2>
+        <p>Graph WaveNet 在 METR-LA 60 分钟 MAE 为 3.53。</p>
+      </article>
+      <article class="mod">
+        <p class="metric">3.31</p>
+        <h2 class="sans">MDGFormer</h2>
+        <p>完整模型低于所列基线。</p>
+      </article>
+    </div>
+  </section>
+</deck-stage>
+</body>
+</html>

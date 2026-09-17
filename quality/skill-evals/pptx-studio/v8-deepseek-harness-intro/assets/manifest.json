@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "case": "v8-deepseek-harness-intro",
+  "snapshot_commit": "cd5ef8148158c3a752a658978873241fdf8e2bbc",
+  "snapshot_date": "2026-08-27",
+  "source_repo": "https://github.com/deepseek-ai/deepseek-harness",
+  "trademark_note": "Independent public-repo walkthrough. Not an official DeepSeek endorsement. DSH is a trademark of the upstream project.",
+  "assets": [
+    {
+      "id": "logo-dsh-fish",
+      "path": "dsh-fish.svg",
+      "raster": "dsh-fish.png",
+      "role": "strict_identity",
+      "kind": "official_mark",
+      "max_occurrences_per_slide": 1,
+      "allowed_pages": ["cover", "closing"],
+      "recolor_allowed": false,
+      "source_url": "https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/packages/client/ui-primitives/src/FishLogo.tsx",
+      "source_commit": "cd5ef8148158c3a752a658978873241fdf8e2bbc",
+      "notes": "Canonical whale mark. Cover/closing use it once as part of BrandWordmark lockup. Never a second header fish."
+    },
+    {
+      "id": "logo-brand-wordmark",
+      "path": "brand-wordmark.png",
+      "role": "strict_identity",
+      "kind": "official_lockup",
+      "max_occurrences_per_slide": 1,
+      "allowed_pages": ["cover", "closing"],
+      "recolor_allowed": false,
+      "source_url": "https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/packages/client/ui-primitives/src/BrandWordmark.tsx",
+      "source_commit": "cd5ef8148158c3a752a658978873241fdf8e2bbc",
+      "notes": "Whale in official-blue tile + deepseek + DSH badge as ONE artwork."
+    },
+    {
+      "id": "og-github-dsh",
+      "path": "github-dsh-og.png",
+      "role": "strict_evidence",
+      "kind": "official_og",
+      "max_occurrences_per_slide": 1,
+      "recolor_allowed": false,
+      "source_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "source_commit": "cd5ef8148158c3a752a658978873241fdf8e2bbc",
+      "notes": "Do not redraw. Insert original file in native PPTX. Style stills may cite stats with snapshot date, not fake a GitHub screenshot."
+    },
+    {
+      "id": "og-github-cordis",
+      "path": "github-cordis-og.png",
+      "role": "strict_evidence",
+      "kind": "official_og",
+      "max_occurrences_per_slide": 1,
+      "recolor_allowed": false,
+      "source_url": "https://github.com/cordiverse/cordis",
+      "notes": "Do not redraw."
+    },
+    {
+      "id": "shot-docs-webui",
+      "path": "shot-docs.png",
+      "role": "strict_evidence",
+      "kind": "official_docs_screenshot",
+      "max_occurrences_per_slide": 1,
+      "allowed_pages": ["product-entry"],
+      "recolor_allowed": false,
+      "source_url": "https://deepseek-harness.github.io/deepseek-harness/",
+      "notes": "Insert original file. Do not regenerate as a fake UI."
+    },
+    {
+      "id": "shot-github-dsh",
+      "path": "shot-github-dsh.png",
+      "role": "strict_evidence",
+      "kind": "official_repo_screenshot",
+      "max_occurrences_per_slide": 1,
+      "recolor_allowed": false,
+      "source_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "notes": "Insert original file. Do not redraw."
+    },
+    {
+      "id": "style-palette-a",
+      "path": "../style-gen/references/color-system.md",
+      "role": "style_reference",
+      "kind": "color_contract",
+      "recolor_allowed": false
+    }
+  ],
+  "rejected_assets": [
+    "try-favicon.svg",
+    "FishLogo.tsx used as a second header mark",
+    "deepseek-commons.svg",
+    "DeepSeek-Coder-V2 wordmark stacked with a second fish"
+  ]
+}

@@ -6,7 +6,7 @@
   "required": ["schema_version", "suitability", "slides"],
   "properties": {
     "schema_version": {"const": "pptx-studio-style-cluster-request.v1"},
-    "suitability": {"enum": ["general", "institutional-finance"]},
+    "suitability": {"enum": ["general", "institutional-finance", "academic-defense"]},
     "locked_anchor_page_id": {"type": "string", "minLength": 1},
     "style_contract": {
       "type": "object",

@@ -100,6 +100,25 @@ def test_style_planner_returns_one_exact_compiler_feasible_mixed_selection() -> 
     assert all(item["page_visual_quality"] >= 0.80 for item in first["recommended_slides"][1:])
 
 
+def test_style_planner_accepts_academic_defense_suitability() -> None:
+    catalog, observations, request = _fixture()
+    request["suitability"] = "academic-defense"
+    request["style_contract"] = {
+        "energy_class": "restrained",
+        "theme_id": "education-training",
+        "brand": {"primary": "#183B56", "accent": "#D46A4C", "background": "#F4F1E8"},
+    }
+    for page_id, record in observations.items():
+        record["observation"]["semantic_tags"] = ["research", "methods", "experiment"]
+        record["observation"]["visual_style"] = ["academic", "clean", "blue"]
+
+    result = plan_style_cluster(catalog, observations=observations, request=request)
+
+    assert result["status"] == "PASS"
+    assert result["art_direction"]["suitability"] == "academic-defense"
+    assert result["art_direction"]["theme_id"] == "education-training"
+
+
 def test_style_planner_preserves_a_preflighted_locked_cover_anchor() -> None:
     catalog, observations, request = _fixture()
     locked_anchor_page_id = catalog["pages"][0]["page_id"]  # type: ignore[index]

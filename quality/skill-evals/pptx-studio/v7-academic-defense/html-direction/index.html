@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDGFormer 硕士论文答辩</title>
+  <script src="./deck-stage.js"></script>
+  <style>
+    :root {
+      --w: 1920px; --h: 1080px;
+      --navy: #1B3A4B; --accent: #C45C26; --ink: #1A242C;
+      --muted: #5C6B73; --line: #D3DBE0; --band: #F3F6F8;
+      --ours: #F6D9C6; --white: #FFFFFF; --head: 84px; --foot: 48px;
+    }
+    html, body { margin: 0; background: #111; }
+    deck-stage { display: block; width: 100vw; height: 100vh; }
+    section {
+      box-sizing: border-box; width: var(--w); height: var(--h);
+      overflow: hidden; background: var(--white); color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      display: none; padding: 0;
+    }
+    section.active { display: flex; flex-direction: column; }
+    .mast {
+      flex: 0 0 var(--head); height: var(--head); background: var(--navy); color: #fff;
+      display: grid; grid-template-columns: auto 1fr auto;
+      align-items: center; padding: 0 40px 0 0; gap: 28px;
+      border-bottom: 5px solid var(--accent);
+    }
+    .mast .brand {
+      font-size: 18px; letter-spacing: 0.08em; font-weight: 700;
+      background: #132C38; padding: 0 28px; height: var(--head);
+      display: flex; align-items: center; color: #D7E3EA;
+    }
+    .mast h2 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: 0; }
+    .mast .chap {
+      font-size: 15px; letter-spacing: 0.16em; font-weight: 700;
+      border: 1px solid rgba(255,255,255,.4); padding: 7px 14px; color: #fff;
+    }
+    .foot {
+      flex: 0 0 var(--foot); height: var(--foot);
+      border-top: 3px solid var(--navy); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 36px; color: var(--muted); font-size: 17px;
+      background: #fff;
+    }
+    .body {
+      flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px;
+      padding: 18px 40px 14px; box-sizing: border-box;
+    }
+    .take {
+      flex: 0 0 auto; margin: 0; display: flex; gap: 20px; align-items: flex-start;
+      background: transparent; border: 0; border-bottom: 1px solid var(--line);
+      padding: 0 0 12px; font-size: 24px; line-height: 1.4;
+    }
+    .tk {
+      flex: 0 0 108px; font-size: 15px; font-weight: 700; letter-spacing: 0.14em;
+      color: var(--accent); padding-top: 6px;
+    }
+    .fill { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0; justify-content: space-evenly; }
+    .split { flex: 1; min-height: 0; display: grid; gap: 28px; align-items: stretch; }
+    .split-2 { grid-template-columns: 1fr 1fr; }
+    .split-chart { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr); }
+    .split > * { min-height: 0; min-width: 0; display: flex; flex-direction: column; height: 100%; }
+    h1.cover-title { margin: 8px 0 12px; font-size: 44px; line-height: 1.22; color: var(--navy); font-weight: 700; }
+
+    table.data, table.toc {
+      width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums;
+    }
+    table.data th, table.data td {
+      border: 0; border-bottom: 1px solid var(--line);
+      padding: 12px 16px; font-size: 21px; text-align: left;
+    }
+    table.data thead th {
+      background: var(--navy); color: #fff; font-weight: 600;
+      border-bottom: 0; letter-spacing: 0.04em;
+    }
+    table.data td.n, table.data th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    table.data tbody tr:nth-child(even):not(.ours) td,
+    table.data tbody tr:nth-child(even):not(.ours) th { background: var(--band); }
+    table.data tr.ours td, table.data tr.ours th {
+      background: var(--ours); font-weight: 700; color: var(--navy);
+    }
+    table.data tr.ours th:first-child,
+    table.data tr.ours td:first-child { border-left: 4px solid var(--accent); }
+    table.data tbody tr:last-child td,
+    table.data tbody tr:last-child th { border-bottom: 0; }
+    .table-fill { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .table-fill table { flex: 1; width: 100%; height: 100%; }
+    .table-fill td, .table-fill th { vertical-align: middle; }
+    .cap {
+      margin: 10px 0 0; font-size: 16px; color: var(--muted); flex: 0 0 auto;
+      padding-left: 12px; border-left: 3px solid var(--accent);
+    }
+
+    .cols { display: grid; gap: 20px; flex: 1; min-height: 0; }
+    .cols-2 { grid-template-columns: 1fr 1fr; }
+    .cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .box {
+      border: 0; border-left: 4px solid var(--navy);
+      padding: 16px 18px 16px 20px; background: var(--band);
+      display: flex; flex-direction: column; min-height: 0; box-sizing: border-box;
+    }
+    .box h3 {
+      margin: 0 0 10px; font-size: 15px; letter-spacing: 0.14em; font-weight: 700;
+      color: var(--accent); flex: 0 0 auto;
+    }
+    .box p, .box li { margin: 0; font-size: 20px; line-height: 1.5; color: var(--ink); }
+    .box p { flex: 1; }
+    .box ol, .box ul {
+      margin: 0; padding-left: 1.15em; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-evenly;
+    }
+    .box li + li { margin-top: 6px; }
+
+    .q {
+      flex: 0 1 auto; min-height: 96px;
+      display: grid; grid-template-columns: 56px 1fr; gap: 0; align-items: stretch;
+      border-bottom: 1px solid var(--line);
+    }
+    .q .no {
+      background: var(--navy); color: #fff; font-size: 18px; font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .q p {
+      margin: 0; font-size: 23px; line-height: 1.45; border: 0;
+      padding: 16px 20px; display: flex; align-items: center;
+      height: 100%; box-sizing: border-box; background: var(--band);
+    }
+
+    section.cover .band {
+      flex: 1; min-height: 0; background: var(--navy); color: #fff;
+      display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0;
+      margin: 8px -40px -14px; width: calc(100% + 80px);
+      border-top: 5px solid var(--accent);
+    }
+    section.cover .band .cell {
+      background: var(--navy); padding: 36px 34px;
+      display: flex; flex-direction: column; justify-content: space-evenly;
+      border-right: 1px solid rgba(255,255,255,.16);
+    }
+    section.cover .band .cell:last-child { border-right: 0; }
+    section.cover .band h3 {
+      margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: #F4A574;
+    }
+    section.cover .band p { margin: 0; font-size: 24px; line-height: 1.45; color: #fff; }
+    .legend {
+      display: flex; gap: 22px; margin: 0 0 6px; font-size: 16px; color: var(--muted); flex: 0 0 auto;
+    }
+    .legend i {
+      display: inline-block; width: 22px; height: 8px; margin-right: 8px; vertical-align: middle;
+    }
+    .plot {
+      flex: 1; min-height: 0; display: flex; flex-direction: column;
+      background: var(--band); padding: 14px 16px 10px;
+    }
+    .chart { flex: 1; min-height: 0; width: 100%; }
+    .chart svg { display: block; width: 100%; height: 100%; }
+    .find {
+      margin: 0; padding: 0; list-style: none; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-evenly;
+    }
+    .find li {
+      font-size: 24px; line-height: 1.5; margin: 0;
+      padding: 18px 8px 18px 20px; border-left: 4px solid var(--navy);
+      background: var(--band);
+    }
+    .find li b { color: var(--navy); }
+    .toc th {
+      text-align: left; background: var(--navy); color: #fff;
+      padding: 14px 18px; font-size: 16px; letter-spacing: 0.12em; font-weight: 700; border: 0;
+    }
+    .toc td {
+      border: 0; border-bottom: 1px solid var(--line);
+      padding: 20px 18px; font-size: 23px;
+    }
+    .toc tbody tr:last-child td { border-bottom: 0; }
+    .toc td:first-child { font-weight: 700; color: var(--navy); width: 160px; }
+    .toc td:last-child, .toc th:last-child { text-align: right; width: 140px; color: var(--accent); font-weight: 700; }
+    section.cover .mast { display: none; }
+    section.cover .kicker {
+      margin: 8px 0 0; color: var(--accent); letter-spacing: .2em; font-size: 16px; font-weight: 700;
+      display: flex; align-items: center; gap: 16px;
+    }
+    section.cover .kicker::after {
+      content: ""; height: 2px; width: 120px; background: var(--accent);
+    }
+    section.cover .lead { margin: 0 0 4px; font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 92%; }
+  </style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<section class="cover" data-title="封面">
+  <div class="body">
+    <p class="kicker">硕士学位论文答辩</p>
+    <h1 class="cover-title">MDGFormer：多尺度动态图交通速度预测方法</h1>
+    <p class="lead">向答辩委员会汇报公开数据评测、时域对比、消融与稳健性。数字为标准化合成实验日志，不代表已发表结果。</p>
+    <div class="band">
+      <div class="cell"><h3>答辩场合</h3><p>硕士答辩委员会</p></div>
+      <div class="cell"><h3>汇报时长</h3><p>15 分钟主报告 + 问答</p></div>
+      <div class="cell"><h3>数据性质</h3><p>合成实验日志，用于工作流评测，不声称 SOTA。</p></div>
+      <div class="cell"><h3>汇报范围</h3><p>协议、全时域 MAE、消融、缺失、效率。不画未提供的网络图。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>设计稿 · PPT 母版 · 正文铺满</span><span>1 / 13</span></div>
+</section>
+
+<section data-title="汇报提纲">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>汇报提纲</h2><span class="chap">结构</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">本页结论</span>15 分钟按「问题 → 协议 → 结果 → 边界」四段推进，评委可按页码追问。</p>
+    <div class="table-fill">
+      <table class="toc">
+        <thead><tr><th>模块</th><th>评委要看什么</th><th>页</th></tr></thead>
+        <tbody>
+          <tr><td>1 问题</td><td>背景、三个研究问题、评测协议与对比模型</td><td>03–05</td></tr>
+          <tr><td>2 主结果</td><td>METR-LA / PEMS-BAY 全时域 MAE 表与分组柱（同页）</td><td>06–07</td></tr>
+          <tr><td>3 稳健</td><td>消融、缺失 10%/20%、参数量与推理时延</td><td>08–10</td></tr>
+          <tr><td>4 边界</td><td>发现汇总、局限性、请批评指正</td><td>11–13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols cols-3" style="flex:0 0 auto; min-height: 132px;">
+      <div class="box"><h3>15 分钟口播</h3><p>问题 3 分钟 · 主表主图 7 分钟 · 消融缺失效率 3 分钟 · 边界 2 分钟。</p></div>
+      <div class="box"><h3>评委可直接翻</h3><p>表 3 第 6 页；表 4 第 7 页；消融第 8 页；局限第 12 页。</p></div>
+      <div class="box"><h3>本稿不做的页</h3><p>不设空章节页、不设风景封面、不把合成日志写成已发表贡献。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>硕士答辩委员会</span><span>2 / 13</span></div>
+</section>
+
+<section data-title="研究背景">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>研究背景：为何做交通速度预测</h2><span class="chap">1 问题</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">本页结论</span>城市路网速度需在固定传感器图上做短时预测；本答辩用两套公开基准而不是自采数据。</p>
+    <div class="cols cols-2">
+      <div class="box">
+        <h3>任务</h3>
+        <ul>
+          <li>输入：路网传感器上的历史速度序列</li>
+          <li>输出：未来 15 / 30 / 60 分钟速度</li>
+          <li>主指标：MAE（平均绝对误差，越低越好）</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>为何用公开基准（已锁规模）</h3>
+        <ul>
+          <li>METR-LA：传感器 207 个，观测 34272 步</li>
+          <li>PEMS-BAY：传感器 325 个，观测 52116 步</li>
+          <li>采样间隔 5 分钟；训练 70% / 验证 10% / 测试 20%</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>评委通常追问</h3>
+        <ul>
+          <li>为什么是图模型而不是纯时序？</li>
+          <li>60 分钟误差为何高于 15 分钟？</li>
+          <li>提升是否来自参数量堆叠？→ 见效率页</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>本评测不能展开的部分</h3>
+        <ul>
+          <li>语料未提供方法网络结构正文</li>
+          <li>不展开层数、注意力或图算子细节</li>
+          <li>不把合成日志读成已发表 SOTA</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>1 问题 · 背景</span><span>3 / 13</span></div>
+</section>
+
+<section data-title="研究问题">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>研究问题</h2><span class="chap">1 问题</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">本页结论</span>三个问题分别对应主表、消融、缺失与效率，后面每一页都在回答其中一问。</p>
+    <div class="fill" style="gap:12px">
+      <div class="q"><div class="no">Q1</div><p>在 METR-LA 与 PEMS-BAY 上，MDGFormer 的 15 / 30 / 60 分钟 MAE 是否低于 HA、DCRNN、Graph WaveNet、STFGNN？</p></div>
+      <div class="q"><div class="no">Q2</div><p>去掉动态图、多尺度或课程学习后，METR-LA 60 分钟 MAE 上升多少？（完整模型为 3.31）</p></div>
+      <div class="q"><div class="no">Q3</div><p>缺失 10% / 20% 时相对 Graph WaveNet 是否仍更低？参数量与推理时延落在哪一档？</p></div>
+      <div class="box" style="flex:0 0 auto"><h3>回答方式</h3><p>Q1 用全时域表+柱图（同页）；Q2 用消融表；Q3 用缺失表和效率表。每一张图有一句读图结论。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>1 问题 · 问题列表</span><span>4 / 13</span></div>
+</section>
+
+<section data-title="协议与模型">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>评测协议与对比模型</h2><span class="chap">1 问题</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">本页结论</span>两套数据同一采样与划分；HA 为下界，STFGNN 为精度主对照，Graph WaveNet 为缺失对照。</p>
+    <div class="split split-2">
+      <div>
+        <div class="table-fill">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>数据集</th>
+                <th class="n">传感器</th>
+                <th class="n">观测步</th>
+                <th>采样</th>
+                <th>训练 / 验证 / 测试</th>
+                <th>时域</th>
+                <th>指标</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>METR-LA</th>
+                <td class="n">207</td>
+                <td class="n">34272</td>
+                <td>5 分钟</td>
+                <td>70% / 10% / 20%</td>
+                <td>15 / 30 / 60</td>
+                <td>MAE</td>
+              </tr>
+              <tr>
+                <th>PEMS-BAY</th>
+                <td class="n">325</td>
+                <td class="n">52116</td>
+                <td>5 分钟</td>
+                <td>70% / 10% / 20%</td>
+                <td>15 / 30 / 60</td>
+                <td>MAE</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap">表 1　公开数据集与划分。来源：已锁实验日志，不是自采路网。</p>
+      </div>
+      <div>
+        <div class="table-fill">
+          <table class="data">
+            <thead>
+              <tr><th>模型</th><th>在本答辩中的角色</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>HA</th><td>历史平均下界。METR-LA 60 分钟为 5.71</td></tr>
+              <tr><th>DCRNN</th><td>扩散卷积循环基线</td></tr>
+              <tr><th>Graph WaveNet</th><td>缺失实验对照</td></tr>
+              <tr><th>STFGNN</th><td>精度与效率主对照</td></tr>
+              <tr class="ours"><th>MDGFormer</th><td>待检验方法。结构细节语料未提供，不画模块图</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap">表 2　对比组。消融项只作为实验设置名。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>1 问题 · 协议与模型</span><span>5 / 13</span></div>
+</section>
+
+<section data-title="METR-LA">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>表 3 / 图 1　METR-LA MAE（回答 Q1）</h2><span class="chap">2 主结果</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">读表</span>三个时域 MDGFormer 均为列内最低（2.58 / 2.92 / 3.31），误差随 15→60 分钟上升。柱顶数值与表逐字相同。</p>
+    <div class="split split-chart">
+      <div>
+        <div class="table-fill">
+          <table class="data">
+            <thead>
+              <tr><th>模型</th><th class="n">15 分钟</th><th class="n">30 分钟</th><th class="n">60 分钟</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>HA</th><td class="n">4.16</td><td class="n">4.96</td><td class="n">5.71</td></tr>
+              <tr><th>DCRNN</th><td class="n">2.77</td><td class="n">3.15</td><td class="n">3.6</td></tr>
+              <tr><th>Graph WaveNet</th><td class="n">2.69</td><td class="n">3.07</td><td class="n">3.53</td></tr>
+              <tr><th>STFGNN</th><td class="n">2.66</td><td class="n">3.02</td><td class="n">3.45</td></tr>
+              <tr class="ours"><th>MDGFormer</th><td class="n">2.58</td><td class="n">2.92</td><td class="n">3.31</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap">相对 STFGNN，60 分钟从 3.45 到 3.31。标准差 0.03 / 0.04 / 0.05 MAE。合成日志，非发表 SOTA。</p>
+      </div>
+      <div class="plot">
+        <p class="legend"><span><i style="background:#1B3A4B"></i>15 分钟</span><span><i style="background:#5C6B73"></i>30 分钟</span><span><i style="background:#C45C26"></i>60 分钟</span></p>
+        <div class="chart" data-chart="grouped-bar" data-ymax="6.2" data-ylabel="MAE"
+             data-series="15分钟,30分钟,60分钟"
+             data-rows='[["HA",4.16,4.96,5.71],["DCRNN",2.77,3.15,3.6],["WaveNet",2.69,3.07,3.53],["STFGNN",2.66,3.02,3.45],["MDGFormer",2.58,2.92,3.31]]'></div>
+        <p class="cap">图 1　纵轴 MAE。横轴 WaveNet = Graph WaveNet。柱顶数值 = 表 3。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>2 主结果 · METR-LA</span><span>6 / 13</span></div>
+</section>
+
+<section data-title="PEMS-BAY">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>表 4 / 图 2　PEMS-BAY MAE（回答 Q1）</h2><span class="chap">2 主结果</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">读表</span>与 METR-LA 同一行列语法。MDGFormer 仍为列内最低（1.23 / 1.52 / 1.82）。两套数据方向一致。</p>
+    <div class="split split-chart">
+      <div>
+        <div class="table-fill">
+          <table class="data">
+            <thead>
+              <tr><th>模型</th><th class="n">15 分钟</th><th class="n">30 分钟</th><th class="n">60 分钟</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>HA</th><td class="n">2.88</td><td class="n">3.47</td><td class="n">4.12</td></tr>
+              <tr><th>DCRNN</th><td class="n">1.38</td><td class="n">1.74</td><td class="n">2.07</td></tr>
+              <tr><th>Graph WaveNet</th><td class="n">1.3</td><td class="n">1.63</td><td class="n">1.95</td></tr>
+              <tr><th>STFGNN</th><td class="n">1.27</td><td class="n">1.59</td><td class="n">1.9</td></tr>
+              <tr class="ours"><th>MDGFormer</th><td class="n">1.23</td><td class="n">1.52</td><td class="n">1.82</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap">相对 STFGNN，60 分钟从 1.9 到 1.82。标准差 0.02 / 0.03 / 0.04 MAE。</p>
+      </div>
+      <div class="plot">
+        <p class="legend"><span><i style="background:#1B3A4B"></i>15 分钟</span><span><i style="background:#5C6B73"></i>30 分钟</span><span><i style="background:#C45C26"></i>60 分钟</span></p>
+        <div class="chart" data-chart="grouped-bar" data-ymax="4.6" data-ylabel="MAE"
+             data-series="15分钟,30分钟,60分钟"
+             data-rows='[["HA",2.88,3.47,4.12],["DCRNN",1.38,1.74,2.07],["WaveNet",1.3,1.63,1.95],["STFGNN",1.27,1.59,1.9],["MDGFormer",1.23,1.52,1.82]]'></div>
+        <p class="cap">图 2　纵轴 MAE。横轴 WaveNet = Graph WaveNet。柱顶数值 = 表 4。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>2 主结果 · PEMS-BAY</span><span>7 / 13</span></div>
+</section>
+
+<section data-title="消融">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>表 5 / 图 3　消融（METR-LA 60 分钟，回答 Q2）</h2><span class="chap">3 稳健</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">读表</span>完整模型 3.31。去掉动态图升至 3.46（升幅最大），去掉多尺度 3.42，去掉课程学习 3.39。</p>
+    <div class="split split-2">
+      <div>
+        <div class="table-fill">
+          <table class="data">
+            <thead><tr><th>设置</th><th class="n">MAE</th><th class="n">相对完整</th></tr></thead>
+            <tbody>
+              <tr class="ours"><th>完整模型</th><td class="n">3.31</td><td class="n">—</td></tr>
+              <tr><th>去掉动态图</th><td class="n">3.46</td><td class="n">+0.15</td></tr>
+              <tr><th>去掉多尺度</th><td class="n">3.42</td><td class="n">+0.11</td></tr>
+              <tr><th>去掉课程学习</th><td class="n">3.39</td><td class="n">+0.08</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap">表 5　相对完整的差由 3.46−3.31 等直接相减，便于口播。</p>
+      </div>
+      <div class="plot">
+        <div class="chart" data-chart="bar" data-ymax="3.6" data-ylabel="MAE"
+             data-rows='[["完整",3.31],["去动态图",3.46],["去多尺度",3.42],["去课程",3.39]]'></div>
+        <p class="cap">图 3　纵轴 MAE。柱越高表示去掉该设置后误差越大。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>3 稳健 · 消融</span><span>8 / 13</span></div>
+</section>
+
+<section data-title="缺失">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>表 6 / 图 4　缺失稳健（回答 Q3）</h2><span class="chap">3 稳健</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">读表</span>10% 缺失时 Graph WaveNet 3.86、MDGFormer 3.59；20% 时 4.28 对 3.91。两边都变差，本方法仍更低。</p>
+    <div class="split split-2">
+      <div>
+        <table class="data">
+          <thead><tr><th>缺失</th><th class="n">Graph WaveNet</th><th class="n">MDGFormer</th></tr></thead>
+          <tbody>
+            <tr><th>10%</th><td class="n">3.86</td><td class="n">3.59</td></tr>
+            <tr class="ours"><th>20%</th><td class="n">4.28</td><td class="n">3.91</td></tr>
+          </tbody>
+        </table>
+        <p class="cap">表 6　缺失实验只提供这一对照，不外推到其他缺失机制。</p>
+        <div class="box" style="flex:1;margin-top:12px">
+          <h3>怎么读</h3>
+          <p>两边都随缺失变差。20% 时差 0.37 MAE（4.28−3.91）。不把该差外推到其他缺失机制。</p>
+        </div>
+      </div>
+      <div class="plot">
+        <p class="legend"><span><i style="background:#1B3A4B"></i>Graph WaveNet</span><span><i style="background:#C45C26"></i>MDGFormer</span></p>
+        <div class="chart" data-chart="grouped-bar" data-ymax="4.6" data-ylabel="MAE"
+             data-series="Graph WaveNet,MDGFormer" data-colors="#1B3A4B,#C45C26"
+             data-rows='[["10%",3.86,3.59],["20%",4.28,3.91]]'></div>
+        <p class="cap">图 4　纵轴 MAE。柱顶数值 = 表 6。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>3 稳健 · 缺失</span><span>9 / 13</span></div>
+</section>
+
+<section data-title="效率">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>表 7　参数量与推理时延（回答 Q3）</h2><span class="chap">3 稳健</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">读表</span>MDGFormer 3.18 M / 10.6 ms，介于 Graph WaveNet（更小更快）与 STFGNN（更大更慢）之间，主表优势不是靠堆参数。</p>
+    <div class="split split-chart">
+      <div>
+        <table class="data">
+          <thead><tr><th>模型</th><th class="n">参数量</th><th class="n">推理时延</th></tr></thead>
+          <tbody>
+            <tr><th>Graph WaveNet</th><td class="n">3.06 M</td><td class="n">9.4 ms</td></tr>
+            <tr><th>STFGNN</th><td class="n">3.67 M</td><td class="n">12.1 ms</td></tr>
+            <tr class="ours"><th>MDGFormer</th><td class="n">3.18 M</td><td class="n">10.6 ms</td></tr>
+          </tbody>
+        </table>
+        <p class="cap">表 7　效率只给这三个模型。不把时延差解释成硬件排名。</p>
+        <div class="cols cols-1" style="flex:1;margin-top:12px;display:grid;grid-template-columns:1fr;gap:12px">
+          <div class="box"><h3>相对 Graph WaveNet</h3><p>参数 +0.12 M，时延 +1.2 ms。</p></div>
+          <div class="box"><h3>相对 STFGNN</h3><p>参数 −0.49 M，时延 −1.5 ms。METR-LA 60 分钟 MAE 同时低于二者。</p></div>
+        </div>
+      </div>
+      <div class="plot">
+        <p class="legend"><span><i style="background:#1B3A4B"></i>参数量（M）</span></p>
+        <div class="chart" data-chart="bar" data-ymax="4" data-ylabel="M" data-colors="#1B3A4B"
+             data-rows='[["WaveNet",3.06],["STFGNN",3.67],["MDGFormer",3.18]]'></div>
+        <p class="legend"><span><i style="background:#C45C26"></i>推理时延（ms）</span></p>
+        <div class="chart" data-chart="bar" data-ymax="14" data-ylabel="ms" data-colors="#C45C26"
+             data-rows='[["WaveNet",9.4],["STFGNN",12.1],["MDGFormer",10.6]]'></div>
+        <p class="cap">图 5　左轴单位见图题。横轴 WaveNet = Graph WaveNet。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>3 稳健 · 效率</span><span>10 / 13</span></div>
+</section>
+
+<section data-title="发现汇总">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>主要发现（对应 Q1–Q3）</h2><span class="chap">4 边界</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">本页结论</span>两套数据、三个时域方向一致；消融里动态图贡献最大；缺失下仍低于 Graph WaveNet；效率不靠堆参。</p>
+    <ol class="find">
+      <li><b>Q1　精度：</b>METR-LA 60 分钟 MAE 3.31，低于 STFGNN 的 3.45；PEMS-BAY 60 分钟 1.82，低于 1.9。</li>
+      <li><b>Q2　消融：</b>去掉动态图后 3.46（+0.15），大于去掉多尺度（+0.11）和课程学习（+0.08）。</li>
+      <li><b>Q3　稳健与代价：</b>缺失 20% 时 3.91 对 Graph WaveNet 的 4.28；参数 3.18 M、推理 10.6 ms。</li>
+    </ol>
+    <div class="box" style="flex:0 0 auto"><h3>口头过渡</h3><p>以上全部为标准化合成实验日志，用于工作流评测。下一页主动把边界讲清，避免评委按已发表论文来审。</p></div>
+  </div>
+  <div class="foot"><span>4 边界 · 发现</span><span>11 / 13</span></div>
+</section>
+
+<section data-title="局限性">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>局限性（请评委按此范围提问）</h2><span class="chap">4 边界</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">本页结论</span>数字不可当作已发表 SOTA；方法内部结构本答辩不展开；缺失机制仅覆盖给定的 10% / 20%。</p>
+    <div class="cols cols-3">
+      <div class="box">
+        <h3>1　数据性质</h3>
+        <p>所有对比、消融、缺失和效率结果均为标准化合成实验日志，用于 PPT 工作流评测，不代表已发表论文结果。</p>
+      </div>
+      <div class="box">
+        <h3>2　方法细节</h3>
+        <p>语料未提供方法网络结构正文，本答辩不展开层数、注意力或图算子细节。</p>
+      </div>
+      <div class="box">
+        <h3>3　实验覆盖</h3>
+        <p>未提供其他城市、其他缺失机制或统计显著性检验。标准差仅给 MDGFormer 两套数据三时域。</p>
+      </div>
+    </div>
+    <div class="box" style="flex:0 0 auto">
+      <h3>评委提问建议范围</h3>
+      <p>可问：表内数字是否只在合成日志上成立、消融三项如何对应论文章节、效率为何只对照三个模型。不要按「已发表 SOTA + 完整网络图」来审本套幻灯。</p>
+    </div>
+  </div>
+  <div class="foot"><span>4 边界 · 局限</span><span>12 / 13</span></div>
+</section>
+
+<section data-title="请批评指正">
+  <div class="mast"><span class="brand">MDGFormer 硕士答辩</span><h2>请批评指正</h2><span class="chap">4 边界</span></div>
+  <div class="body">
+    <p class="take"><span class="tk">提请决定</span>确认论文是否达到答辩要求，并形成修改意见。数字为合成实验日志。</p>
+    <div class="fill" style="gap:14px">
+      <div class="q"><div class="no">1</div><p>METR-LA 60 分钟 MAE 3.31，低于 STFGNN 的 3.45；PEMS-BAY 60 分钟 1.82，低于 1.9。</p></div>
+      <div class="q"><div class="no">2</div><p>去掉动态图后 METR-LA 60 分钟升至 3.46（+0.15），大于去掉多尺度（+0.11）与课程学习（+0.08）。</p></div>
+      <div class="q"><div class="no">3</div><p>缺失 20% 时 3.91 对 Graph WaveNet 的 4.28；参数 3.18 M、推理 10.6 ms，主表优势不是靠堆参。</p></div>
+    </div>
+    <div class="cols cols-3" style="flex:0 0 120px">
+      <div class="box"><h3>场合</h3><p>硕士答辩委员会</p></div>
+      <div class="box"><h3>时长</h3><p>15 分钟主报告 + 问答</p></div>
+      <div class="box"><h3>行动</h3><p>形成修改意见</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>感谢各位委员</span><span>13 / 13</span></div>
+</section>
+
+</deck-stage>
+<script>
+(function () {
+  const PALETTE = ["#1B3A4B", "#5C6B73", "#C45C26"];
+  function svgEl(name, attrs) {
+    const n = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, String(v)));
+    return n;
+  }
+  function groupedBar(host) {
+    const ymax = Number(host.dataset.ymax);
+    const ylabel = host.dataset.ylabel || "";
+    const series = host.dataset.series.split(",");
+    const colors = (host.dataset.colors || PALETTE.join(",")).split(",");
+    const rows = JSON.parse(host.dataset.rows);
+    const W = 900, H = 520, L = 64, R = 12, T = 28, B = 52;
+    const innerW = W - L - R, innerH = H - T - B;
+    const svg = svgEl("svg", {
+      viewBox: `0 0 ${W} ${H}`, width: "100%", height: "100%",
+      preserveAspectRatio: "none", role: "img"
+    });
+    const g = svgEl("g"); svg.appendChild(g);
+    for (let i = 0; i <= 4; i++) {
+      const y = T + innerH * (i / 4);
+      g.appendChild(svgEl("line", { x1: L, x2: W - R, y1: y, y2: y, stroke: "#D9DEE3", "stroke-width": 1 }));
+      const lab = svgEl("text", { x: L - 8, y: y + 5, "text-anchor": "end", fill: "#5C6B73", "font-size": 15, "font-family": "Microsoft YaHei,sans-serif" });
+      lab.textContent = (ymax * (1 - i / 4)).toFixed(1);
+      g.appendChild(lab);
+    }
+    const yt = svgEl("text", { x: 14, y: 18, fill: "#1B3A4B", "font-size": 15, "font-family": "Microsoft YaHei,sans-serif" });
+    yt.textContent = ylabel; g.appendChild(yt);
+    const groupW = innerW / rows.length;
+    const barW = Math.min(28, (groupW * 0.72) / series.length);
+    const gap = 4;
+    rows.forEach((row, gi) => {
+      const vals = row.slice(1).map(Number);
+      const gx = L + gi * groupW + (groupW - (barW * vals.length + gap * (vals.length - 1))) / 2;
+      vals.forEach((val, si) => {
+        const h = (val / ymax) * innerH;
+        const x = gx + si * (barW + gap);
+        const y = T + innerH - h;
+        g.appendChild(svgEl("rect", { x, y, width: barW, height: Math.max(h, 1), fill: colors[si % colors.length] }));
+        const lab = svgEl("text", {
+          x: x + barW / 2, y: y - 4, "text-anchor": "middle", fill: "#1A242C",
+          "font-size": 13, "font-family": "Microsoft YaHei,sans-serif"
+        });
+        lab.textContent = String(val);
+        g.appendChild(lab);
+      });
+      const xlab = svgEl("text", { x: L + gi * groupW + groupW / 2, y: H - 16, "text-anchor": "middle", fill: "#1B3A4B", "font-size": 15, "font-family": "Microsoft YaHei,sans-serif" });
+      xlab.textContent = row[0]; g.appendChild(xlab);
+    });
+    host.replaceChildren(svg);
+  }
+  function simpleBar(host) {
+    if (!host.dataset.series) host.dataset.series = "MAE";
+    if (!host.dataset.colors) host.dataset.colors = "#C45C26";
+    groupedBar(host);
+  }
+  document.querySelectorAll("[data-chart=grouped-bar]").forEach(groupedBar);
+  document.querySelectorAll("[data-chart=bar]").forEach(simpleBar);
+})();
+</script>
+</body>
+</html>

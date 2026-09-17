@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>MDGFormer 答辩风格静帧 · 选项1</title>
+  <style>
+    @font-face {
+      font-family: "SlideSans";
+      src: url("fonts/SourceHanSansCN-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "SlideSans";
+      src: url("fonts/SourceHanSansCN-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-display: block;
+    }
+    :root {
+      --canvas: #FFFFFF;
+      --navy: #1F3864;
+      --blue: #2E5EAA;
+      --red: #C00000;
+      --ink: #1A1A1A;
+      --muted: #5C6570;
+      --hair: #D0D5DC;
+      --fill: #F3F5F8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #111;
+      font-family: "SlideSans", "Source Han Sans CN", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+    }
+    .slide {
+      display: none;
+      width: 1920px;
+      height: 1080px;
+      background: var(--canvas);
+      position: relative;
+    }
+    .slide.is-on { display: block; }
+    .pg {
+      position: absolute;
+      right: 72px;
+      bottom: 28px;
+      font-size: 16px;
+      color: var(--muted);
+      z-index: 2;
+    }
+
+    /* deepPPT: two small vertical blocks + title + segmented rule */
+    .mast {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 48px;
+    }
+    .mast-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .dual {
+      display: flex;
+      gap: 7px;
+      flex: 0 0 auto;
+    }
+    .dual i {
+      display: block;
+      width: 10px;
+      height: 42px;
+    }
+    .dual i:first-child { background: var(--navy); }
+    .dual i:last-child { background: var(--blue); }
+    .mast h2 {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .mast h2 em {
+      font-style: normal;
+      color: var(--navy);
+    }
+    .seg {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      height: 4px;
+    }
+    .seg .a { width: 280px; height: 4px; background: var(--navy); }
+    .seg .b { width: 96px; height: 4px; background: var(--blue); }
+    .seg .c { flex: 1; height: 1px; background: var(--hair); }
+
+    /* COVER — full-height stack, not a top-hugging masthead */
+    #cover.is-on {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 72px 160px 56px;
+    }
+    #cover .top-rule {
+      width: 880px;
+      height: 2px;
+      background: var(--navy);
+      flex: 0 0 auto;
+    }
+    #cover .school {
+      margin-top: 36px;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    #cover .occasion {
+      margin-top: 18px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--red);
+    }
+    #cover h1 {
+      margin-top: 28px;
+      font-size: 88px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+    }
+    #cover .zh {
+      margin-top: 18px;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    #cover .flow {
+      margin-top: 40px;
+      width: 100%;
+      min-height: 220px;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: stretch;
+    }
+    .chev {
+      flex: 1;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 56px 0 72px;
+      clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 50%, calc(100% - 36px) 100%, 0 100%, 36px 50%);
+      margin-right: -18px;
+    }
+    .chev.first {
+      clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 50%, calc(100% - 36px) 100%, 0 100%);
+      padding-left: 48px;
+    }
+    .chev.mid { background: var(--blue); }
+    .chev.last {
+      background: var(--navy);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 36px 50%);
+      margin-right: 0;
+      padding-right: 48px;
+    }
+    .chev strong {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .chev span {
+      margin-top: 8px;
+      font-size: 18px;
+      opacity: 0.88;
+    }
+    #cover .meta {
+      margin-top: 36px;
+      padding-top: 0;
+      display: flex;
+      justify-content: center;
+      gap: 120px;
+      font-size: 26px;
+      flex: 0 0 auto;
+    }
+    #cover .meta b {
+      font-weight: 400;
+      color: var(--muted);
+      margin-right: 16px;
+    }
+    #cover .meta span { font-weight: 700; color: var(--navy); }
+
+    /* TOC */
+    .toc {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 160px;
+      bottom: 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .toc-row {
+      flex: 1;
+      border: 1px solid var(--hair);
+      display: grid;
+      grid-template-columns: 88px 1fr 140px;
+      align-items: center;
+      padding: 0 36px 0 28px;
+      gap: 28px;
+    }
+    .toc-n {
+      width: 64px;
+      height: 64px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .toc-t {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .toc-d {
+      margin-top: 8px;
+      font-size: 20px;
+      color: var(--muted);
+    }
+    .toc-p {
+      font-size: 22px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* CHAPTER — giant number fills the field; no filled navy title/footer bar */
+    .ch-body {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 168px;
+      bottom: 200px;
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      align-items: end;
+      gap: 16px;
+    }
+    .ch-num {
+      font-size: 400px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 0.8;
+      letter-spacing: -0.05em;
+    }
+    .ch-name {
+      font-size: 80px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .ch-claim {
+      margin-top: 24px;
+      font-size: 34px;
+      color: var(--ink);
+      line-height: 1.5;
+      max-width: 16em;
+    }
+    .ch-band {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 64px;
+      height: 112px;
+      background: transparent;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      padding: 20px 0 0;
+      gap: 48px;
+      border-top: 4px solid var(--navy);
+    }
+    .ch-band div {
+      font-size: 20px;
+      color: var(--navy);
+      font-weight: 700;
+      line-height: 1.45;
+      border-left: none;
+      padding-left: 0;
+    }
+    .ch-band span {
+      display: block;
+      margin-top: 8px;
+      font-weight: 400;
+      color: var(--ink);
+      font-size: 22px;
+      opacity: 1;
+    }
+    #ch01 .pg { color: var(--muted); }
+
+    /* WORK */
+    .work-flow {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 168px;
+      height: 180px;
+      display: flex;
+      align-items: stretch;
+    }
+    .work-packs {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 380px;
+      bottom: 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 36px;
+    }
+    .pack {
+      border: 2px solid var(--navy);
+      border-left-width: 10px;
+      padding: 28px 32px 24px;
+      background: var(--canvas);
+    }
+    .pack .kicker {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .pack h3 {
+      margin-top: 10px;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pack ul {
+      margin-top: 28px;
+      list-style: none;
+      font-size: 24px;
+      line-height: 2.15;
+      color: var(--ink);
+    }
+    .pack li::before {
+      content: "▸ ";
+      color: var(--navy);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <section class="slide" id="cover">
+    <div class="top-rule"></div>
+    <div class="school">xxx大学</div>
+    <div class="occasion">硕士学位论文答辩</div>
+    <h1>MDGFormer</h1>
+    <div class="zh">多尺度动态图交通速度预测方法</div>
+    <div class="flow">
+      <div class="chev first">
+        <strong>历史速度</strong>
+        <span>两套公开传感器基准</span>
+      </div>
+      <div class="chev mid">
+        <strong>MDGFormer</strong>
+        <span>动态图 · 多尺度 · 课程学习</span>
+      </div>
+      <div class="chev last">
+        <strong>15 / 30 / 60 分钟</strong>
+        <span>未来速度 · MAE</span>
+      </div>
+    </div>
+    <div class="meta">
+      <div><b>答辩人</b><span>xxx</span></div>
+      <div><b>指导教师</b><span>xxx</span></div>
+    </div>
+    <div class="pg">1 / 15</div>
+  </section>
+
+  <section class="slide" id="toc">
+    <div class="mast">
+      <div class="mast-row">
+        <span class="dual"><i></i><i></i></span>
+        <h2>目录 · <em>四章主报告</em></h2>
+      </div>
+      <div class="seg"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+    </div>
+    <div class="toc">
+      <div class="toc-row">
+        <div class="toc-n">01</div>
+        <div>
+          <div class="toc-t">研究背景</div>
+          <div class="toc-d">短时交通速度预测，用公开传感器基准</div>
+        </div>
+        <div class="toc-p">第 3 页</div>
+      </div>
+      <div class="toc-row">
+        <div class="toc-n">02</div>
+        <div>
+          <div class="toc-t">实验设计</div>
+          <div class="toc-d">同一划分、同一时域，五个模型一起比</div>
+        </div>
+        <div class="toc-p">第 6 页</div>
+      </div>
+      <div class="toc-row">
+        <div class="toc-n">03</div>
+        <div>
+          <div class="toc-t">实验结果</div>
+          <div class="toc-d">先看两套数据全时域，再看消融和稳健</div>
+        </div>
+        <div class="toc-p">第 9 页</div>
+      </div>
+      <div class="toc-row">
+        <div class="toc-n">04</div>
+        <div>
+          <div class="toc-t">不足与展望</div>
+          <div class="toc-d">边界只讲一次：日志性质、未展开结构、未外推城市</div>
+        </div>
+        <div class="toc-p">第 14 页</div>
+      </div>
+    </div>
+    <div class="pg">2 / 15</div>
+  </section>
+
+  <section class="slide" id="ch01">
+    <div class="mast">
+      <div class="mast-row">
+        <span class="dual"><i></i><i></i></span>
+        <h2>01  研究背景</h2>
+      </div>
+      <div class="seg"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+    </div>
+    <div class="ch-body">
+      <div class="ch-num">01</div>
+      <div>
+        <div class="ch-name">研究背景</div>
+        <p class="ch-claim">短时交通速度预测，用公开传感器基准。</p>
+      </div>
+    </div>
+    <div class="ch-band">
+      <div>任务<span>历史速度 → 未来 15 / 30 / 60 分钟</span></div>
+      <div>数据<span>METR-LA · PEMS-BAY</span></div>
+      <div>接下来<span>一条路线，三块对照</span></div>
+    </div>
+    <div class="pg">3 / 15</div>
+  </section>
+
+  <section class="slide" id="work">
+    <div class="mast">
+      <div class="mast-row">
+        <span class="dual"><i></i><i></i></span>
+        <h2>主要工作 · <em>一条技术路线，三块对照实验</em></h2>
+      </div>
+      <div class="seg"><span class="a"></span><span class="b"></span><span class="c"></span></div>
+    </div>
+    <div class="work-flow">
+      <div class="chev first">
+        <strong>历史速度</strong>
+        <span>两套公开基准</span>
+      </div>
+      <div class="chev mid">
+        <strong>动态图 · 多尺度 · 课程学习</strong>
+        <span>MDGFormer</span>
+      </div>
+      <div class="chev last">
+        <strong>15 / 30 / 60 分钟 MAE</strong>
+        <span>未来速度</span>
+      </div>
+    </div>
+    <div class="work-packs">
+      <div class="pack">
+        <div class="kicker">▸ 工作一</div>
+        <h3>精度对比</h3>
+        <ul>
+          <li>两套数据</li>
+          <li>三个时域</li>
+          <li>五个模型</li>
+        </ul>
+      </div>
+      <div class="pack">
+        <div class="kicker">▸ 工作二</div>
+        <h3>模块贡献</h3>
+        <ul>
+          <li>去掉动态图</li>
+          <li>去掉多尺度</li>
+          <li>去掉课程学习</li>
+        </ul>
+      </div>
+      <div class="pack">
+        <div class="kicker">▸ 工作三</div>
+        <h3>稳健与代价</h3>
+        <ul>
+          <li>缺失 10% / 20%</li>
+          <li>参数量</li>
+          <li>推理时延</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pg">5 / 15</div>
+  </section>
+
+  <script>
+    const id = new URLSearchParams(location.search).get("slide") || "cover";
+    const el = document.getElementById(id);
+    if (el) el.classList.add("is-on");
+  </script>
+</body>
+</html>

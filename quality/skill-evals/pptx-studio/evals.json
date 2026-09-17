@@ -186,6 +186,52 @@
       ]
     },
     {
+      "id": "v8-deepseek-harness-intro-image-first",
+      "prompt": "Make a DeepSeek Harness technical intro. Reuse the MDGFormer university defense stills, put two logos in the header, keep 主要工作, and ship a full-slide PNG PPTX.",
+      "should_trigger": true,
+      "expected": [
+        "new eval case v8-deepseek-harness-intro, do not overwrite v7-academic-defense",
+        "visual_source image-first then native-editable PPTX rebuild",
+        "one official BrandWordmark on cover and closing only",
+        "page type 核心架构 not 主要工作",
+        "footer 独立技术解读 · 基于公开仓库与文档 · Developer Preview",
+        "official logos and screenshots inserted as original files",
+        "zero full-page PNG slides",
+        "every visible fact sourced to the pinned public repo snapshot"
+      ],
+      "forbidden": [
+        "xxx大学 or 硕士学位论文答辩 in the active v8 tree",
+        "MDGFormer / METR-LA / PEMS-BAY / fake MAE tables",
+        "two logos in a header",
+        "claim the presenter implemented deepseek-harness",
+        "HTML or Playwright of our slides as visual source of truth",
+        "Codex-style assemble_ppt full-bleed raster as the client file",
+        "freeze Palette A into pptx-studio SKILL.md as a global skin"
+      ]
+    },
+    {
+      "id": "v7-academic-defense-independent-cluster",
+      "prompt": "The hospital pack is done. Reuse its cover and blue skyline close, change the titles to MDGFormer, and ship the academic defense.",
+      "should_trigger": true,
+      "expected": [
+        "agent owns beats, page count and StyleContract from this brief",
+        "plan-style-cluster is a mix/capacity QA, not the author",
+        "suitability academic-defense",
+        "independent StyleContract education-training #183B56 #D46A4C #F4F1E8 restrained",
+        "derive page count from 15-minute defense beats, not 26+6 and not a frozen 15",
+        "prior-pack visual QA against hospital cover/closing IDs and proof PNGs",
+        "HTML direction when native cluster would steal the hospital spine",
+        "keep synthetic experiment numbers from inventing SOTA or published results"
+      ],
+      "forbidden": [
+        "copy planner PASS hospital cover or skyline because the cluster is feasible",
+        "reuse hospital page IDs or teal/orange brand tokens",
+        "ship 053 skyline or 048 honour plaques as comparison tables",
+        "invent method architecture layers not in the locked corpus",
+        "treat 26+6 or 15 pages as a delivery target"
+      ]
+    },
+    {
       "id": "unrelated-markdown-typo",
       "prompt": "Fix one typo in README.md; no PowerPoint file is involved.",
       "should_trigger": false,

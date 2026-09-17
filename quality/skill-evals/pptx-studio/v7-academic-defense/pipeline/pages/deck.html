@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>MDGFormer 答辩 15 页</title>
+  <style>
+    @font-face { font-family: "SlideSans"; src: url("../../style-stills-ab/fonts/SourceHanSansCN-Regular.otf") format("opentype"); font-weight: 400; font-display: block; }
+    @font-face { font-family: "SlideSans"; src: url("../../style-stills-ab/fonts/SourceHanSansCN-Bold.otf") format("opentype"); font-weight: 700; font-display: block; }
+    :root {
+      --navy: #1F3864; --blue: #2E5EAA; --red: #C00000; --ink: #1A1A1A;
+      --muted: #5C6570; --hair: #D0D5DC; --fill: #F3F5F8; --white: #FFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: #111; font-family: "SlideSans","Source Han Sans CN","Microsoft YaHei",sans-serif; color: var(--ink); }
+    .slide { display: none; width: 1920px; height: 1080px; background: var(--white); position: relative; }
+    .slide.is-on { display: block; }
+    .hd { position: absolute; left: 0; right: 0; top: 0; height: 72px; background: var(--navy); color: #fff; display: flex; align-items: center; padding: 0 40px; }
+    .hd .k { font-size: 22px; font-weight: 700; }
+    .hd .k em { font-style: normal; color: #ffb4a8; margin: 0 12px; }
+    .hd .pg { margin-left: auto; font-size: 20px; opacity: .9; }
+    .ft { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: var(--navy); color: #d7dee8; display: flex; align-items: center; padding: 0 40px; font-size: 16px; }
+    .ft .r { margin-left: auto; }
+    .bd { position: absolute; left: 32px; right: 32px; top: 80px; bottom: 56px; display: flex; flex-direction: column; gap: 12px; }
+    h1 { font-size: 72px; font-weight: 700; color: var(--navy); line-height: 1.05; }
+    .sub { font-size: 32px; font-weight: 700; color: var(--navy); margin-top: 8px; }
+    .claim { font-size: 40px; font-weight: 700; color: var(--navy); line-height: 1.35; flex: 0 0 auto; }
+    .lead { font-size: 22px; line-height: 1.55; color: var(--ink); flex: 0 0 auto; }
+    .note { font-size: 22px; line-height: 1.5; color: var(--ink); background: var(--fill); border-left: 6px solid var(--navy); padding: 12px 18px; flex: 0 0 auto; }
+    .prose { font-size: 30px; line-height: 1.7; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid var(--hair); padding: 7px 10px; text-align: center; font-size: 20px; vertical-align: middle; }
+    th { background: var(--navy); color: #fff; font-weight: 700; }
+    td.l, th.l { text-align: left; }
+    tr:nth-child(even) td { background: #f7f8fa; }
+    tr.ours td { background: #fff3f0; color: var(--red); font-weight: 700; }
+    table.lg th, table.lg td { font-size: 22px; padding: 8px 12px; }
+    table.xl th, table.xl td { font-size: 24px; padding: 9px 12px; }
+    table.pack { flex: 1; min-height: 0; height: 100%; }
+    .bands { display: grid; gap: 12px; flex: 1; min-height: 0; }
+    .band { display: grid; grid-template-columns: 140px 1fr 160px; gap: 20px; align-items: center; background: var(--fill); border: 1px solid var(--hair); padding: 0 28px; }
+    .band .n { font-size: 48px; font-weight: 700; color: var(--navy); }
+    .band h3 { font-size: 32px; font-weight: 700; color: var(--navy); }
+    .band p { font-size: 22px; line-height: 1.45; margin-top: 6px; }
+    .band .pg { font-size: 24px; color: var(--muted); text-align: right; }
+    .stmt { display: flex; flex-direction: column; justify-content: center; background: var(--fill); border: 1px solid var(--hair); padding: 0 36px; }
+    .stmt b { font-size: 22px; color: var(--navy); }
+    .stmt p { font-size: 30px; font-weight: 700; line-height: 1.4; margin-top: 8px; }
+    .flow { flex: 0 0 auto; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 18px 36px; gap: 12px; }
+    .flow .step { flex: 1; }
+    .flow strong { display: block; font-size: 22px; }
+    .flow span { display: block; font-size: 16px; opacity: .92; margin-top: 6px; }
+    .flow .arr { flex: 0 0 36px; font-size: 28px; text-align: center; opacity: .8; }
+    .route { display: flex; height: 280px; flex: 0 0 auto; }
+    .route .n { flex: 1; background: var(--navy); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 28px 0 40px; clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 50%, calc(100% - 32px) 100%, 0 100%, 32px 50%); margin-right: -16px; }
+    .route .n:first-child { clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 50%, calc(100% - 32px) 100%, 0 100%); padding-left: 32px; }
+    .route .n:last-child { background: var(--blue); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 32px 50%); margin-right: 0; }
+    .route strong { font-size: 28px; }
+    .route span { font-size: 18px; opacity: .92; margin-top: 8px; }
+    .idrow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .idrow .cell { border-top: 2px solid var(--navy); padding-top: 10px; }
+    .idrow b { display: block; font-size: 16px; color: var(--muted); font-weight: 400; }
+    .idrow span { font-size: 28px; font-weight: 700; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; flex: 1; min-height: 0; }
+    .col { display: flex; flex-direction: column; min-height: 0; background: var(--fill); border: 1px solid var(--hair); padding: 16px 18px; }
+    .col h3 { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .col p { font-size: 20px; line-height: 1.55; }
+  </style>
+</head>
+<body>
+
+  <section class="slide" id="p01">
+    <div class="hd"><span class="k">xxx大学 <em>硕士学位论文答辩</em></span><span class="pg">15 min · 1 / 15</span></div>
+    <div class="bd" style="justify-content:space-between;padding:12px 8px 8px">
+      <div>
+        <div style="font-size:22px;color:var(--muted);font-weight:700">硕士学位论文答辩</div>
+        <h1 style="margin-top:10px">MDGFormer</h1>
+        <div class="sub">多尺度动态图交通速度预测方法</div>
+      </div>
+      <div class="route" style="height:300px">
+        <div class="n"><strong>历史速度</strong><span>METR-LA 207 传感器 · 34272 步<br>PEMS-BAY 325 传感器 · 52116 步<br>采样 5 分钟 · 划分 70 / 10 / 20</span></div>
+        <div class="n"><strong>MDGFormer</strong><span>动态图 · 多尺度 · 课程学习</span></div>
+        <div class="n"><strong>未来速度</strong><span>15 / 30 / 60 分钟 · 指标 MAE</span></div>
+      </div>
+      <div class="idrow">
+        <div class="cell"><b>答辩人</b><span>xxx</span></div>
+        <div class="cell"><b>指导教师</b><span>xxx</span></div>
+      </div>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">1 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p02">
+    <div class="hd"><span class="k">目录 · 四章主报告</span><span class="pg">2 / 15</span></div>
+    <div class="bd">
+      <div class="bands" style="grid-template-rows:repeat(4,1fr)">
+        <div class="band">
+          <div class="n">01</div>
+          <div><h3>研究背景</h3><p>任务、两套数据、三条工作</p></div>
+          <div class="pg">第 3 页</div>
+        </div>
+        <div class="band">
+          <div class="n">02</div>
+          <div><h3>实验设计</h3><p>同一划分、同一时域，五个模型一起比</p></div>
+          <div class="pg">第 6 页</div>
+        </div>
+        <div class="band">
+          <div class="n">03</div>
+          <div><h3>实验结果</h3><p>METR-LA、PEMS-BAY、消融、缺失与效率</p></div>
+          <div class="pg">第 9 页</div>
+        </div>
+        <div class="band">
+          <div class="n">04</div>
+          <div><h3>不足与展望</h3><p>日志性质、结构未展开、未外推</p></div>
+          <div class="pg">第 14 页</div>
+        </div>
+      </div>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">2 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p03">
+    <div class="hd"><span class="k">01  研究背景</span><span class="pg">3 / 15</span></div>
+    <div class="bd">
+      <div class="claim">短时交通速度预测，用公开传感器基准。</div>
+      <div class="prose">
+        <p>用路上传感器记下的历史速度，预测未来 15、30、60 分钟的速度，指标是 MAE。数据是两套公开基准 METR-LA 和 PEMS-BAY。方法名 MDGFormer，三个部件是动态图、多尺度、课程学习。</p>
+        <p>本章不报实验结果表。下一页把任务和两套数据铺开；第 5 页把三条工作写成一条路线。</p>
+      </div>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">3 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p04">
+    <div class="hd"><span class="k">任务与数据 · 两套公开传感器基准，同一协议</span><span class="pg">4 / 15</span></div>
+    <div class="bd">
+      <p class="lead">输入是公开路网传感器的历史速度，输出是未来 15、30、60 分钟速度，三个时域分别报 MAE。两套数据节点数和长度不同，采样和划分相同，所以后面可以按同一协议比五个模型。</p>
+      <table>
+        <thead><tr><th class="l">任务项</th><th class="l">规定</th></tr></thead>
+        <tbody>
+          <tr><td class="l">输入</td><td class="l">历史速度（公开路网传感器）</td></tr>
+          <tr><td class="l">输出</td><td class="l">未来 15 / 30 / 60 分钟速度</td></tr>
+          <tr><td class="l">指标</td><td class="l">MAE，三个时域分别报</td></tr>
+          <tr><td class="l">采样</td><td class="l">5 分钟一步；15 分钟 = 3 步，30 分钟 = 6 步，60 分钟 = 12 步</td></tr>
+          <tr><td class="l">划分</td><td class="l">训练 70% · 验证 10% · 测试 20%，两套同一比例</td></tr>
+          <tr><td class="l">对照模型</td><td class="l">HA · DCRNN · Graph WaveNet · STFGNN · MDGFormer</td></tr>
+        </tbody>
+      </table>
+      <table class="pack">
+        <thead><tr><th class="l">字段</th><th>METR-LA</th><th>PEMS-BAY</th></tr></thead>
+        <tbody>
+          <tr><td class="l">节点（传感器）</td><td>207</td><td>325</td></tr>
+          <tr><td class="l">时间步</td><td>34272</td><td>52116</td></tr>
+          <tr><td class="l">采样间隔</td><td>5 分钟</td><td>5 分钟</td></tr>
+          <tr><td class="l">序列长度</td><td>34272 × 5 分钟 = 119 天</td><td>52116 × 5 分钟 ≈ 181 天</td></tr>
+          <tr><td class="l">训练 70%</td><td>23990 步</td><td>36481 步</td></tr>
+          <tr><td class="l">验证 10%</td><td>3427 步</td><td>5212 步</td></tr>
+          <tr><td class="l">测试 20%</td><td>6855 步</td><td>10423 步</td></tr>
+          <tr><td class="l">预测时域</td><td>15 / 30 / 60 分钟</td><td>同左</td></tr>
+          <tr><td class="l">结果放在</td><td>p9</td><td>p10</td></tr>
+        </tbody>
+      </table>
+      <p class="note">METR-LA 更短、节点更少；PEMS-BAY 更长、节点更多。采样都是 5 分钟，划分都是 70 / 10 / 20。全时域 MAE 分别在第 9、10 页。</p>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">4 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p05">
+    <div class="hd"><span class="k">主要工作 · 一条技术路线，三块对照实验</span><span class="pg">5 / 15</span></div>
+    <div class="bd">
+      <p class="lead">历史速度进 MDGFormer，出来的是 15、30、60 分钟速度。下面三块是对照实验，不是网络层数图。</p>
+      <div class="flow">
+        <div class="step"><strong>历史速度</strong><span>METR-LA 207 / 34272 · PEMS-BAY 325 / 52116</span></div>
+        <div class="arr">→</div>
+        <div class="step"><strong>MDGFormer</strong><span>动态图 · 多尺度 · 课程学习</span></div>
+        <div class="arr">→</div>
+        <div class="step"><strong>未来速度</strong><span>15 / 30 / 60 分钟 · MAE</span></div>
+      </div>
+      <div class="row3">
+        <div class="col">
+          <h3>工作一 · 精度对比 → p9–p10</h3>
+          <p>在两套数据、三个时域上，把 HA、DCRNN、Graph WaveNet、STFGNN 和本文放在同一张表里比 MAE。METR-LA 另报标准差 0.03 / 0.04 / 0.05。</p>
+        </div>
+        <div class="col">
+          <h3>工作二 · 模块贡献 → p11</h3>
+          <p>只在 METR-LA、60 分钟上，分别去掉动态图、多尺度、课程学习。完整模型 MAE 3.31；去掉后是 3.46、3.42、3.39。</p>
+        </div>
+        <div class="col">
+          <h3>工作三 · 稳健与代价 → p12</h3>
+          <p>缺失 10% 时 Graph WaveNet 3.86、本文 3.59；缺失 20% 时 4.28 对 3.91。参数量与推理时延：Graph WaveNet 3.06 M / 9.4 ms，STFGNN 3.67 M / 12.1 ms，本文 3.18 M / 10.6 ms。</p>
+        </div>
+      </div>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">5 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p06">
+    <div class="hd"><span class="k">02  实验设计</span><span class="pg">6 / 15</span></div>
+    <div class="bd">
+      <div class="claim">同一划分、同一时域，五个模型一起比。</div>
+      <div class="prose">
+        <p>两套数据都按 70 / 10 / 20 切。时域都是 15 / 30 / 60 分钟。指标都是 MAE。五个模型是 HA、DCRNN、Graph WaveNet、STFGNN、MDGFormer。</p>
+        <p>下一页把协议写成一张表。本页不画网络层数。</p>
+      </div>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">6 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p07">
+    <div class="hd"><span class="k">实验设置 · 五模型同一协议</span><span class="pg">7 / 15</span></div>
+    <div class="bd">
+      <p class="lead">下面五行不是五套实验，是同一协议上的五个模型。HA 是历史平均，中间三个是对照，MDGFormer 是本文。采样 5 分钟，所以 15 / 30 / 60 分钟对应 3 / 6 / 12 步。</p>
+      <table class="pack lg">
+        <thead>
+          <tr>
+            <th class="l">模型</th><th>角色</th><th>METR-LA</th><th>PEMS-BAY</th>
+            <th>划分</th><th>时域</th><th>指标</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="l">HA</td><td>历史平均</td><td>207 / 34272</td><td>325 / 52116</td><td>70 / 10 / 20</td><td>3 / 6 / 12 步</td><td>MAE</td></tr>
+          <tr><td class="l">DCRNN</td><td>对照</td><td>同上</td><td>同上</td><td>同上</td><td>同上</td><td>MAE</td></tr>
+          <tr><td class="l">Graph WaveNet</td><td>对照</td><td>同上</td><td>同上</td><td>同上</td><td>同上</td><td>MAE</td></tr>
+          <tr><td class="l">STFGNN</td><td>对照</td><td>同上</td><td>同上</td><td>同上</td><td>同上</td><td>MAE</td></tr>
+          <tr class="ours"><td class="l">MDGFormer</td><td>本文</td><td>同上</td><td>同上</td><td>同上</td><td>同上</td><td>MAE</td></tr>
+        </tbody>
+      </table>
+      <p class="note">表里重复的格子就是「同一协议」。METR-LA 结果带标准差 0.03 / 0.04 / 0.05。网络结构层数不在本页展开。</p>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">7 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p08">
+    <div class="hd"><span class="k">03  实验结果</span><span class="pg">8 / 15</span></div>
+    <div class="bd">
+      <div class="claim">先看两套数据全时域，再看消融和稳健。</div>
+      <div class="prose">
+        <p>p9 METR-LA：五模型 × 三个时域 MAE，带标准差。</p>
+        <p>p10 PEMS-BAY：同一套模型与时域，看方向是否与 METR 一致。</p>
+        <p>p11 消融：只动 METR-LA 60 分钟，看三个模块各贡献多少。</p>
+        <p>p12 缺失 10% / 20%，以及参数量、推理时延。</p>
+      </div>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">8 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p09">
+    <div class="hd"><span class="k">METR-LA · MAE</span><span class="pg">9 / 15</span></div>
+    <div class="bd">
+      <p class="lead">METR-LA，207 个传感器，按第 7 页的协议。表是五个模型在 15、30、60 分钟的 MAE。Δ 是相对 STFGNN 的差，负值表示比 STFGNN 低。最后一行是三个时域的标准差。</p>
+      <table class="xl pack">
+        <thead>
+          <tr>
+            <th class="l">模型</th>
+            <th>15 min</th><th>30 min</th><th>60 min</th>
+            <th>Δ15 vs STFGNN</th><th>Δ30 vs STFGNN</th><th>Δ60 vs STFGNN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="l">HA</td><td>4.16</td><td>4.96</td><td>5.71</td><td>+1.50</td><td>+1.94</td><td>+2.26</td></tr>
+          <tr><td class="l">DCRNN</td><td>2.77</td><td>3.15</td><td>3.60</td><td>+0.11</td><td>+0.13</td><td>+0.15</td></tr>
+          <tr><td class="l">Graph WaveNet</td><td>2.69</td><td>3.07</td><td>3.53</td><td>+0.03</td><td>+0.05</td><td>+0.08</td></tr>
+          <tr><td class="l">STFGNN</td><td>2.66</td><td>3.02</td><td>3.45</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr class="ours"><td class="l">MDGFormer</td><td>2.58</td><td>2.92</td><td>3.31</td><td>−0.08</td><td>−0.10</td><td>−0.14</td></tr>
+          <tr><td class="l">标准差</td><td>0.03</td><td>0.04</td><td>0.05</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="note">三个时域本文都是表内最低。60 分钟上，STFGNN 是 3.45，本文是 3.31。标准差 0.03 / 0.04 / 0.05。下一页看 PEMS-BAY 方向是否一致。</p>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">9 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p10">
+    <div class="hd"><span class="k">PEMS-BAY · MAE</span><span class="pg">10 / 15</span></div>
+    <div class="bd">
+      <p class="lead">PEMS-BAY，325 个传感器，协议与上一页相同。没有另报标准差（日志里只锁了 METR-LA 的标准差）。</p>
+      <table class="xl pack">
+        <thead>
+          <tr>
+            <th class="l">模型</th>
+            <th>15 min</th><th>30 min</th><th>60 min</th>
+            <th>Δ15 vs STFGNN</th><th>Δ30 vs STFGNN</th><th>Δ60 vs STFGNN</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="l">HA</td><td>2.88</td><td>3.47</td><td>4.12</td><td>+1.61</td><td>+1.88</td><td>+2.22</td></tr>
+          <tr><td class="l">DCRNN</td><td>1.38</td><td>1.74</td><td>2.07</td><td>+0.11</td><td>+0.15</td><td>+0.17</td></tr>
+          <tr><td class="l">Graph WaveNet</td><td>1.30</td><td>1.63</td><td>1.95</td><td>+0.03</td><td>+0.04</td><td>+0.05</td></tr>
+          <tr><td class="l">STFGNN</td><td>1.27</td><td>1.59</td><td>1.90</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr class="ours"><td class="l">MDGFormer</td><td>1.23</td><td>1.52</td><td>1.82</td><td>−0.04</td><td>−0.07</td><td>−0.08</td></tr>
+        </tbody>
+      </table>
+      <p class="note">与 METR-LA 同向：五个模型排序一致，本文三个时域都低于 STFGNN。60 分钟 1.82 对 STFGNN 1.90。</p>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">10 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p11">
+    <div class="hd"><span class="k">消融 · METR-LA 60 分钟 MAE</span><span class="pg">11 / 15</span></div>
+    <div class="bd">
+      <p class="lead">只改 METR-LA、60 分钟。每次去掉一个模块，其余保持。完整模型是 3.31，与第 9 页 60 分钟本文数字相同。</p>
+      <table class="xl pack">
+        <thead>
+          <tr>
+            <th class="l">设置</th>
+            <th>动态图</th><th>多尺度</th><th>课程学习</th>
+            <th>MAE</th><th>相对完整</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="ours"><td class="l">完整</td><td>有</td><td>有</td><td>有</td><td>3.31</td><td>—</td></tr>
+          <tr><td class="l">去掉动态图</td><td>无</td><td>有</td><td>有</td><td>3.46</td><td>+0.15</td></tr>
+          <tr><td class="l">去掉多尺度</td><td>有</td><td>无</td><td>有</td><td>3.42</td><td>+0.11</td></tr>
+          <tr><td class="l">去掉课程学习</td><td>有</td><td>有</td><td>无</td><td>3.39</td><td>+0.08</td></tr>
+        </tbody>
+      </table>
+      <p class="note">去掉动态图升幅最大（+0.15），其次多尺度 +0.11，课程学习 +0.08。三个模块都在，完整才是 3.31。</p>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">11 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p12">
+    <div class="hd"><span class="k">缺失稳健 · 参数量与推理时延</span><span class="pg">12 / 15</span></div>
+    <div class="bd row2">
+      <div class="col">
+        <h3>缺失 vs Graph WaveNet</h3>
+        <p class="lead" style="margin-bottom:10px">缺失实验只对 Graph WaveNet，没有 STFGNN 的缺失表。10% 和 20% 是随机缺失比例。</p>
+        <table class="pack">
+          <thead><tr><th class="l">项目</th><th>10%</th><th>20%</th></tr></thead>
+          <tbody>
+            <tr><td class="l">Graph WaveNet</td><td>3.86</td><td>4.28</td></tr>
+            <tr class="ours"><td class="l">MDGFormer</td><td>3.59</td><td>3.91</td></tr>
+            <tr><td class="l">差值</td><td>−0.27</td><td>−0.37</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:10px">缺得越多，两边 MAE 都升；本文仍低于 Graph WaveNet，20% 时差 0.37。</p>
+      </div>
+      <div class="col">
+        <h3>参数量与推理时延</h3>
+        <p class="lead" style="margin-bottom:10px">参数量单位百万，时延是推理时延。</p>
+        <table class="pack">
+          <thead><tr><th class="l">模型</th><th>参数量</th><th>时延</th></tr></thead>
+          <tbody>
+            <tr><td class="l">Graph WaveNet</td><td>3.06 M</td><td>9.4 ms</td></tr>
+            <tr><td class="l">STFGNN</td><td>3.67 M</td><td>12.1 ms</td></tr>
+            <tr class="ours"><td class="l">MDGFormer</td><td>3.18 M</td><td>10.6 ms</td></tr>
+            <tr><td class="l">相对 Graph WaveNet</td><td>+0.12 M</td><td>+1.2 ms</td></tr>
+            <tr><td class="l">相对 STFGNN</td><td>−0.49 M</td><td>−1.5 ms</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:10px">本文比 Graph WaveNet 略重、略慢，比 STFGNN 更轻、更快。精度表在 p9–p10，不在这一页复读。</p>
+      </div>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">12 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p13">
+    <div class="hd"><span class="k">04  不足与展望</span><span class="pg">13 / 15</span></div>
+    <div class="bd">
+      <div class="claim">不足与展望</div>
+      <div class="prose">
+        <p>有三件事要交代清楚：数字从哪来、结构为什么没画、实验没有外推到哪里。</p>
+        <p>具体三句在下一页。全稿只写一次，前面结果页不再重复。</p>
+      </div>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">13 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p14">
+    <div class="hd"><span class="k">不足 · 边界只此一次</span><span class="pg">14 / 15</span></div>
+    <div class="bd">
+      <p class="lead">下面三条是本汇报的边界，全稿只在这一页写。</p>
+      <div class="bands" style="grid-template-rows:repeat(3,1fr)">
+        <div class="stmt"><b>数据性质</b><p>数字来自标准化实验日志，不要当成已发表结果。</p></div>
+        <div class="stmt"><b>结构</b><p>网络结构没有在本汇报展开。</p></div>
+        <div class="stmt"><b>外推</b><p>没有其他城市、其他缺失方式、显著性检验。</p></div>
+      </div>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">14 / 15</span></div>
+  </section>
+
+  <section class="slide" id="p15">
+    <div class="hd"><span class="k">xxx大学 · 硕士学位论文答辩</span><span class="pg">15 / 15</span></div>
+    <div class="bd" style="align-items:center;justify-content:center;text-align:center;gap:20px">
+      <h1 style="font-size:80px">谢谢各位老师</h1>
+      <p style="font-size:36px;font-weight:700">请批评指正</p>
+      <p style="font-size:26px;color:var(--muted);margin-top:12px">MDGFormer · 多尺度动态图交通速度预测方法</p>
+      <p style="font-size:24px">答辩人 xxx · 指导教师 xxx</p>
+    </div>
+    <div class="ft"><span>xxx大学 · MDGFormer 硕士学位论文答辩</span><span class="r">15 / 15</span></div>
+  </section>
+
+  <script>
+    const id = new URLSearchParams(location.search).get("slide") || "p01";
+    const el = document.getElementById(id);
+    if (el) el.classList.add("is-on");
+  </script>
+</body>
+</html>

@@ -5,8 +5,8 @@ milestone_name: PPTX Studio Curated Composition
 current_phase: 54
 current_phase_name: Cross-Library Component Assembly and PowerPoint Compatibility
 status: in_progress
-stopped_at: Hospital institutional-finance pack client-accepted as basic-satisfactory quality. SHA 6529e1ea08242492e650264405dc6f75340800c496ba87fad59b2b193ccaa6a7. Mix provenance 4 packages / 2 categories / 8 pages-per-source. Next: independent academic-defense pack. PowerPoint main-canvas and fresh blinds remain open.
-last_updated: "2026-08-26T13:20:00+08:00"
+stopped_at: Academic native PPTX SHA bcd10386… rejected (cover/closing fail; TOC/chapters mixed families; body copy fragmented so slides read empty). Locked manuscript quality/skill-evals/pptx-studio/v7-academic-defense/上屏文案.md — wait for user confirm before re-assembly. Hospital SHA 6529e1ea… unchanged.
+last_updated: "2026-08-26T21:20:00+08:00"
 last_activity: 2026-08-26
 progress:
   total_phases: 54

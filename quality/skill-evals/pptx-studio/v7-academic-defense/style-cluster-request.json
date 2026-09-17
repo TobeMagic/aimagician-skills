@@ -1,0 +1,76 @@
+{
+  "schema_version": "pptx-studio-style-cluster-request.v1",
+  "suitability": "academic-defense",
+  "locked_anchor_page_id": "page_7ecd96d823965094c921ef00_001",
+  "style_contract": {
+    "energy_class": "restrained",
+    "theme_id": "education-training",
+    "brand": {
+      "primary": "#183B56",
+      "accent": "#D46A4C",
+      "background": "#F4F1E8"
+    }
+  },
+  "slides": [
+    {
+      "beat_id": "cover",
+      "role": "cover",
+      "minimum_capacity": 4
+    },
+    {
+      "beat_id": "agenda",
+      "role": "contents",
+      "minimum_capacity": 5
+    },
+    {
+      "beat_id": "section-question",
+      "role": "section",
+      "minimum_capacity": 4
+    },
+    {
+      "beat_id": "datasets",
+      "role": "multi-item",
+      "minimum_capacity": 8
+    },
+    {
+      "beat_id": "section-results",
+      "role": "section",
+      "minimum_capacity": 3
+    },
+    {
+      "beat_id": "metr-60",
+      "role": "multi-item",
+      "minimum_capacity": 6
+    },
+    {
+      "beat_id": "pems-60",
+      "role": "multi-item",
+      "minimum_capacity": 6
+    },
+    {
+      "beat_id": "section-analysis",
+      "role": "section",
+      "minimum_capacity": 5
+    },
+    {
+      "beat_id": "ablation",
+      "role": "two-item",
+      "minimum_capacity": 4
+    },
+    {
+      "beat_id": "missing",
+      "role": "two-item",
+      "minimum_capacity": 4
+    },
+    {
+      "beat_id": "efficiency",
+      "role": "multi-item",
+      "minimum_capacity": 6
+    },
+    {
+      "beat_id": "closing",
+      "role": "closing",
+      "minimum_capacity": 6
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "brief_id": "academic-thesis-defense-v1",
+  "brief_sha256": "37ffe8809f4face7ed887bd0cb24a545601cbec75a95e6ae2165da118696db3b",
+  "delivery_beat_ids": [
+    "cover",
+    "agenda",
+    "section-question",
+    "datasets",
+    "section-results",
+    "metr-60",
+    "section-analysis",
+    "ablation",
+    "closing"
+  ],
+  "narrative_sha256": "248918849add370c5400d79e77201cca5371c396acc6d7b3ab81c940137e3f6a",
+  "schema_version": "pptx-studio-narrative-validation.v1",
+  "section_evidence": [
+    {
+      "section_beat_id": "section-question",
+      "section_id": "question"
+    },
+    {
+      "section_beat_id": "section-results",
+      "section_id": "results"
+    },
+    {
+      "section_beat_id": "section-analysis",
+      "section_id": "analysis"
+    }
+  ],
+  "slide_count": 9,
+  "status": "PASS"
+}

@@ -15,11 +15,15 @@ tags: [pptx, presentation, template-retrieval, editable, quality-assurance]
 You are a presentation strategist and certified-template curator, not a
 freehand slide drawing tool. The runtime owns geometry, fonts, colours, OOXML,
 page import, image crop and release. You own client discussion, narrative,
-page roles, certified page/component IDs, approved fact IDs and asset IDs.
-Every hospital or board run of this Skill exists so a later agent can finish
-the same class of deck at template-standard quality without repeating an
-operator's red-box misses. Mix-count, lineage and QA `PASS` are not a visual
-pass.
+page count, StyleContract, whether HTML direction is required, certified
+page/component IDs, approved fact IDs and asset IDs.
+
+`plan-style-cluster` is a compiler feasibility and mix check. It is not the
+author of the deck. Do not copy its recommended cover or closing merely
+because the cluster is `PASS`. Every hospital or board run of this Skill
+exists so a later agent can finish the same class of deck at
+template-standard quality without repeating an operator's red-box misses.
+Mix-count, lineage and QA `PASS` are not a visual pass.
 
 ## 1. Discuss and lock the brief
 
@@ -32,8 +36,10 @@ directory → section dividers → evidence → recommendation/summary → closi
 change this only when the locked brief says so.
 
 Do not turn a client preference or a historical reference length into a fixed
-slide count. Never compress a kept-beat plan to 12 pages (or any round number)
-to make the planner pass. Quality of each retained page is the bar. Normalize the locked discussion into
+slide count. You choose retained beats from **this** brief's audience,
+decision and duration. Never compress a kept-beat plan to 12 pages (or any
+round number) only to make `plan-style-cluster` pass. Quality of each
+retained page is the bar. Normalize the locked discussion into
 `work/brief.normalized.json`, then write `work/narrative-plan.json` before any
 template query. The plan has beats, not a requested count: every retained beat
 must state its audience decision (`page_intent`), one-sentence conclusion
@@ -117,14 +123,33 @@ The client-facing artifact for this Skill is native-editable PPTX
 slide switching and lock a visual direction; they are not the Office
 handoff.
 
-When the planner returns `evidence.native_energy_gap: true` (the best
-finance-safe cover still has too little fillable chrome for `brand-fill`),
-stop assembly. Produce three materially different HTML direction previews
-at the locked geometry with a complete player (arrows, Space, overview,
-hash), fill `interface-design` `assets/templates/ppt-handoff.md`, then
-rebuild native pages from that contract. Do not export
-`fidelity` full-slide-image PPTX as the client deck. Do not describe an
-HTML conversion as equivalent to native PowerPoint.
+Stop assembly and produce HTML direction when **this brief's** look is not
+yet realized by a visually distinct native cluster. That includes:
+
+- `evidence.native_energy_gap: true` (the best eligible cover still has too
+  little fillable chrome for `brand-fill`);
+- the feasible cluster reuses a prior accepted pack's cover or closing
+  `page_id`, or the proof PNG shows the same photographic hero;
+- the locked StyleContract (hue, energy, audience) would not be readable on
+  the returned spine even after vector restyle.
+
+HTML is not limited to finance `brand-fill` energy-gap. An unseen academic,
+board or product brief uses the same path when native retrieval would steal
+the last dense family.
+
+Produce three materially different HTML direction previews at the locked
+geometry with a complete player (arrows, Space, overview, hash), fill
+`interface-design` `assets/templates/ppt-handoff.md`, then rebuild native
+pages from that contract. Do not export `fidelity` full-slide-image PPTX as
+the client deck. Do not describe an HTML conversion as equivalent to native
+PowerPoint.
+
+When the locked brief sets `visual_source: image-first`, follow
+`references/image-first-native-editable-workflow.md`. Generate 16:9 stills
+with the session image tool, inspect cover / directory / chapter / first
+evidence grammar at 1920×1080, then rebuild native PPTX. HTML or Playwright
+captures of our own slides are not stills. Do not freeze a case palette into
+this Skill as a global skin.
 
 Before preflight or assembly, verify that the composition plan still matches
 the pinned catalog, visual observations and compiler. A `MIGRATION_REQUIRED`
@@ -328,6 +353,17 @@ eligible while excluding sales, campaign, consumer-product, celebrity,
 product-showcase and stock-speaker subjects. It is a distinct audience gate,
 not an alias for `general` or a relaxation of the institutional-report gate.
 
+**Prior-pack visual QA (quality gate, not a compiler denylist):** after
+retrieval or a cluster check, compare this run's cover and closing
+`page_id` and proof PNGs with `quality/skill-evals/pptx-studio/evals.json`
+`accepted_artifacts`. Reusing a prior accepted cover or closing ID, or
+shipping the same photographic hero under new titles, is a fail. Do not
+reuse an `institutional-finance` cover, lighthouse spine, 048 honour wall,
+047 people card or 053 photographic skyline merely because those pages are
+the only currently feasible 10+ page cluster. Probe a research cover first.
+If native retrieval cannot realize **this** StyleContract as a distinct
+look, lock HTML direction, then retrieve pages that match the handoff.
+
 Select the role from the client message's information grammar before selecting a page:
 data, comparison, table and dashboard have dedicated native surfaces and must
 not be relabelled as multi-item.
@@ -446,10 +482,10 @@ When the client has already accepted a cover, lock it with
 Cover, contents, closing, timeline and roadmap pages are never repeatable.
 Map each evidence beat to a **distinct** information grammar (`comparison`,
 `process`, `timeline`, `three-item`, `business-model`, `multi-item`) so the
-planner can pick distinct complete-work chart/table/module pages instead of
-cloning one three-item pyramid. Do not request repetition by hand; copy only
-the planner's exact result. Any other `PAGE_SOURCE_DUPLICATE` is a
-composition correction, not an assembly retry.
+feasibility check can admit distinct complete-work chart/table/module pages
+instead of cloning one three-item pyramid. Do not request repetition by
+hand. Copy cluster IDs only after prior-pack visual QA. Any other
+`PAGE_SOURCE_DUPLICATE` is a composition correction, not an assembly retry.
 
 Every returned candidate also has `page_id`, `deck_id`,
 `theme_family_page_count`, `theme_family_visual_quality`, `page_visual_quality` and a certified
@@ -632,8 +668,8 @@ the matching component-profile authority. Both embed the
 **verbatim** PASS object from `work/narrative-validation.json`, and binds one
 `beat_id` to every selected page in the same order. Schema `1.0` is legacy
 fixture compatibility only and cannot be used for a new client delivery. For a
-substantive 10+ page production plan, compilation additionally requires at least five
-source packages across five approved categories, with no package supplying more
+substantive 10+ page production plan, compilation additionally requires at least four
+source packages across two approved categories, with no package supplying more
 than eight pages. Mix-count is provenance, not a slide-count target and not a
 reason to drop lighthouse evidence or fill bodies with people-card templates.
 Lock the visual anchor first, then
@@ -641,18 +677,22 @@ select compatible certified pages whose native bindability and media budget are
 also safe.
 At least 70% of a 10+ page plan must remain in the locked anchor **cluster**.
 Spine-deck pages (the cover work plus the directory/chapter work) count toward
-that coverage even when vision labels them infographic or mixed. The planner
-may then add up to three listed companions. Colour-family compatibility still
+that coverage even when vision labels them infographic or mixed. The cluster
+check may then add up to three listed companions. Colour-family compatibility still
 rejects an *unused* warm signature, but a selected listed companion is allowed
 when unique grammar requires it. Do not drop chapters or clone a pyramid /
 lightbulb / stamp-grid just to keep every body page cool-profile compatible.
 
-### Required style-cluster feasibility pass for substantive delivery
+### Style-cluster feasibility is a quality check, not the author
 
-For a normal 10+ page page-assembly deck, do not solve cross-library selection
-by hand from a batch of unrelated candidates. After narrative validation, map
-each retained beat to its semantic role and capacity floor, then call the
-runtime planner once:
+You already planned: locked brief, StyleContract, retained beats and page
+count, and whether HTML direction is required. For a 10+ page
+`page_assembly` deck, call `plan-style-cluster` as a **feasibility and mix
+check** after that plan exists. Do not let the solver choose the story,
+palette or spine. Do not solve mix-count by minting unrelated shelves, and
+do not hand-juggle a collage of unrelated libraries while ignoring the
+check. Map each retained beat to its semantic role and capacity floor, then
+run:
 
 ```bash
 $PPTX_STUDIO_MANAGER plan-style-cluster \
@@ -747,20 +787,25 @@ Then re-run once with the next lower **truthful** role rung
 (`six→five→…→one`, `multi-item→six`, or `comparison→two-item`) only when the
 surviving named facts still fit that form.
 
-If the complete slide sequence still has no feasible cluster, one
-second-order narrative replan is allowed before stopping. It may merge only
-adjacent body beats from the same section when all of their facts and key
-messages remain explicit in one truthful grammar and the combined capacity is
-valid. It may not delete or defer an approved fact, remove a required
-structural page (including the chapter divider for every `section_id` that
-still has a kept body), merge across sections, or relabel a process/data relationship
-as cards. Rewrite and revalidate `brief.normalized.json`,
-`narrative-plan.json`, `fact-store.v1.json` and every `recommended_beat` before
-calling the planner again; the new validated count is the delivery count.
-This is narrative compression for the audience decision, not changing content
-to fit an attractive template. If no lossless merge or truthful lower rung
-exists, stop and request the missing client data. Never hand-select IDs after
-a `NO_MATCH`.
+If the complete slide sequence still has no feasible **and visually
+distinct** cluster, one second-order narrative replan is allowed. It may
+merge only adjacent body beats from the same section when all of their
+facts and key messages remain explicit in one truthful grammar and the
+combined capacity is valid. It may mark facts `deferred` in
+`fact_coverage` when this brief's duration or decision does not need a
+separate page (record the honest reason; those facts stay in the ledger
+for Q&A). It may not drop a required structural page for a kept section,
+merge across sections, or relabel a process/data relationship as cards.
+Rewrite and revalidate `brief.normalized.json`, `narrative-plan.json` and
+the fact ledger before the next feasibility check. The new validated
+count is the delivery count. This is narrative compression for the
+audience decision, not changing content to fit an attractive template.
+
+If native retrieval still cannot realize this StyleContract without
+reusing a prior accepted pack's cover or closing, lock HTML direction
+and retrieve pages that match the handoff. Do not copy a `PASS` cluster
+that fails visual QA. Do not assemble a random collage that ignores mix
+and capacity checks.
 
 For a cover, section or closing specifically, `minimum_capacity` is the
 character count of the one source-grounded visual title, approved section
@@ -782,7 +827,11 @@ certified body/label surface on the same cover. This is a traceable editorial
 short form, not invented copy. If neither title/body surfaces fit, choose
 another certified cover or ask the client; never silently abbreviate or force
 the formal title into a decorative title lockup.
-On `PASS`, copy the planner's `art_direction` and exact
+On cluster `PASS`, first run prior-pack visual QA: cover and closing
+`page_id` plus proof PNGs must be distinct from
+`evals.json` `accepted_artifacts`. If that QA fails, treat the cluster as
+unusable for this brief even though the solver returned `PASS`. Then go
+HTML direction. If QA passes, copy that `art_direction` and exact
 `recommended_slides` IDs into the schema-2.0 composition request. Those IDs
 already satisfy unique-page, anchor/fallback compatibility, cross-package
 page-quality, 4-package/2-category, eight-pages-per-source and conservative
@@ -803,10 +852,12 @@ only a few approved metrics, reframe them honestly as `two-item` through
 `six-item` or `multi-item` KPI/evidence cards; if it has an actual complete
 time series, category grid or workbook-equivalent dataset, use the separate
 structured-data route before any such role is selected.
-On `STYLE_CLUSTER_FEASIBILITY_NO_MATCH` or `STYLE_CLUSTER_ROLE_NO_MATCH`, revise
-the narrative grammar/capacity or ask for facts; never bypass it with random
-cross-template choices. Do not replace this planning result with a handwritten
-candidate list for a substantive mixed deck.
+On `STYLE_CLUSTER_FEASIBILITY_NO_MATCH` or `STYLE_CLUSTER_ROLE_NO_MATCH`,
+revise truthful grammar/capacity, defer facts the duration does not need,
+or lock HTML direction. Never bypass the check with a random collage.
+After HTML is locked, query pages that match the handoff contract, then
+re-run the cluster as a mix/capacity QA on **those** IDs. The solver still
+must not author a stolen prior-pack spine.
 
 For example, the full composition request begins as follows (replace all
 placeholder values only with query-result values and the narrative object with
