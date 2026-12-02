@@ -1,19 +1,22 @@
 # Rules And Memory
 
-Canonical context for later agents. Read this before changing owned habits, memory policy, Skillbird projection, or default delegation.
+Canonical context for later agents. Read this before changing owned habits, memory policy, skill-sync, or default delegation.
 
 Runtime skills stay under `skills/owned`. Always-on habits are **rules**, not skills. Durable facts live in **memory stores**, not in skill bodies.
 
 ## Owned Asset Layout
 
 ```text
-skills/owned/<id>/SKILL.md          23 active skills; default install set
+skills/owned/<id>/SKILL.md          active owned skills, including skill-sync
 skills/archived/<id>/               recoverable; not installed by default
+upstream/huashu-design/             huashu-design submodule
+upstream/nuwa-skill/                nuwa-skill submodule
 rules/owned/<id>/RULE.md            6 always-on generic rules
 memory/owned/project-memory-policy/ templates and read/write policy
+sync-manifest.yaml                  the only install list
 ```
 
-`package.json` `files` already ships `skills`, `rules`, and `memory`. Skillbird still installs **skills only**. Projecting rules into Cursor `.mdc`, Claude rules / `CLAUDE.md`, Codex `AGENTS.md`, and writing memory templates into live stores is a later engine slice. Until then, copy or point hosts at `rules/owned` by hand if a session has no other rule channel.
+`skill-sync` installs the skills named in `sync-manifest.yaml` and projects `rules/owned` into the selected hosts. Cursor receives `.mdc` files. Claude, Codex, OpenCode, and Hermes receive one Markdown rule per principle. Gemini and Copilot receive a marked block in their instruction file. A rule file without the `skill-sync` marker is left untouched. Global sync seeds `~/.skillbird/memory/memory.md` when it is missing. Project sync seeds `.planning/memory/memory.md` when it is missing. Existing memory files are not overwritten.
 
 ## Always-On Rules
 
@@ -40,7 +43,7 @@ Every worker prompt names `OBJECTIVE`, `ALLOWED_SCOPE`, `FORBIDDEN_SCOPE`, `PERM
 
 ## Vision
 
-If this session can read pixels, inspect locally. Load `vision-analysis` only when the current model or worker cannot see images, or the user asks for an Agnes evidence package. Pass the sanitized text report downstream; do not attach original images to a text-only worker.
+If this session can read pixels, inspect locally. `vision-analysis` is archived and is not in the install set. The owned `native-capability-first` rule still names it for the case where this model cannot see images or the user asks for an Agnes evidence package. Pass a sanitized text report downstream; do not attach original images to a text-only worker.
 
 ## Memory Stores
 
@@ -62,18 +65,17 @@ Write durable facts that prevent rediscovery. Never store secrets, tokens, cooki
 | Skill | When to load |
 |---|---|
 | `aimagician-superpower` | High, SDD, phase, milestone, audit, or an explicit plan/complete request. Quick/Standard coding uses the owned rules |
-| `agent-workstream-orchestrator` | Tracked multi-session or multi-lane work on the **current** host |
-| `vision-analysis` | No native vision, or an Agnes evidence package was requested |
-| `pdf` / `docx` / `xlsx` | Those files are the work |
-| `github-pr-workflow` | GitHub PR/MR work is actually in use |
+| `skill-sync` | Installing or refreshing skills on a host, or updating the huashu-design and nuwa-skill submodules |
+| `huashu-design` | HTML prototypes, slides, motion, and visual design. Read `upstream/huashu-design/SKILL.md` |
+| `nuwa-skill` | Distilling how a person thinks. Read `upstream/nuwa-skill/SKILL.md` |
 
-The owned catalog currently contains 23 active skills. `cli-agent-delegator` is archived.
+The install list is `sync-manifest.yaml`. `cli-agent-delegator` is archived.
 
 ## Leftovers For The Next Engine Slice
 
 Do not treat these as current default policy. They are the next optimization surface.
 
-1. **Rule and memory sync.** Skillbird `capabilityKinds` / `assetKinds` are still skill/plugin. `rulesDir` exists on inspect reports but is unused. Add projection: Cursor `.cursor/rules/*.mdc`, Claude rules or a managed `CLAUDE.md` block, Codex `AGENTS.md` markers. Bootstrap must not clobber live user files.
+1. **Rule and memory projection is `skill-sync`.** It writes host rule files and seeds a missing `memory.md`. It still must not clobber an unmanaged rule file or an existing memory note. Daily notes are not generated.
 2. **Complete-gate provider.** `skills/owned/aimagician-superpower/scripts/workflow.mjs` `validateOpenCodeAudit` still requires the literal `Provider: OpenCode` and an OpenCode session string on planning-managed High closure. Templates still seed that value. Generalize the gate to the actual auditor host after tests are updated. Until then, filling this repository's complete gate may still write `Provider: OpenCode` even when dispatch was host-native.
 3. **Historical audits.** `docs/audits/*` and `.planning/phases/*` prompts record the old OpenCode-default world. Leave them. Do not rewrite history to match this file.
 
@@ -81,7 +83,7 @@ Do not treat these as current default policy. They are the next optimization sur
 
 - Archive `cli-agent-delegator` as a default skill.
 - Rules are generic only.
-- Content first; Skillbird sync engine later.
+- Content first. `skill-sync` installs the manifest, projects `rules/owned`, and seeds a missing memory template without overwriting live memory.
 - Memory: both user (`~/.skillbird/memory/`) and project (`.planning/memory/`).
 - Do not rewrite the archived delegator into a multi-provider adapter set.
 

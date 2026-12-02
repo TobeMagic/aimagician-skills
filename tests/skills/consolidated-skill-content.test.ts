@@ -81,23 +81,6 @@ describe("consolidated owned skill content", () => {
     expect(mergeAudit).toContain("Superpowers skill roots: 14");
   });
 
-  it("keeps brand DESIGN.md routing inside interface-design", async () => {
-    const skill = await readOwnedSkill("interface-design");
-    const brands = await readFile(join(ownedSkillsRoot, "interface-design", "references", "brand-design-md", "brands.json"), "utf8");
-    const appleDesign = await readFile(join(ownedSkillsRoot, "interface-design", "references", "brand-design-md", "design-md", "apple.DESIGN.md"), "utf8");
-    expect(skill).toContain("Brand DESIGN.md Routing");
-    expect(skill).toContain("references/brand-design-md/brands.json");
-    expect(skill).toContain("references/brand-design-md/design-md/*.DESIGN.md");
-    expect(skill).toContain("HTML Based Universal Design");
-    expect(skill).toContain("assets/patterns/decision-rules.json");
-    expect(skill).toContain("scripts/design-router.mjs");
-    expect(skill).toContain("Route ordinary native PowerPoint delivery to the PPT skill");
-    expect(skill).toContain("HTML-first PDF or PPTX conversion");
-    expect(skill).not.toContain("design-md-brand-router");
-    expect(brands).toContain("apple");
-    expect(appleDesign).toContain("Apple");
-  });
-
   it("archives CLI agent delegation outside the active owner set and keeps the OpenCode contract recoverable", async () => {
     const skillRoot = join(process.cwd(), "skills", "archived", "cli-agent-delegator");
     const skill = await readFile(join(skillRoot, "SKILL.md"), "utf8");
@@ -128,17 +111,6 @@ describe("consolidated owned skill content", () => {
     expect(reviewTask).toContain("Nitpick");
   });
 
-  it("adds Composio as a service-scoped SaaS tool router without turning it into MCP builder", async () => {
-    const skill = await readOwnedSkill("composio-tool-router");
-    const cliWorkflow = await readFile(join(ownedSkillsRoot, "composio-tool-router", "references", "cli-workflow.md"), "utf8");
-    const safety = await readFile(join(ownedSkillsRoot, "composio-tool-router", "references", "safety-and-boundaries.md"), "utf8");
-    expect(skill).toContain("category: operate");
-    expect(skill).toContain("schema-on-demand");
-    expect(cliWorkflow).toContain("composio tools list linear --limit 50");
-    expect(cliWorkflow).toContain("--dry-run");
-    expect(safety).toContain("Never print API keys");
-  });
-
   it("keeps Linear as a project preference routed through Composio", async () => {
     const preference = await readFile(join(process.cwd(), ".planning", "preferences", "linear.md"), "utf8");
     expect(preference).toContain("Composio CLI");
@@ -147,39 +119,12 @@ describe("consolidated owned skill content", () => {
     await expect(readOwnedSkill("linear-issue-workflow")).rejects.toThrow();
   });
 
-  it("keeps PR protections repository-specific and tracker work post-delivery", async () => {
-    const pr = await readOwnedSkill("github-pr-workflow");
-    expect(pr).toContain("Never assume `dev`, `develop`, `main`, `master`");
-    expect(pr).toContain("actual merge protections");
-    expect(pr).toContain("optional Linear status/comment/closure");
-    expect(pr).toContain("as a reason to delay a verified PR");
-    expect(pr).toContain("Do not run `gh auth status` as routine PR evidence");
-    expect(pr).toContain("Do not guess GraphQL schema types");
-  });
-
   it("keeps cloud target binding explicit and uses the real Cloud SQL restore command", async () => {
     const cloud = await readOwnedSkill("gcloud-ops-workflow");
     const cloudSql = await readFile(join(ownedSkillsRoot, "gcloud-ops-workflow", "references", "cloud-sql.md"), "utf8");
     expect(cloud).toContain("Do not use `gcloud config` or `gcloud auth list` to infer a target");
     expect(cloudSql).toContain("gcloud sql backups restore <backup-id-or-name>");
     expect(cloudSql).toContain("Do not invent a `gcloud sql restore-backup` command");
-  });
-
-  it("keeps the skill-authoring evaluation loop in skill-creator", async () => {
-    const skill = await readOwnedSkill("skill-creator");
-    expect(skill).toContain("baseline");
-    expect(skill).toContain("with-skill");
-    expect(skill).toContain("quality/skill-evals/<skill-id>/evals.json");
-    expect(skill).toContain("quantitative assertions");
-    expect(skill).toContain("Progressive Disclosure");
-  });
-
-  it("keeps the robust browser-testing probe workflow in webapp-testing", async () => {
-    const skill = await readOwnedSkill("webapp-testing");
-    expect(skill).toContain("with_server.py --help");
-    expect(skill).toContain("networkidle");
-    expect(skill).toContain("Reconnaissance-Then-Action");
-    expect(skill).toContain("/tmp");
   });
 
   it("archives mcp-builder outside the active owner set", async () => {

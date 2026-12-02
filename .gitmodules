@@ -1,0 +1,8 @@
+[submodule "upstream/huashu-design"]
+	path = upstream/huashu-design
+	url = https://github.com/alchaincyf/huashu-design
+	shallow = true
+[submodule "upstream/nuwa-skill"]
+	path = upstream/nuwa-skill
+	url = https://github.com/alchaincyf/nuwa-skill
+	shallow = true

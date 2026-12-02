@@ -1,9 +1,0 @@
-sources:
-  - id: feishu-lark-cli
-    type: github
-    enabled: false
-    description: "Feishu / Lark CLI official skill collection (lark-* skills)"
-    github:
-      repo: larksuite/lark-cli
-      ref: main
-      path: skills

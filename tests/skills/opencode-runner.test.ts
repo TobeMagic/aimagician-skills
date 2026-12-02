@@ -287,3 +287,4 @@ process.exit(2);
     runner: join(process.cwd(), "skills", "archived", "cli-agent-delegator", "scripts", "opencode-run.mjs"),
     env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, XDG_CACHE_HOME: join(root, "cache") }
   };
+}

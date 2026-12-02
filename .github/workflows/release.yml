@@ -1,5 +1,9 @@
 name: Release
 
+# npm publish is paused. The skillbird CLI was removed and this repository
+# no longer ships a public command. Do not publish aimagician_superpower
+# until a new package contract exists.
+
 on:
   push:
     tags:
@@ -7,37 +11,10 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          registry-url: https://registry.npmjs.org
-
-      - name: Install
-        run: npm ci
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Test
-        run: npm test
-
-      - name: Build
-        run: npm run build
-
-      - name: Pack smoke
-        run: npm pack --dry-run
-
-      - name: Publish
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish paused
+        run: echo "npm publish is paused; skillbird is no longer the package entrypoint."

@@ -11,6 +11,7 @@ __pycache__/
 .cache/
 .superpowers/
 skills/owned/*/references/_external_repos/
+skills/archived/*/references/_external_repos/
 .planning/references/
 
 # Window-PPTX local runtime evidence and reference caches. Durable summaries,

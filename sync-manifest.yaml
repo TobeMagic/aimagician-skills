@@ -1,0 +1,27 @@
+# Skills installed by skills/owned/skill-sync/scripts/sync.mjs.
+# Owned entries live in this repository. Upstream entries are git submodules.
+skills:
+  - id: aimagician-superpower
+    source: skills/owned/aimagician-superpower
+  - id: system-prompt-engineering
+    source: skills/owned/system-prompt-engineering
+  - id: github-readme-highstar
+    source: skills/owned/github-readme-highstar
+  - id: academic-paper-workflow
+    source: skills/owned/academic-paper-workflow
+  - id: deep-research-system
+    source: skills/owned/deep-research-system
+  - id: opensource-architecture-research
+    source: skills/owned/opensource-architecture-research
+  - id: repo-interview-playbook
+    source: skills/owned/repo-interview-playbook
+  - id: llm-know-how-wiki
+    source: skills/owned/llm-know-how-wiki
+  - id: gcloud-ops-workflow
+    source: skills/owned/gcloud-ops-workflow
+  - id: skill-sync
+    source: skills/owned/skill-sync
+  - id: huashu-design
+    source: upstream/huashu-design
+  - id: nuwa-skill
+    source: upstream/nuwa-skill

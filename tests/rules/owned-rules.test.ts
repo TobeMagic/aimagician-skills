@@ -29,10 +29,11 @@ describe("owned rules and memory policy", () => {
     }
   });
 
-  it("loads vision-analysis only when native vision is missing", async () => {
-    const skill = await readFile(join(ownedSkillsRoot, "vision-analysis", "SKILL.md"), "utf8");
+  it("keeps vision-analysis archived and out of the owned install set", async () => {
+    const skill = await readFile(join(root, "skills", "archived", "vision-analysis", "SKILL.md"), "utf8");
     expect(skill).toContain("cannot see images");
     expect(skill).toContain("Do not use when this session already has a reliable native image tool");
+    await expect(access(join(ownedSkillsRoot, "vision-analysis", "SKILL.md"))).rejects.toThrow();
   });
 
   it("points memory at both the user store and the project store", async () => {
@@ -54,7 +55,7 @@ describe("owned rules and memory policy", () => {
     const context = await readFile(join(root, ".planning", "CONTEXT.md"), "utf8");
 
     for (const doc of [readme, english, contract]) {
-      expect(doc).toContain("23 active");
+      expect(doc).toContain("skill-sync");
       expect(doc).toContain("rules/owned");
       expect(doc).toContain("cli-agent-delegator");
     }
