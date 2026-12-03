@@ -35,4 +35,5 @@ Archived IDs:
 Notes:
 - These entries are not listed in `sync-manifest.yaml` and are not installed by `skill-sync`.
 - Behavioral evals are stored outside runtime packages under `quality/skill-evals/<skill-id>`.
-- To restore, move contents back from archive into skills/owned and add the id to `sync-manifest.yaml`.
+- These directories live in `archive/skills/`, outside `skills/`, so `npx skills add` does not list them.
+- To restore, move the directory back into `skills/owned` and add the id to `sync-manifest.yaml`.

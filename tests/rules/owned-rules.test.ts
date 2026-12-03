@@ -30,7 +30,7 @@ describe("owned rules and memory policy", () => {
   });
 
   it("keeps vision-analysis archived and out of the owned install set", async () => {
-    const skill = await readFile(join(root, "skills", "archived", "vision-analysis", "SKILL.md"), "utf8");
+    const skill = await readFile(join(root, "archive", "skills", "vision-analysis", "SKILL.md"), "utf8");
     expect(skill).toContain("cannot see images");
     expect(skill).toContain("Do not use when this session already has a reliable native image tool");
     await expect(access(join(ownedSkillsRoot, "vision-analysis", "SKILL.md"))).rejects.toThrow();

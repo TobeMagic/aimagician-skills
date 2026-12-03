@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ownedRoot = join(process.cwd(), "skills", "owned");
-const archivedRoot = join(process.cwd(), "skills", "archived");
+const archivedRoot = join(process.cwd(), "archive", "skills");
 const delegatorRoot = join(archivedRoot, "cli-agent-delegator");
 const superpowerRoot = join(ownedRoot, "aimagician-superpower");
 

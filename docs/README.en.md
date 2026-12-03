@@ -1,26 +1,50 @@
 # AImagician Skills
 
-Owned skills, always-on rules, and memory policy for AI coding agents. Third-party skills are git submodules, not copied into this repository.
+Agent Skills for Codex, Claude, Cursor, OpenCode, Gemini, Hermes, and Copilot.
+
+[![skills.sh](https://skills.sh/b/TobeMagic/aimagician-skills)](https://skills.sh/TobeMagic/aimagician-skills)
+
+```bash
+npx skills add TobeMagic/aimagician-skills
+```
+
+Repository: https://github.com/TobeMagic/aimagician-skills
 
 ## Install set
 
-`sync-manifest.yaml` is the install list. Active instructions live in `skills/owned`, including `skill-sync`. `upstream/huashu-design` and `upstream/nuwa-skill` are git submodules. Skills under `skills/archived` are recoverable and are not installed. `cli-agent-delegator` is archived.
+`sync-manifest.yaml` is this repository's install list. Active skills live in `skills/owned`, including `skill-sync`. `upstream/huashu-design` and `upstream/nuwa-skill` are git submodules of other people's work.
 
-Always-on habits live in `rules/owned`: `code-guidelines`, `review-before-edit`, `native-capability-first`, `host-native-delegation`, `git-safety`, and `memory-pointer`. `skill-sync` projects those rules into each host and leaves unmanaged rule files alone. Memory policy lives in `memory/owned`. User memory remains `~/.skillbird/memory/`. Project memory remains `.planning/memory/`. Sync creates `memory.md` only when that file is missing. Later agents should start from [`RULES-AND-MEMORY.md`](RULES-AND-MEMORY.md).
+| Skill | Use |
+|---|---|
+| `aimagician-superpower` | Risk-scaled engineering workflow |
+| `system-prompt-engineering` | System prompts, tools, and delegation |
+| `github-readme-highstar` | Repository homepage, cover, and demo media |
+| `academic-paper-workflow` | Papers, submission, and reviewer replies |
+| `deep-research-system` | Reusable multi-source literature research |
+| `opensource-architecture-research` | Architecture comparison from real repositories |
+| `repo-interview-playbook` | Interview stories from a real repository |
+| `llm-know-how-wiki` | Project evidence wiki |
+| `gcloud-ops-workflow` | Guarded Google Cloud operations |
+| `skill-sync` | Sync skills, rules, and a missing memory template |
 
-## Sync
+Install one skill:
 
 ```bash
-node skills/owned/skill-sync/scripts/sync.mjs plan --target cursor --scope global
-node skills/owned/skill-sync/scripts/sync.mjs apply --target cursor --scope global --yes
-node skills/owned/skill-sync/scripts/sync.mjs update-upstream
+npx skills add TobeMagic/aimagician-skills --skill academic-paper-workflow
 ```
 
-`plan` does not write. `apply` writes only with `--yes`. Unmanaged directories in a host skill folder are left in place.
+## Rules and memory
+
+Always-on habits live in `rules/owned`. `skill-sync` projects them into each host and leaves unmanaged rule files alone. User memory remains `~/.skillbird/memory/`. Project memory remains `.planning/memory/`. Sync creates `memory.md` only when that file is missing.
+
+## Not installed
+
+`cli-agent-delegator` and the other retired skills live in `archive/skills/`, outside `skills/`. `npx skills add` does not list them. Later agents should start from [`RULES-AND-MEMORY.md`](RULES-AND-MEMORY.md).
 
 ## Development
 
 ```bash
+git submodule update --init --recursive
 npm install
 npm test
 ```

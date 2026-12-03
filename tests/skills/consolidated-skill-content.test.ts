@@ -82,7 +82,7 @@ describe("consolidated owned skill content", () => {
   });
 
   it("archives CLI agent delegation outside the active owner set and keeps the OpenCode contract recoverable", async () => {
-    const skillRoot = join(process.cwd(), "skills", "archived", "cli-agent-delegator");
+    const skillRoot = join(process.cwd(), "archive", "skills", "cli-agent-delegator");
     const skill = await readFile(join(skillRoot, "SKILL.md"), "utf8");
     const opencodeProvider = await readFile(join(skillRoot, "references", "providers", "opencode.md"), "utf8");
     const promptContract = await readFile(join(skillRoot, "references", "prompt-contract.md"), "utf8");
@@ -128,7 +128,7 @@ describe("consolidated owned skill content", () => {
   });
 
   it("archives mcp-builder outside the active owner set", async () => {
-    const skill = await readFile(join(process.cwd(), "skills", "archived", "mcp-builder", "SKILL.md"), "utf8");
+    const skill = await readFile(join(process.cwd(), "archive", "skills", "mcp-builder", "SKILL.md"), "utf8");
     expect(skill).toContain("structuredContent");
     await expect(readOwnedSkill("mcp-builder")).rejects.toThrow();
   });

@@ -8,7 +8,7 @@ Runtime skills stay under `skills/owned`. Always-on habits are **rules**, not sk
 
 ```text
 skills/owned/<id>/SKILL.md          active owned skills, including skill-sync
-skills/archived/<id>/               recoverable; not installed by default
+archive/skills/<id>/              recoverable; outside skills/ so installers skip it
 upstream/huashu-design/             huashu-design submodule
 upstream/nuwa-skill/                nuwa-skill submodule
 rules/owned/<id>/RULE.md            6 always-on generic rules
@@ -37,7 +37,7 @@ All six are generic. They stay out of any one product codebase. NestJS, Rainbow,
 
 Default worker is the current host's native subagent (Cursor Agent, Claude Task, Codex subagent, and so on). The controller keeps architecture, risk, reconciliation, validation, and completion.
 
-Do not start OpenCode, Codex, or Cursor as a **foreign** CLI unless the user names that runtime. The former default OpenCode runner lives at `skills/archived/cli-agent-delegator`. Restore or load it only for explicit foreign-CLI work.
+Do not start OpenCode, Codex, or Cursor as a **foreign** CLI unless the user names that runtime. The former default OpenCode runner lives at `archive/skills/cli-agent-delegator`. Restore or load it only for explicit foreign-CLI work.
 
 Every worker prompt names `OBJECTIVE`, `ALLOWED_SCOPE`, `FORBIDDEN_SCOPE`, `PERMISSION_MODE`, and `STATUS_PROTOCOL` (`DONE` \| `DONE_WITH_CONCERNS` \| `NEEDS_CONTEXT` \| `BLOCKED`).
 
@@ -91,5 +91,5 @@ Do not treat these as current default policy. They are the next optimization sur
 
 - User-facing: root [`README.md`](../README.md), English [`docs/README.en.md`](README.en.md)
 - Planning: [`.planning/CONTEXT.md`](../.planning/CONTEXT.md) `CTX-ARCH-003`, `CTX-AGENT-001`, `CTX-AGENT-002`, `CTX-DEC-010`
-- Archive note: [`skills/archived/ARCHIVE.md`](../skills/archived/ARCHIVE.md)
+- Archive note: [`archive/skills/ARCHIVE.md`](../archive/skills/ARCHIVE.md)
 - Historical OpenCode runner: [`docs/audits/cli-agent-delegator-upgrade-2026-07-22.md`](audits/cli-agent-delegator-upgrade-2026-07-22.md)
